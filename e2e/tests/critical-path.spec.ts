@@ -40,7 +40,7 @@ test.describe.serial("critical path", () => {
   }) => {
     await test.step("register a new account", async () => {
       await page.goto("/register");
-      await page.getByLabel("Display name").fill(`e2e ${suffix}`);
+      await page.getByLabel("Name", { exact: true }).fill(`e2e ${suffix}`);
       await page.getByLabel("Email").fill(email);
       await page.getByLabel("Password", { exact: true }).fill(TEST_PASSWORD);
       await page.getByRole("button", { name: "Create account" }).click();
