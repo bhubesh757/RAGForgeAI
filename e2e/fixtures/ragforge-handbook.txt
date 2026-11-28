@@ -1,0 +1,6 @@
+RAGForge Handbook (end-to-end test fixture)
+
+The RAGForge mascot is a copper fox named Ember.
+Ember was chosen because foxes are curious and resourceful.
+
+Support hours are Monday to Friday, 9am to 5pm UTC.

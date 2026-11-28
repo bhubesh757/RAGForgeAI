@@ -1,0 +1,196 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+  PG_USER: ragforge
+  PG_PASSWORD: ragforge
+
+jobs:
+  backend:
+    name: Backend (ruff, mypy, pytest + migrations)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: ragforge
+          POSTGRES_PASSWORD: ragforge
+          POSTGRES_DB: ragforge_test
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ragforge -d ragforge_test"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      RAGFORGE_ENVIRONMENT: test
+      RAGFORGE_TEST_DATABASE_URL: postgresql+asyncpg://ragforge:ragforge@localhost:5433/ragforge_test
+      RAGFORGE_DATABASE_URL: postgresql+asyncpg://ragforge:ragforge@localhost:5433/ragforge_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install Python + dependencies (locked)
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen
+      - name: Enable pgvector
+        run: PGPASSWORD="$PG_PASSWORD" psql -h localhost -p 5433 -U "$PG_USER" -d ragforge_test -v ON_ERROR_STOP=1 -c "CREATE EXTENSION IF NOT EXISTS vector;"
+      - name: Migrate empty database (upgrade -> downgrade -> upgrade)
+        run: |
+          uv run alembic upgrade head
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+      - name: Ruff lint
+        run: uv run ruff check .
+      - name: Ruff format
+        run: uv run ruff format --check .
+      - name: Mypy
+        run: uv run mypy app
+      - name: Pytest
+        run: uv run pytest
+
+  frontend:
+    name: Frontend (eslint, tsc, vitest, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+
+  security:
+    name: Security (gitleaks, pip-audit, npm audit, secret scan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks (full history)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Working-tree secret scan
+        run: infra/scripts/scan-secrets.sh
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install Python for pip-audit
+        working-directory: backend
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen
+      - name: Dependency audit (pip-audit + npm audit --omit=dev --audit-level=high)
+        run: infra/scripts/audit.sh
+
+  e2e:
+    name: E2E (Playwright critical path)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [backend, frontend]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: ragforge
+          POSTGRES_PASSWORD: ragforge
+          POSTGRES_DB: ragforge
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ragforge -d ragforge"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      RAGFORGE_ENVIRONMENT: development
+      RAGFORGE_DATABASE_URL: postgresql+asyncpg://ragforge:ragforge@localhost:5433/ragforge
+      RAGFORGE_STORAGE_ROOT: ${{ github.workspace }}/var/storage
+      RAGFORGE_DEFAULT_EMBEDDING_PROVIDER: local-hash
+      RAGFORGE_DEFAULT_LLM_PROVIDER: local-extractive
+      E2E_BASE_URL: http://127.0.0.1:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            e2e/package-lock.json
+      - name: Install backend
+        working-directory: backend
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen
+      - name: Enable pgvector + migrate
+        working-directory: backend
+        run: |
+          PGPASSWORD="$PG_PASSWORD" psql -h localhost -p 5433 -U "$PG_USER" -d ragforge -v ON_ERROR_STOP=1 -c "CREATE EXTENSION IF NOT EXISTS vector;"
+          uv run alembic upgrade head
+      - name: Install frontend + e2e
+        run: |
+          npm ci --prefix frontend
+          npm ci --prefix e2e
+          npx --prefix e2e playwright install --with-deps chromium
+      - name: Start API, worker and Vite
+        run: |
+          mkdir -p var/logs
+          (cd backend && nohup uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log > ../var/logs/api.log 2>&1 &)
+          (cd backend && nohup uv run python -m app.worker > ../var/logs/worker.log 2>&1 &)
+          (cd frontend && nohup npm run dev -- --host 127.0.0.1 --port 5173 --strictPort > ../var/logs/web.log 2>&1 &)
+      - name: Wait for services
+        run: |
+          for url in http://127.0.0.1:8000/api/v1/ready http://127.0.0.1:5173/; do
+            for _ in $(seq 1 60); do
+              if curl -fsS "$url" > /dev/null; then echo "up: $url"; continue 2; fi
+              sleep 2
+            done
+            echo "timed out waiting for $url"; exit 1
+          done
+      - name: Playwright
+        working-directory: e2e
+        run: npx playwright test
+      - name: Service logs
+        if: failure()
+        run: tail -n 200 var/logs/*.log
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 7

@@ -1,0 +1,39 @@
+# Render Blueprint for the RAGForge backend (API + worker) and PostgreSQL with pgvector.
+# Connect it in Render: New > Blueprint > select this repository.
+services:
+  - type: web
+    name: ragforge-api
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && cd backend && uv sync --frozen --no-dev
+    startCommand: infra/render/start.sh
+    healthCheckPath: /ready
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: RAGFORGE_ENVIRONMENT
+        value: production
+      - key: RAGFORGE_DATABASE_URL
+        fromDatabase:
+          name: ragforge-db
+          property: connectionString
+      - key: RAGFORGE_JWT_SECRET
+        generateValue: true
+      - key: RAGFORGE_CORS_ORIGINS
+        value: '["https://bhubesh757.github.io"]'
+      - key: RAGFORGE_STORAGE_ROOT
+        value: /tmp/ragforge-storage
+      - key: RAGFORGE_DB_POOL_SIZE
+        value: "5"
+      # Optional real providers (otherwise the labeled local demo providers are used):
+      - key: RAGFORGE_ANTHROPIC_API_KEY
+        sync: false
+      - key: RAGFORGE_OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: ragforge-db
+    plan: free
+    databaseName: ragforge
+    user: ragforge

@@ -1,0 +1,43 @@
+# Install: `uv tool install pre-commit` (or pipx), then `pre-commit install`.
+# Ruff is pinned to the version in backend/uv.lock; prettier uses frontend's locked install.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+        exclude: ^(frontend|e2e)/tsconfig.*\.json$
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier (frontend + e2e)
+        language: system
+        entry: frontend/node_modules/.bin/prettier --write --ignore-unknown
+        files: ^(frontend|e2e)/
+        exclude: (package-lock\.json)$
+      - id: scan-secrets
+        name: working-tree secret scan
+        language: system
+        entry: infra/scripts/scan-secrets.sh
+        pass_filenames: false

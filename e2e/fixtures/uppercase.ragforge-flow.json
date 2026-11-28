@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    { "id": "input_1", "type": "core.input", "label": "Question", "config": { "name": "question" }, "position": { "x": 0, "y": 0 } },
+    { "id": "transform_1", "type": "core.text_transform", "label": "Uppercase", "config": { "operation": "uppercase" }, "position": { "x": 280, "y": 0 } },
+    { "id": "output_1", "type": "core.output", "label": "Answer", "config": { "name": "answer" }, "position": { "x": 560, "y": 0 } }
+  ],
+  "edges": [
+    { "id": "e1", "source": "input_1", "source_port": "text", "target": "transform_1", "target_port": "text" },
+    { "id": "e2", "source": "transform_1", "source_port": "text", "target": "output_1", "target_port": "value" }
+  ],
+  "viewport": {}
+}
