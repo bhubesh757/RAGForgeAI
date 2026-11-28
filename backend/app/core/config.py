@@ -75,6 +75,12 @@ class Settings(BaseSettings):
     default_llm_provider: str = "local-extractive"
     anthropic_api_key: SecretStr | None = None
     anthropic_model: str = "claude-sonnet-5-5"
+    gemini_api_key: SecretStr | None = None
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    gemini_model: str = "gemini-2.5-flash"
+    gemini_models: list[str] = ["gemini-2.5-flash", "gemini-2.5-pro"]
+    gemini_embedding_model: str = "gemini-embedding-001"
+    gemini_embedding_dimension: int = Field(default=768, ge=128, le=3072)
     default_temperature: float = Field(default=0.2, ge=0.0, le=2.0)
     default_max_output_tokens: int = Field(default=1024, ge=1, le=64000)
 

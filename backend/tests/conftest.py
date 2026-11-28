@@ -24,6 +24,7 @@ os.environ["RAGFORGE_DEFAULT_EMBEDDING_PROVIDER"] = "local-hash"
 os.environ["RAGFORGE_DEFAULT_LLM_PROVIDER"] = "local-extractive"
 os.environ["RAGFORGE_ANTHROPIC_API_KEY"] = ""
 os.environ["RAGFORGE_OPENAI_API_KEY"] = ""
+os.environ["RAGFORGE_GEMINI_API_KEY"] = ""
 
 import httpx  # noqa: E402
 import pytest  # noqa: E402

@@ -6,6 +6,7 @@ from app.core.config import Settings
 from app.core.errors import ProviderNotConfiguredError, ValidationFailedError
 from app.providers.llm.anthropic import ANTHROPIC_PROVIDER_ID, AnthropicLLMProvider
 from app.providers.llm.base import LLMProvider, LLMProviderInfo
+from app.providers.llm.gemini import GEMINI_PROVIDER_ID, GeminiLLMProvider
 from app.providers.llm.local_extractive import (
     LOCAL_EXTRACTIVE_PROVIDER_ID,
     LocalExtractiveLLMProvider,
@@ -14,6 +15,7 @@ from app.providers.llm.local_extractive import (
 _FACTORIES: dict[str, Callable[[Settings], LLMProvider]] = {
     LOCAL_EXTRACTIVE_PROVIDER_ID: lambda _settings: LocalExtractiveLLMProvider(),
     ANTHROPIC_PROVIDER_ID: AnthropicLLMProvider,
+    GEMINI_PROVIDER_ID: GeminiLLMProvider,
 }
 
 

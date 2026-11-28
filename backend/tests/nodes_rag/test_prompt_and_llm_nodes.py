@@ -10,9 +10,11 @@ from app.core.config import Settings
 from app.core.errors import ProviderNotConfiguredError, ValidationFailedError
 from app.nodes.contract import ValidationContext, ValidationSeverity
 from app.nodes.rag import RAG_NODE_HANDLERS
+from app.nodes.rag import llm as llm_node_module
 from app.nodes.rag.llm import NO_ANSWER_FINISH_REASON, LLMConfig, LLMNode
 from app.nodes.rag.prompt_template import PromptTemplateConfig, PromptTemplateNode
 from app.nodes.values import AnswerValue, PromptValue
+from app.providers.llm.base import LLMProvider, LLMRequest, LLMResponse
 from app.providers.llm.local_extractive import ANSWER_PREFIX, LOCAL_EXTRACTIVE_MODEL
 from app.rag.prompt_builder import DEFAULT_NO_ANSWER_TEXT, NoAnswerBehavior
 from tests.nodes_rag.support import LogSink, make_context
@@ -150,3 +152,45 @@ async def test_llm_node_validation(settings: Settings) -> None:
     ctx2 = ValidationContext(project_id=uuid.uuid4(), session=None, settings=configured)  # type: ignore[arg-type]
     [model_issue] = await node.validate(ctx2, LLMConfig(provider="anthropic", model="gpt-x"))
     assert model_issue.severity is ValidationSeverity.WARNING
+
+
+class _TemperatureProvider(LLMProvider):
+    """Test double that supports temperature and records requests."""
+
+    provider_id = "temperature-test"
+    display_name = "Temperature test"
+    local_demo = False
+    supports_temperature = True
+
+    def __init__(self) -> None:
+        self.requests: list[LLMRequest] = []
+
+    @property
+    def models(self) -> list[str]:
+        return ["m"]
+
+    @property
+    def default_model(self) -> str:
+        return "m"
+
+    @property
+    def configured(self) -> bool:
+        return True
+
+    async def generate(self, request: LLMRequest) -> LLMResponse:
+        self.requests.append(request)
+        return LLMResponse(text="Answer [1].", model="m")
+
+
+async def test_temperature_forwarded_when_supported(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    provider = _TemperatureProvider()
+    monkeypatch.setattr(llm_node_module, "get_llm_provider", lambda *_args: provider)
+    prompt = await _prompt(settings, make_retrieval("x").model_dump(mode="json"))
+    logs = LogSink()
+    await LLMNode().execute(
+        make_context(settings, logs=logs), LLMConfig(temperature=0.4), {"prompt": prompt}
+    )
+    assert provider.requests[0].temperature == 0.4
+    assert not any("temperature" in msg for _level, msg in logs.lines)

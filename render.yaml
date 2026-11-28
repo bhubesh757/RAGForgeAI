@@ -31,6 +31,13 @@ services:
         sync: false
       - key: RAGFORGE_OPENAI_API_KEY
         sync: false
+      - key: RAGFORGE_GEMINI_API_KEY
+        sync: false
+      # Optional: pick defaults (local demo providers are used when unset).
+      - key: RAGFORGE_DEFAULT_LLM_PROVIDER
+        sync: false
+      - key: RAGFORGE_DEFAULT_EMBEDDING_PROVIDER
+        sync: false
 
 databases:
   - name: ragforge-db

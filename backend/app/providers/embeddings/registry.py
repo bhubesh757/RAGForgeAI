@@ -6,12 +6,17 @@ from app.core.config import Settings
 from app.core.errors import ProviderNotConfiguredError, ValidationFailedError
 from app.db.models import KnowledgeBase
 from app.providers.embeddings.base import EmbeddingProvider, EmbeddingProviderInfo
+from app.providers.embeddings.gemini import (
+    GEMINI_EMBEDDING_PROVIDER_ID,
+    GeminiEmbeddingProvider,
+)
 from app.providers.embeddings.local_hash import LOCAL_HASH_PROVIDER_ID, LocalHashEmbeddingProvider
 from app.providers.embeddings.openai import OPENAI_PROVIDER_ID, OpenAIEmbeddingProvider
 
 _FACTORIES: dict[str, Callable[[Settings], EmbeddingProvider]] = {
     LOCAL_HASH_PROVIDER_ID: lambda s: LocalHashEmbeddingProvider(s.local_hash_embedding_dimension),
     OPENAI_PROVIDER_ID: OpenAIEmbeddingProvider,
+    GEMINI_EMBEDDING_PROVIDER_ID: GeminiEmbeddingProvider,
 }
 
 

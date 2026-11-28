@@ -30,8 +30,12 @@ monitoring, Docker Compose (deferred, see ADR 0005).
 | Embeddings | `openai` | Set `RAGFORGE_OPENAI_API_KEY` (any OpenAI-compatible endpoint via `RAGFORGE_OPENAI_BASE_URL`). |
 | LLM | `local-extractive` | Default. **Local demo**: composes the answer from retrieved sources; no model is called. |
 | LLM | `anthropic` | Set `RAGFORGE_ANTHROPIC_API_KEY` (model: `RAGFORGE_ANTHROPIC_MODEL`, default `claude-sonnet-5-5`). |
+| LLM | `gemini` | Set `RAGFORGE_GEMINI_API_KEY` (model: `RAGFORGE_GEMINI_MODEL`, default `gemini-2.5-flash`; supports temperature). |
+| Embeddings | `gemini` | Same key; `RAGFORGE_GEMINI_EMBEDDING_MODEL` (default `gemini-embedding-001`) at `RAGFORGE_GEMINI_EMBEDDING_DIMENSION` (default 768). |
 
-The UI labels local demo providers explicitly.
+The UI labels local demo providers explicitly. To make Gemini the default, set
+`RAGFORGE_DEFAULT_LLM_PROVIDER=gemini` and/or `RAGFORGE_DEFAULT_EMBEDDING_PROVIDER=gemini`.
+A knowledge base keeps the embedding provider it was created with.
 
 ## Prerequisites
 

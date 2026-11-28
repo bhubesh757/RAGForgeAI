@@ -22,8 +22,7 @@ class LLMProviderInfo(BaseModel):
 class LLMRequest(BaseModel):
     """A generation request. ``system`` is kept separate from (untrusted) message content.
 
-    No current provider accepts a sampling temperature (see ``supports_temperature``), so
-    the request carries none; a provider that supports it should add the field here.
+    ``temperature`` is only set for providers whose ``supports_temperature`` is True.
     """
 
     model: str
@@ -31,6 +30,7 @@ class LLMRequest(BaseModel):
     messages: list[PromptMessage]
     sources: list[CitationSource] = []
     max_tokens: int
+    temperature: float | None = None
 
 
 class LLMUsage(BaseModel):

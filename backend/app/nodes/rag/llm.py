@@ -134,6 +134,7 @@ class LLMNode(NodeHandler):
                 messages=prompt.messages,
                 sources=prompt.sources,
                 max_tokens=config.max_tokens or ctx.settings.default_max_output_tokens,
+                temperature=config.temperature if provider.supports_temperature else None,
             )
         )
         answer = AnswerValue(
