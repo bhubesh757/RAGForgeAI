@@ -48,7 +48,7 @@ test.describe.serial("critical path", () => {
     });
 
     await test.step("create a project", async () => {
-      await page.getByRole("button", { name: "New project" }).click();
+      await page.getByRole("button", { name: "New project" }).first().click();
       const dialog = page.getByRole("dialog", { name: "New project" });
       await dialog.getByLabel("Name").fill(projectName);
       await dialog.getByRole("button", { name: "Create" }).click();
@@ -61,7 +61,7 @@ test.describe.serial("critical path", () => {
       const dialog = page.getByRole("dialog", { name: "New knowledge base" });
       await dialog.getByLabel("Name").fill(kbName);
       await dialog.getByRole("button", { name: "Create" }).click();
-      await page.getByRole("link", { name: kbName }).click();
+      // Creating a knowledge base navigates straight to its detail page.
       await expect(page.getByRole("heading", { name: kbName })).toBeVisible();
     });
 
@@ -76,8 +76,10 @@ test.describe.serial("critical path", () => {
 
     await test.step("ask a question in the playground and see answer + citations", async () => {
       await openProjectSection(page, "Playground");
-      await page.getByRole("combobox", { name: "Knowledge base" }).click();
-      await page.getByRole("option", { name: kbName }).click();
+      const kbSelect = page.getByRole("combobox", { name: "Knowledge base" });
+      const kbValue = await kbSelect.locator("option", { hasText: kbName }).getAttribute("value");
+      expect(kbValue).toBeTruthy();
+      await kbSelect.selectOption(kbValue as string);
       await page.getByLabel("Question").fill(PLAYGROUND_QUESTION);
       await page.getByRole("button", { name: "Ask" }).click();
 

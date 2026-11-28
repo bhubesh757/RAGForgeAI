@@ -1,6 +1,7 @@
 /** Knowledge base, document, chunk and search queries/mutations. */
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 
 import { DOCUMENT_POLL_INTERVAL_MS } from "@/config/constants";
 import { queryKeys } from "@/hooks/queryKeys";
@@ -51,13 +52,30 @@ export function useDeleteKnowledgeBase(projectId: string) {
 }
 
 export function useDocuments(projectId: string, kbId: string) {
-  return useQuery({
+  const client = useQueryClient();
+  const query = useQuery({
     queryKey: queryKeys.documents(projectId, kbId),
     queryFn: () => documentsApi.list(projectId, kbId),
     select: (r) => r.items,
-    refetchInterval: (query) =>
-      hasActiveDocuments(query.state.data?.items) ? DOCUMENT_POLL_INTERVAL_MS : false,
+    refetchInterval: (q) =>
+      hasActiveDocuments(q.state.data?.items) ? DOCUMENT_POLL_INTERVAL_MS : false,
   });
+
+  // When ingestion finishes, KB-level counts (documents/chunks) changed: refresh them.
+  const active = hasActiveDocuments(query.data);
+  const wasActive = useRef(active);
+  useEffect(() => {
+    if (wasActive.current && !active) {
+      void client.invalidateQueries({ queryKey: queryKeys.knowledgeBases(projectId), exact: true });
+      void client.invalidateQueries({
+        queryKey: queryKeys.knowledgeBase(projectId, kbId),
+        exact: true,
+      });
+    }
+    wasActive.current = active;
+  }, [active, client, projectId, kbId]);
+
+  return query;
 }
 
 /** Invalidate everything that depends on a KB's documents (list, KB counts). */
@@ -67,6 +85,7 @@ function useInvalidateDocuments(projectId: string, kbId: string) {
     Promise.all([
       client.invalidateQueries({ queryKey: queryKeys.documents(projectId, kbId) }),
       client.invalidateQueries({ queryKey: queryKeys.knowledgeBase(projectId, kbId), exact: true }),
+      client.invalidateQueries({ queryKey: queryKeys.knowledgeBases(projectId), exact: true }),
     ]);
 }
 
