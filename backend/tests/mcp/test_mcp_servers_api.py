@@ -67,7 +67,8 @@ async def test_crud_refresh_and_call(
     client: httpx.AsyncClient, auth_headers: dict[str, str], fake_server: FakeMcpServer
 ) -> None:
     pid = await create_project(client, auth_headers)
-    await _secret(client, auth_headers, pid, "FAKE_MCP_TOKEN", "tok-1234567890abcd")
+    fake = "tok-1234567890abcd"  # gitleaks:allow (test fixture)
+    await _secret(client, auth_headers, pid, "FAKE_MCP_TOKEN", fake)
     server = await _server(client, auth_headers, pid, headers_credential="FAKE_MCP_TOKEN")
     assert server["header_name"] == "Authorization"
     assert server["headers_credential"] == "FAKE_MCP_TOKEN"

@@ -47,7 +47,7 @@ export function MessageItem({
         ) : null}
 
         {!isUser && message.citations.length > 0 ? (
-          <div className="mt-3 border-t border-border pt-2">
+          <section aria-label="Sources" className="mt-3 border-t border-border pt-2">
             <h4 className="mb-1 text-xs font-semibold text-muted-foreground">Sources</h4>
             <ol className="space-y-1.5">
               {message.citations.map((c) => (
@@ -63,7 +63,7 @@ export function MessageItem({
                 </li>
               ))}
             </ol>
-          </div>
+          </section>
         ) : null}
 
         {!isUser && message.status !== "pending" ? (
