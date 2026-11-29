@@ -9,6 +9,7 @@ previous chunks intact. Failures store a client-safe ``error_message``:
 * unexpected errors store a generic message and are re-raised (details only in logs).
 """
 
+import asyncio
 import uuid
 from dataclasses import dataclass
 from pathlib import PurePosixPath
@@ -17,7 +18,7 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import Settings
-from app.core.errors import ProviderError, ProviderNotConfiguredError
+from app.core.errors import ProviderError, ProviderNotConfiguredError, ProviderRateLimitedError
 from app.db.base import utcnow
 from app.db.models import Document, DocumentStatus, KnowledgeBase
 from app.ingestion.chunking import chunk_text
@@ -97,12 +98,27 @@ async def _start_processing(
 
 
 async def _embed(
-    provider: EmbeddingProvider, texts: list[str], batch_size: int
+    provider: EmbeddingProvider, texts: list[str], settings: Settings
 ) -> list[list[float]]:
-    """Embed ``texts`` in batches of ``batch_size``."""
+    """Embed ``texts`` in batches, waiting out per-minute provider rate limits between batches.
+
+    Free-tier embedding quotas are per minute, so a large document can exceed them part-way;
+    each rate-limited batch is retried after ``embedding_rate_limit_wait_seconds`` (up to
+    ``embedding_rate_limit_retries`` times) instead of failing the whole document.
+    """
     vectors: list[list[float]] = []
+    batch_size = settings.embedding_batch_size
     for offset in range(0, len(texts), batch_size):
-        vectors.extend(await provider.embed(texts[offset : offset + batch_size]))
+        batch = texts[offset : offset + batch_size]
+        for attempt in range(settings.embedding_rate_limit_retries + 1):
+            try:
+                vectors.extend(await provider.embed(batch))
+                break
+            except ProviderRateLimitedError:
+                if attempt >= settings.embedding_rate_limit_retries:
+                    raise
+                _logger.info("embedding_rate_limited_waiting", offset=offset, attempt=attempt + 1)
+                await asyncio.sleep(settings.embedding_rate_limit_wait_seconds)
     return vectors
 
 
@@ -130,9 +146,7 @@ async def _build_index(
     chunks = chunk_text(assembled.text, knowledge_base.chunk_size, knowledge_base.chunk_overlap)
     if not chunks:
         raise _PermanentIngestionError(EMPTY_DOCUMENT_MESSAGE)
-    vectors = await _embed(
-        provider, [chunk.content for chunk in chunks], settings.embedding_batch_size
-    )
+    vectors = await _embed(provider, [chunk.content for chunk in chunks], settings)
     records = [
         ChunkRecord(
             chunk_index=chunk.index,

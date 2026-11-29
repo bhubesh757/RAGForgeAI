@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import Settings
-from app.core.errors import ProviderError
+from app.core.errors import ProviderError, ProviderRateLimitedError
 from app.db.models import Chunk, Document, DocumentStatus
 from app.ingestion.pipeline import (
     EMPTY_DOCUMENT_MESSAGE,
@@ -19,6 +19,7 @@ from app.ingestion.pipeline import (
 )
 from app.ingestion.storage import get_storage
 from app.jobs.contract import PermanentJobError
+from app.providers.embeddings.local_hash import LocalHashEmbeddingProvider
 from tests.ingestion.documents import make_docx, make_pdf
 from tests.knowledge_bases.helpers import create_kb, create_project, upload_ok
 
@@ -200,6 +201,31 @@ async def test_provider_failure_is_retryable(
     monkeypatch.undo()
     await handle_ingest_job({"document_id": uploaded["id"]}, session_factory, settings)
     assert (await _document(session_factory, uploaded["id"])).status == DocumentStatus.INDEXED
+
+
+async def test_rate_limited_embedding_batch_is_waited_out(
+    client: httpx.AsyncClient,
+    auth_headers: dict[str, str],
+    session_factory: async_sessionmaker[AsyncSession],
+    settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    project_id, kb_id = await _setup(client, auth_headers)
+    uploaded = await upload_ok(client, auth_headers, project_id, kb_id, "a.txt", b"some text")
+    original = LocalHashEmbeddingProvider.embed
+    calls: list[int] = []
+
+    async def flaky_embed(self: LocalHashEmbeddingProvider, texts: list[str]) -> list[list[float]]:
+        calls.append(1)
+        if len(calls) == 1:
+            raise ProviderRateLimitedError("Embedding provider (Gemini) rate limit exceeded")
+        return await original(self, texts)
+
+    monkeypatch.setattr(LocalHashEmbeddingProvider, "embed", flaky_embed)
+    fast = settings.model_copy(update={"embedding_rate_limit_wait_seconds": 0.0})
+    await handle_ingest_job({"document_id": uploaded["id"]}, session_factory, fast)
+    assert (await _document(session_factory, uploaded["id"])).status == DocumentStatus.INDEXED
+    assert len(calls) == 2
 
 
 async def test_unexpected_error_stores_generic_message(

@@ -1,0 +1,25 @@
+Synthetic demo data for RAGForge testing. Kaveri Commerce Pvt Ltd is a fictional company.
+
+
+
+KAVERI CUSTOMER FAQ (English / हिन्दी / தமிழ்)
+
+
+
+Q: How fast is a UPI refund? A: Refunds to UPI are completed within 2 business days of pickup.
+
+प्रश्न: UPI रिफंड कितने दिन में आता है? उत्तर: पिकअप के बाद 2 कार्य दिवसों में UPI पर रिफंड हो जाता है।
+
+கேள்வி: UPI திருப்பிச் செலுத்துதல் எவ்வளவு நாளில் வரும்? பதில்: பிக்கப் செய்த 2 வேலை நாட்களுக்குள் UPI-க்கு பணம் திரும்ப வரும்.
+
+Q: Is cash on delivery available? A: Yes, up to Rs 50,000 with a Rs 49 handling fee. Laptops above Rs 50,000 need prepaid payment.
+
+प्रश्न: क्या कैश ऑन डिलीवरी उपलब्ध है? उत्तर: हाँ, ₹50,000 तक, ₹49 हैंडलिंग शुल्क के साथ।
+
+கேள்வி: பணம் டெலிவரியின் போது செலுத்தலாமா? பதில்: ஆம், ₹50,000 வரை, ₹49 கட்டணத்துடன்.
+
+Q: What is the minimum order for free delivery? A: Rs 499. Kaveri Plus members get free delivery on every order.
+
+प्रश्न: मुफ्त डिलीवरी के लिए न्यूनतम ऑर्डर कितना है? उत्तर: ₹499।
+
+Q: Which languages does support speak? A: English, Hindi, Tamil, Telugu, Kannada, Marathi and Bengali; call 1800-555-0199 (toll free, 8 am to 10 pm IST).

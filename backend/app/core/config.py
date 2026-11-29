@@ -79,6 +79,9 @@ class Settings(BaseSettings):
     default_chunk_size: int = Field(default=1000, ge=100, le=8000)
     default_chunk_overlap: int = Field(default=150, ge=0, le=2000)
     embedding_batch_size: int = Field(default=64, ge=1, le=2048)
+    # Wait out per-minute embedding quotas (e.g. Gemini free tier) instead of failing a document.
+    embedding_rate_limit_wait_seconds: float = Field(default=65.0, ge=0, le=600)
+    embedding_rate_limit_retries: int = Field(default=4, ge=0, le=20)
 
     # Embedding providers
     default_embedding_provider: str = "local-hash"

@@ -1,0 +1,904 @@
+sku,product,category,brand,price_inr,mrp_inr,gst_rate_pct,rating,warehouse_city,cod_available,return_window_days
+KV-MOB-0001,Saral Plus 1,Mobiles,Vedam,16889,23745,18,4.8,Guwahati,yes,7
+KV-MOB-0002,Saral Pro 2,Mobiles,Vedam,81269,104133,18,4.3,Dehradun,no,7
+KV-MOB-0003,Saral Lite 3,Mobiles,Annapurna,69339,81956,18,4.3,Raipur,no,7
+KV-MOB-0004,Saral Max 4,Mobiles,Annapurna,30839,32575,18,4.7,New Delhi,yes,7
+KV-MOB-0005,Saral Utsav 5,Mobiles,Annapurna,63389,75327,18,4.9,Siliguri,no,7
+KV-MOB-0006,Saral Classic 6,Mobiles,Vedam,73829,103415,18,4.5,Agartala,no,7
+KV-MOB-0007,Saral Plus 7,Mobiles,Swadeshi Tech,53269,69334,18,4.7,Udaipur,no,7
+KV-MOB-0008,Saral Pro 8,Mobiles,Kaveri Basics,66469,100786,18,4.0,Jodhpur,no,7
+KV-MOB-0009,Saral Lite 9,Mobiles,Vedam,42049,56974,18,4.7,Faridabad,yes,7
+KV-MOB-0010,Saral Max 10,Mobiles,Vedam,49029,75087,18,4.0,Shillong,yes,7
+KV-MOB-0011,Saral Utsav 11,Mobiles,Annapurna,77099,102705,18,4.6,Raipur,no,7
+KV-MOB-0012,Saral Classic 12,Mobiles,Kaveri Basics,70569,111463,18,4.2,Gangtok,no,7
+KV-MOB-0013,Saral Plus 13,Mobiles,Annapurna,66539,75077,18,4.7,Patna,no,7
+KV-MOB-0014,Saral Pro 14,Mobiles,Annapurna,59019,85163,18,4.8,Cuttack,no,7
+KV-MOB-0015,Saral Lite 15,Mobiles,Swadeshi Tech,53469,72262,18,4.4,Panaji,no,7
+KV-MOB-0016,Saral Max 16,Mobiles,Annapurna,73809,85721,18,4.6,Gurugram,no,7
+KV-MOB-0017,Saral Utsav 17,Mobiles,Vedam,9749,15387,18,4.6,Shimla,yes,7
+KV-MOB-0018,Saral Classic 18,Mobiles,Swadeshi Tech,36879,52772,18,4.1,Siliguri,yes,7
+KV-MOB-0019,Saral Plus 19,Mobiles,Kaveri Basics,74059,111627,18,3.9,Ranchi,no,7
+KV-MOB-0020,Saral Pro 20,Mobiles,Vedam,43399,51747,18,4.8,Srinagar,yes,7
+KV-MOB-0021,Saral Lite 21,Mobiles,Annapurna,87289,136788,18,4.4,Gangtok,no,7
+KV-MOB-0022,Saral Max 22,Mobiles,Annapurna,37719,42641,18,4.8,Kolkata,yes,7
+KV-MOB-0023,Saral Utsav 23,Mobiles,Vedam,7019,10968,18,3.5,Raipur,yes,7
+KV-MOB-0024,Saral Classic 24,Mobiles,Kaveri Basics,27569,40347,18,4.8,Dehradun,yes,7
+KV-MOB-0025,Saral Plus 25,Mobiles,Vedam,19849,27110,18,4.8,Bhopal,yes,7
+KV-MOB-0026,Saral Pro 26,Mobiles,Vedam,64249,75339,18,4.3,Kanpur,no,7
+KV-MOB-0027,Saral Lite 27,Mobiles,Desi Loom,14009,21914,18,4.6,Panaji,yes,7
+KV-MOB-0028,Saral Max 28,Mobiles,Desi Loom,49139,65650,18,3.7,Gurugram,yes,7
+KV-MOB-0029,Saral Utsav 29,Mobiles,Kaveri Basics,86589,93365,18,3.9,Faridabad,no,7
+KV-MOB-0030,Saral Classic 30,Mobiles,Kaveri Basics,84569,112537,18,3.9,Nagpur,no,7
+KV-MOB-0031,Saral Plus 31,Mobiles,Annapurna,44369,69740,18,4.3,New Delhi,yes,7
+KV-MOB-0032,Saral Pro 32,Mobiles,Desi Loom,19779,25484,18,3.9,Guwahati,yes,7
+KV-MOB-0033,Saral Lite 33,Mobiles,Vedam,63319,80385,18,3.7,Chennai,no,7
+KV-MOB-0034,Saral Max 34,Mobiles,Kaveri Basics,10759,13970,18,4.5,Ranchi,yes,7
+KV-MOB-0035,Saral Utsav 35,Mobiles,Kaveri Basics,47159,52866,18,4.2,Panaji,yes,7
+KV-MOB-0036,Saral Classic 36,Mobiles,Desi Loom,20319,25693,18,4.0,Puducherry,yes,7
+KV-MOB-0037,Vega Plus 1,Mobiles,Swadeshi Tech,79049,91140,18,3.7,Faridabad,no,7
+KV-MOB-0038,Vega Pro 2,Mobiles,Annapurna,48309,58367,18,3.7,Shillong,yes,7
+KV-MOB-0039,Vega Lite 3,Mobiles,Vedam,43899,65330,18,4.6,Guwahati,yes,7
+KV-MOB-0040,Vega Max 4,Mobiles,Annapurna,26199,36812,18,4.0,Madurai,yes,7
+KV-MOB-0041,Vega Utsav 5,Mobiles,Swadeshi Tech,22149,33568,18,3.9,Pune,yes,7
+KV-MOB-0042,Vega Classic 6,Mobiles,Swadeshi Tech,16109,21838,18,4.3,Srinagar,yes,7
+KV-MOB-0043,Vega Plus 7,Mobiles,Swadeshi Tech,54299,77032,18,3.6,Raipur,no,7
+KV-MOB-0044,Vega Pro 8,Mobiles,Desi Loom,15009,16634,18,3.5,Patna,yes,7
+KV-MOB-0045,Vega Lite 9,Mobiles,Kaveri Basics,66959,88964,18,3.8,Ahmedabad,no,7
+KV-MOB-0046,Vega Max 10,Mobiles,Desi Loom,31159,37187,18,3.5,Bhopal,yes,7
+KV-MOB-0047,Vega Utsav 11,Mobiles,Swadeshi Tech,78919,100857,18,3.4,Shillong,no,7
+KV-MOB-0048,Vega Classic 12,Mobiles,Kaveri Basics,26529,29225,18,4.2,Jodhpur,yes,7
+KV-MOB-0049,Vega Plus 13,Mobiles,Vedam,33149,46214,18,4.5,Bhubaneswar,yes,7
+KV-MOB-0050,Vega Pro 14,Mobiles,Vedam,83759,97880,18,4.1,Indore,no,7
+KV-MOB-0051,Vega Lite 15,Mobiles,Vedam,63979,91155,18,4.8,Puducherry,no,7
+KV-MOB-0052,Vega Max 16,Mobiles,Swadeshi Tech,31229,33780,18,4.5,Gangtok,yes,7
+KV-MOB-0053,Vega Utsav 17,Mobiles,Swadeshi Tech,30359,44018,18,4.6,Indore,yes,7
+KV-MOB-0054,Vega Classic 18,Mobiles,Swadeshi Tech,31649,43425,18,3.4,Patna,yes,7
+KV-MOB-0055,Vega Plus 19,Mobiles,Kaveri Basics,23389,26644,18,3.6,Bengaluru,yes,7
+KV-MOB-0056,Vega Pro 20,Mobiles,Vedam,17439,24525,18,4.4,Ludhiana,yes,7
+KV-MOB-0057,Vega Lite 21,Mobiles,Swadeshi Tech,42259,54024,18,4.0,Varanasi,yes,7
+KV-MOB-0058,Vega Max 22,Mobiles,Desi Loom,61999,71355,18,3.4,Shillong,no,7
+KV-MOB-0059,Vega Utsav 23,Mobiles,Desi Loom,80799,94982,18,3.4,Imphal,no,7
+KV-MOB-0060,Vega Classic 24,Mobiles,Desi Loom,41689,65423,18,4.3,Indore,yes,7
+KV-MOB-0061,Vega Plus 25,Mobiles,Vedam,52899,79397,18,3.9,Shimla,no,7
+KV-MOB-0062,Vega Pro 26,Mobiles,Kaveri Basics,11669,16282,18,3.8,Gangtok,yes,7
+KV-MOB-0063,Vega Lite 27,Mobiles,Vedam,87529,133408,18,4.8,Panaji,no,7
+KV-MOB-0064,Vega Max 28,Mobiles,Desi Loom,65709,89290,18,3.8,Ludhiana,no,7
+KV-MOB-0065,Vega Utsav 29,Mobiles,Annapurna,38109,51517,18,4.1,Cuttack,yes,7
+KV-MOB-0066,Vega Classic 30,Mobiles,Annapurna,22599,25640,18,4.7,Shimla,yes,7
+KV-MOB-0067,Vega Plus 31,Mobiles,Vedam,74549,107074,18,4.6,Gangtok,no,7
+KV-MOB-0068,Vega Pro 32,Mobiles,Vedam,13989,20312,18,3.6,Ludhiana,yes,7
+KV-MOB-0069,Vega Lite 33,Mobiles,Vedam,89909,105141,18,4.7,Nagpur,no,7
+KV-MOB-0070,Vega Max 34,Mobiles,Annapurna,54529,73420,18,4.9,Gurugram,no,7
+KV-MOB-0071,Vega Utsav 35,Mobiles,Kaveri Basics,87109,98262,18,4.0,New Delhi,no,7
+KV-MOB-0072,Vega Classic 36,Mobiles,Vedam,32769,46343,18,3.7,Agartala,yes,7
+KV-MOB-0073,Nakshatra Plus 1,Mobiles,Swadeshi Tech,31509,35406,18,4.0,Udaipur,yes,7
+KV-MOB-0074,Nakshatra Pro 2,Mobiles,Vedam,59279,83362,18,4.8,Puducherry,no,7
+KV-MOB-0075,Nakshatra Lite 3,Mobiles,Vedam,74409,85122,18,4.2,Shillong,no,7
+KV-MOB-0076,Nakshatra Max 4,Mobiles,Desi Loom,33119,35292,18,3.6,Lucknow,yes,7
+KV-MOB-0077,Nakshatra Utsav 5,Mobiles,Swadeshi Tech,76879,93519,18,4.2,Madurai,no,7
+KV-MOB-0078,Nakshatra Classic 6,Mobiles,Kaveri Basics,57639,91747,18,4.1,Lucknow,no,7
+KV-MOB-0079,Nakshatra Plus 7,Mobiles,Swadeshi Tech,38639,54332,18,3.9,Dehradun,yes,7
+KV-MOB-0080,Nakshatra Pro 8,Mobiles,Desi Loom,17039,25656,18,4.4,Guwahati,yes,7
+KV-MOB-0081,Nakshatra Lite 9,Mobiles,Kaveri Basics,83169,90485,18,4.9,Amritsar,no,7
+KV-MOB-0082,Nakshatra Max 10,Mobiles,Desi Loom,71569,81773,18,4.0,Kozhikode,no,7
+KV-MOB-0083,Nakshatra Utsav 11,Mobiles,Annapurna,34539,43922,18,3.7,Agartala,yes,7
+KV-MOB-0084,Nakshatra Classic 12,Mobiles,Swadeshi Tech,25279,37093,18,3.9,Jammu,yes,7
+KV-MOB-0085,Nakshatra Plus 13,Mobiles,Vedam,24669,34814,18,3.6,Cuttack,yes,7
+KV-MOB-0086,Nakshatra Pro 14,Mobiles,Swadeshi Tech,34309,41052,18,4.7,New Delhi,yes,7
+KV-MOB-0087,Nakshatra Lite 15,Mobiles,Swadeshi Tech,19069,22479,18,4.9,Shimla,yes,7
+KV-MOB-0088,Nakshatra Max 16,Mobiles,Annapurna,29239,40883,18,4.0,Raipur,yes,7
+KV-MOB-0089,Nakshatra Utsav 17,Mobiles,Kaveri Basics,62959,89625,18,4.8,Indore,no,7
+KV-MOB-0090,Nakshatra Classic 18,Mobiles,Swadeshi Tech,42229,45734,18,4.0,Shimla,yes,7
+KV-MOB-0091,Nakshatra Plus 19,Mobiles,Swadeshi Tech,7879,8838,18,4.3,Ranchi,yes,7
+KV-MOB-0092,Nakshatra Pro 20,Mobiles,Annapurna,76139,115596,18,4.1,Imphal,no,7
+KV-MOB-0093,Nakshatra Lite 21,Mobiles,Kaveri Basics,10119,14301,18,4.8,Warangal,yes,7
+KV-MOB-0094,Nakshatra Max 22,Mobiles,Annapurna,8479,11304,18,4.3,Siliguri,yes,7
+KV-MOB-0095,Nakshatra Utsav 23,Mobiles,Desi Loom,13559,18256,18,3.4,Srinagar,yes,7
+KV-MOB-0096,Nakshatra Classic 24,Mobiles,Annapurna,19939,23199,18,4.4,Warangal,yes,7
+KV-MOB-0097,Nakshatra Plus 25,Mobiles,Vedam,13999,19943,18,4.2,Patna,yes,7
+KV-MOB-0098,Nakshatra Pro 26,Mobiles,Kaveri Basics,9349,10769,18,4.5,Patna,yes,7
+KV-MOB-0099,Nakshatra Lite 27,Mobiles,Swadeshi Tech,89039,110315,18,3.9,Vijayawada,no,7
+KV-MOB-0100,Nakshatra Max 28,Mobiles,Swadeshi Tech,28199,30178,18,4.1,Indore,yes,7
+KV-MOB-0101,Nakshatra Utsav 29,Mobiles,Swadeshi Tech,46899,70821,18,4.1,Amritsar,yes,7
+KV-MOB-0102,Nakshatra Classic 30,Mobiles,Annapurna,29719,36175,18,4.3,Gangtok,yes,7
+KV-MOB-0103,Nakshatra Plus 31,Mobiles,Vedam,78629,112056,18,4.5,Agartala,no,7
+KV-MOB-0104,Nakshatra Pro 32,Mobiles,Kaveri Basics,88429,134339,18,4.9,Dehradun,no,7
+KV-MOB-0105,Nakshatra Lite 33,Mobiles,Swadeshi Tech,47609,59418,18,3.5,Panaji,yes,7
+KV-MOB-0106,Nakshatra Max 34,Mobiles,Vedam,70029,93579,18,4.0,Puducherry,no,7
+KV-MOB-0107,Nakshatra Utsav 35,Mobiles,Kaveri Basics,83819,109391,18,3.7,Kolkata,no,7
+KV-MOB-0108,Nakshatra Classic 36,Mobiles,Swadeshi Tech,49639,73301,18,4.5,Imphal,yes,7
+KV-LAP-0109,Kalam Plus 1,Laptops,Swadeshi Tech,118979,148730,18,4.4,Gangtok,no,7
+KV-LAP-0110,Kalam Pro 2,Laptops,Desi Loom,53469,77573,18,3.6,Ranchi,no,7
+KV-LAP-0111,Kalam Lite 3,Laptops,Kaveri Basics,158099,190383,18,3.8,Puducherry,no,7
+KV-LAP-0112,Kalam Max 4,Laptops,Swadeshi Tech,51409,57598,18,3.7,Ranchi,no,7
+KV-LAP-0113,Kalam Utsav 5,Laptops,Desi Loom,149969,191608,18,4.3,Panaji,no,7
+KV-LAP-0114,Kalam Classic 6,Laptops,Swadeshi Tech,77409,119087,18,3.5,Guwahati,no,7
+KV-LAP-0115,Kalam Plus 7,Laptops,Desi Loom,53959,77870,18,3.5,Indore,no,7
+KV-LAP-0116,Kalam Pro 8,Laptops,Vedam,38369,58094,18,4.4,Amritsar,yes,7
+KV-LAP-0117,Kalam Lite 9,Laptops,Desi Loom,81939,108716,18,4.7,Mumbai,no,7
+KV-LAP-0118,Kalam Max 10,Laptops,Desi Loom,97079,146415,18,3.7,Patna,no,7
+KV-LAP-0119,Kalam Utsav 11,Laptops,Desi Loom,135529,170060,18,4.2,Vijayawada,no,7
+KV-LAP-0120,Kalam Classic 12,Laptops,Swadeshi Tech,145099,208619,18,4.9,Cuttack,no,7
+KV-LAP-0121,Kalam Plus 13,Laptops,Vedam,179559,236118,18,4.7,Ranchi,no,7
+KV-LAP-0122,Kalam Pro 14,Laptops,Kaveri Basics,147989,184196,18,4.4,New Delhi,no,7
+KV-LAP-0123,Kalam Lite 15,Laptops,Annapurna,47539,54865,18,4.8,Siliguri,yes,7
+KV-LAP-0124,Kalam Max 16,Laptops,Swadeshi Tech,33909,40959,18,3.9,Lucknow,yes,7
+KV-LAP-0125,Kalam Utsav 17,Laptops,Swadeshi Tech,105729,159889,18,4.1,Bhubaneswar,no,7
+KV-LAP-0126,Kalam Classic 18,Laptops,Vedam,46309,54293,18,3.9,Varanasi,yes,7
+KV-LAP-0127,Kalam Plus 19,Laptops,Kaveri Basics,126979,198328,18,4.4,Raipur,no,7
+KV-LAP-0128,Kalam Pro 20,Laptops,Kaveri Basics,150539,196234,18,3.9,Panaji,no,7
+KV-LAP-0129,Kalam Lite 21,Laptops,Kaveri Basics,159989,175075,18,3.5,Udaipur,no,7
+KV-LAP-0130,Kalam Max 22,Laptops,Kaveri Basics,177539,224130,18,4.4,Raipur,no,7
+KV-LAP-0131,Kalam Utsav 23,Laptops,Kaveri Basics,127749,144893,18,3.9,Ranchi,no,7
+KV-LAP-0132,Kalam Classic 24,Laptops,Desi Loom,45929,61734,18,3.8,Chennai,yes,7
+KV-LAP-0133,Kalam Plus 25,Laptops,Vedam,149579,199904,18,4.5,Coimbatore,no,7
+KV-LAP-0134,Kalam Pro 26,Laptops,Annapurna,144479,170933,18,4.5,Jodhpur,no,7
+KV-LAP-0135,Kalam Lite 27,Laptops,Desi Loom,140169,186809,18,4.7,Faridabad,no,7
+KV-LAP-0136,Kalam Max 28,Laptops,Vedam,35649,41044,18,3.7,Hyderabad,yes,7
+KV-LAP-0137,Kalam Utsav 29,Laptops,Annapurna,123729,162772,18,3.4,Raipur,no,7
+KV-LAP-0138,Kalam Classic 30,Laptops,Vedam,90939,118764,18,3.6,Bengaluru,no,7
+KV-LAP-0139,Kalam Plus 31,Laptops,Swadeshi Tech,167559,246620,18,4.7,Indore,no,7
+KV-LAP-0140,Kalam Pro 32,Laptops,Vedam,85909,98064,18,4.2,Puducherry,no,7
+KV-LAP-0141,Kalam Lite 33,Laptops,Kaveri Basics,158739,215101,18,4.1,Raipur,no,7
+KV-LAP-0142,Kalam Max 34,Laptops,Annapurna,158079,200840,18,3.4,Imphal,no,7
+KV-LAP-0143,Kalam Utsav 35,Laptops,Desi Loom,37229,49834,18,4.8,Shillong,yes,7
+KV-LAP-0144,Kalam Classic 36,Laptops,Desi Loom,70119,100877,18,4.3,Hubballi,no,7
+KV-LAP-0145,Arya Plus 1,Laptops,Vedam,119539,169369,18,3.9,Cuttack,no,7
+KV-LAP-0146,Arya Pro 2,Laptops,Kaveri Basics,164389,259131,18,4.8,Guwahati,no,7
+KV-LAP-0147,Arya Lite 3,Laptops,Kaveri Basics,133719,161829,18,3.7,Visakhapatnam,no,7
+KV-LAP-0148,Arya Max 4,Laptops,Swadeshi Tech,73939,102757,18,3.5,Nagpur,no,7
+KV-LAP-0149,Arya Utsav 5,Laptops,Vedam,40489,46245,18,4.4,Srinagar,yes,7
+KV-LAP-0150,Arya Classic 6,Laptops,Vedam,108739,135228,18,4.2,Mysuru,no,7
+KV-LAP-0151,Arya Plus 7,Laptops,Kaveri Basics,43089,55043,18,4.2,Mysuru,yes,7
+KV-LAP-0152,Arya Pro 8,Laptops,Desi Loom,137659,162477,18,4.2,Vadodara,no,7
+KV-LAP-0153,Arya Lite 9,Laptops,Swadeshi Tech,150769,239867,18,4.4,Faridabad,no,7
+KV-LAP-0154,Arya Max 10,Laptops,Kaveri Basics,43879,64120,18,3.6,Ludhiana,yes,7
+KV-LAP-0155,Arya Utsav 11,Laptops,Desi Loom,161469,230527,18,3.9,Vijayawada,no,7
+KV-LAP-0156,Arya Classic 12,Laptops,Kaveri Basics,117569,176109,18,3.5,Varanasi,no,7
+KV-LAP-0157,Arya Plus 13,Laptops,Vedam,130319,161104,18,4.8,Panaji,no,7
+KV-LAP-0158,Arya Pro 14,Laptops,Kaveri Basics,148559,209120,18,3.8,Raipur,no,7
+KV-LAP-0159,Arya Lite 15,Laptops,Vedam,170309,242094,18,4.4,Udaipur,no,7
+KV-LAP-0160,Arya Max 16,Laptops,Vedam,57929,61159,18,3.4,Agartala,no,7
+KV-LAP-0161,Arya Utsav 17,Laptops,Kaveri Basics,144029,170452,18,4.1,Raipur,no,7
+KV-LAP-0162,Arya Classic 18,Laptops,Annapurna,126779,141006,18,3.6,Guwahati,no,7
+KV-LAP-0163,Arya Plus 19,Laptops,Kaveri Basics,52769,68302,18,3.8,Kochi,no,7
+KV-LAP-0164,Arya Pro 20,Laptops,Kaveri Basics,90369,116959,18,3.6,Shimla,no,7
+KV-LAP-0165,Arya Lite 21,Laptops,Kaveri Basics,162949,246896,18,4.8,Cuttack,no,7
+KV-LAP-0166,Arya Max 22,Laptops,Swadeshi Tech,152869,181608,18,4.5,Agartala,no,7
+KV-LAP-0167,Arya Utsav 23,Laptops,Swadeshi Tech,104589,156877,18,3.6,Puducherry,no,7
+KV-LAP-0168,Arya Classic 24,Laptops,Swadeshi Tech,61939,89310,18,4.5,Jammu,no,7
+KV-LAP-0169,Arya Plus 25,Laptops,Swadeshi Tech,65199,74407,18,3.6,Jammu,no,7
+KV-LAP-0170,Arya Pro 26,Laptops,Vedam,49679,62944,18,4.3,Bhopal,yes,7
+KV-LAP-0171,Arya Lite 27,Laptops,Annapurna,175829,251696,18,3.9,Ranchi,no,7
+KV-LAP-0172,Arya Max 28,Laptops,Swadeshi Tech,68059,72863,18,4.3,Guwahati,no,7
+KV-LAP-0173,Arya Utsav 29,Laptops,Annapurna,77349,109725,18,3.6,Puducherry,no,7
+KV-LAP-0174,Arya Classic 30,Laptops,Kaveri Basics,131459,182269,18,4.5,Panaji,no,7
+KV-LAP-0175,Arya Plus 31,Laptops,Annapurna,119449,140257,18,4.4,Gangtok,no,7
+KV-LAP-0176,Arya Pro 32,Laptops,Vedam,157969,209832,18,4.6,Gangtok,no,7
+KV-LAP-0177,Arya Lite 33,Laptops,Desi Loom,149949,158559,18,4.2,Guwahati,no,7
+KV-LAP-0178,Arya Max 34,Laptops,Desi Loom,129279,175504,18,4.0,Ludhiana,no,7
+KV-LAP-0179,Arya Utsav 35,Laptops,Desi Loom,46229,61012,18,4.0,Kolkata,yes,7
+KV-LAP-0180,Arya Classic 36,Laptops,Swadeshi Tech,99109,105758,18,3.5,Kolkata,no,7
+KV-SAR-0181,Kanjivaram Silk Plus 1,Sarees,Kaveri Basics,6529,8497,5,3.9,Gurugram,yes,15
+KV-SAR-0182,Kanjivaram Silk Pro 2,Sarees,Swadeshi Tech,20929,32306,5,3.5,Indore,yes,15
+KV-SAR-0183,Kanjivaram Silk Lite 3,Sarees,Desi Loom,37539,48932,5,4.0,Panaji,yes,15
+KV-SAR-0184,Kanjivaram Silk Max 4,Sarees,Vedam,40669,61935,5,3.9,Kolkata,yes,15
+KV-SAR-0185,Kanjivaram Silk Utsav 5,Sarees,Desi Loom,6899,7810,5,4.1,Ludhiana,yes,15
+KV-SAR-0186,Kanjivaram Silk Classic 6,Sarees,Annapurna,45069,66002,5,3.6,Ranchi,yes,15
+KV-SAR-0187,Kanjivaram Silk Plus 7,Sarees,Kaveri Basics,33889,43817,5,3.5,Patna,yes,15
+KV-SAR-0188,Kanjivaram Silk Pro 8,Sarees,Kaveri Basics,17809,22692,5,4.0,New Delhi,yes,15
+KV-SAR-0189,Kanjivaram Silk Lite 9,Sarees,Vedam,13209,15671,5,3.6,Ranchi,yes,15
+KV-SAR-0190,Kanjivaram Silk Max 10,Sarees,Vedam,1429,1977,5,3.9,Varanasi,yes,15
+KV-SAR-0191,Kanjivaram Silk Utsav 11,Sarees,Desi Loom,38709,48413,5,4.5,Jammu,yes,15
+KV-SAR-0192,Kanjivaram Silk Classic 12,Sarees,Vedam,43049,63392,5,3.8,Coimbatore,yes,15
+KV-SAR-0193,Kanjivaram Silk Plus 13,Sarees,Vedam,42169,51485,5,4.5,Puducherry,yes,15
+KV-SAR-0194,Kanjivaram Silk Pro 14,Sarees,Kaveri Basics,26279,35622,5,3.8,Thiruvananthapuram,yes,15
+KV-SAR-0195,Kanjivaram Silk Lite 15,Sarees,Swadeshi Tech,14859,17301,5,4.8,Agartala,yes,15
+KV-SAR-0196,Kanjivaram Silk Max 16,Sarees,Vedam,8739,10660,5,3.8,Gangtok,yes,15
+KV-SAR-0197,Kanjivaram Silk Utsav 17,Sarees,Kaveri Basics,42859,66631,5,4.3,Warangal,yes,15
+KV-SAR-0198,Kanjivaram Silk Classic 18,Sarees,Kaveri Basics,34439,48681,5,4.0,Agartala,yes,15
+KV-SAR-0199,Kanjivaram Silk Plus 19,Sarees,Annapurna,30349,43144,5,4.9,Dehradun,yes,15
+KV-SAR-0200,Kanjivaram Silk Pro 20,Sarees,Vedam,37249,45758,5,4.0,Bhubaneswar,yes,15
+KV-SAR-0201,Kanjivaram Silk Lite 21,Sarees,Swadeshi Tech,37489,55700,5,4.6,Gurugram,yes,15
+KV-SAR-0202,Kanjivaram Silk Max 22,Sarees,Kaveri Basics,18229,25188,5,4.7,Cuttack,yes,15
+KV-SAR-0203,Kanjivaram Silk Utsav 23,Sarees,Kaveri Basics,26899,29962,5,3.9,Ranchi,yes,15
+KV-SAR-0204,Kanjivaram Silk Classic 24,Sarees,Swadeshi Tech,19369,20361,5,3.7,Puducherry,yes,15
+KV-SAR-0205,Kanjivaram Silk Plus 25,Sarees,Swadeshi Tech,11909,18629,5,4.8,Hubballi,yes,15
+KV-SAR-0206,Kanjivaram Silk Pro 26,Sarees,Vedam,22839,30720,5,4.3,Panaji,yes,15
+KV-SAR-0207,Kanjivaram Silk Lite 27,Sarees,Annapurna,14809,17417,5,4.4,New Delhi,yes,15
+KV-SAR-0208,Kanjivaram Silk Max 28,Sarees,Kaveri Basics,44569,71282,5,4.7,Imphal,yes,15
+KV-SAR-0209,Kanjivaram Silk Utsav 29,Sarees,Vedam,2669,3882,5,4.5,Cuttack,yes,15
+KV-SAR-0210,Kanjivaram Silk Classic 30,Sarees,Vedam,20569,29249,5,4.6,Ludhiana,yes,15
+KV-SAR-0211,Kanjivaram Silk Plus 31,Sarees,Swadeshi Tech,45679,51720,5,4.4,Patna,yes,15
+KV-SAR-0212,Kanjivaram Silk Pro 32,Sarees,Kaveri Basics,30079,32716,5,4.8,Jammu,yes,15
+KV-SAR-0213,Kanjivaram Silk Lite 33,Sarees,Desi Loom,40409,59863,5,3.8,Bhubaneswar,yes,15
+KV-SAR-0214,Kanjivaram Silk Max 34,Sarees,Desi Loom,39199,46974,5,4.5,Patna,yes,15
+KV-SAR-0215,Kanjivaram Silk Utsav 35,Sarees,Swadeshi Tech,10789,11512,5,3.6,Surat,yes,15
+KV-SAR-0216,Kanjivaram Silk Classic 36,Sarees,Annapurna,19479,30814,5,4.7,Ludhiana,yes,15
+KV-SAR-0217,Banarasi Plus 1,Sarees,Kaveri Basics,18559,22308,5,3.7,Panaji,yes,15
+KV-SAR-0218,Banarasi Pro 2,Sarees,Vedam,13219,17967,5,4.6,Jaipur,yes,15
+KV-SAR-0219,Banarasi Lite 3,Sarees,Vedam,34079,42300,5,4.6,Bhubaneswar,yes,15
+KV-SAR-0220,Banarasi Max 4,Sarees,Vedam,9119,10839,5,3.6,Siliguri,yes,15
+KV-SAR-0221,Banarasi Utsav 5,Sarees,Swadeshi Tech,29189,33715,5,4.5,Vijayawada,yes,15
+KV-SAR-0222,Banarasi Classic 6,Sarees,Vedam,23689,26636,5,4.9,Shimla,yes,15
+KV-SAR-0223,Banarasi Plus 7,Sarees,Desi Loom,48479,70068,5,4.1,Ludhiana,yes,15
+KV-SAR-0224,Banarasi Pro 8,Sarees,Swadeshi Tech,45019,58518,5,4.7,Lucknow,yes,15
+KV-SAR-0225,Banarasi Lite 9,Sarees,Swadeshi Tech,10899,17244,5,4.6,New Delhi,yes,15
+KV-SAR-0226,Banarasi Max 10,Sarees,Swadeshi Tech,23929,26848,5,4.8,Jaipur,yes,15
+KV-SAR-0227,Banarasi Utsav 11,Sarees,Annapurna,45439,49962,5,3.7,Jaipur,yes,15
+KV-SAR-0228,Banarasi Classic 12,Sarees,Kaveri Basics,45979,73173,5,3.7,Nagpur,yes,15
+KV-SAR-0229,Banarasi Plus 13,Sarees,Vedam,5409,8173,5,4.4,Visakhapatnam,yes,15
+KV-SAR-0230,Banarasi Pro 14,Sarees,Vedam,2959,4274,5,4.8,Gangtok,yes,15
+KV-SAR-0231,Banarasi Lite 15,Sarees,Swadeshi Tech,34089,52176,5,3.7,Mysuru,yes,15
+KV-SAR-0232,Banarasi Max 16,Sarees,Swadeshi Tech,27589,41071,5,4.2,Guwahati,yes,15
+KV-SAR-0233,Banarasi Utsav 17,Sarees,Kaveri Basics,31519,40607,5,4.8,Shillong,yes,15
+KV-SAR-0234,Banarasi Classic 18,Sarees,Annapurna,31829,35971,5,4.4,Mysuru,yes,15
+KV-SAR-0235,Banarasi Plus 19,Sarees,Swadeshi Tech,6689,10545,5,3.8,Shimla,yes,15
+KV-SAR-0236,Banarasi Pro 20,Sarees,Desi Loom,21229,25539,5,3.7,Shimla,yes,15
+KV-SAR-0237,Banarasi Lite 21,Sarees,Vedam,6739,8835,5,3.7,Agartala,yes,15
+KV-SAR-0238,Banarasi Max 22,Sarees,Vedam,40079,48730,5,3.9,Jammu,yes,15
+KV-SAR-0239,Banarasi Utsav 23,Sarees,Annapurna,14669,19889,5,3.7,Gangtok,yes,15
+KV-SAR-0240,Banarasi Classic 24,Sarees,Desi Loom,18989,26287,5,4.5,Amritsar,yes,15
+KV-SAR-0241,Banarasi Plus 25,Sarees,Desi Loom,13499,19605,5,4.6,Bhopal,yes,15
+KV-SAR-0242,Banarasi Pro 26,Sarees,Desi Loom,27349,39842,5,3.7,Puducherry,yes,15
+KV-SAR-0243,Banarasi Lite 27,Sarees,Desi Loom,9359,14617,5,4.3,Agartala,yes,15
+KV-SAR-0244,Banarasi Max 28,Sarees,Swadeshi Tech,41389,62909,5,4.5,Mysuru,yes,15
+KV-SAR-0245,Banarasi Utsav 29,Sarees,Kaveri Basics,34289,41206,5,4.7,Shimla,yes,15
+KV-SAR-0246,Banarasi Classic 30,Sarees,Kaveri Basics,17069,25065,5,4.7,Imphal,yes,15
+KV-SAR-0247,Banarasi Plus 31,Sarees,Kaveri Basics,36729,40982,5,4.4,Patna,yes,15
+KV-SAR-0248,Banarasi Pro 32,Sarees,Desi Loom,34849,41328,5,3.9,Guwahati,yes,15
+KV-SAR-0249,Banarasi Lite 33,Sarees,Vedam,46559,66130,5,3.4,Thiruvananthapuram,yes,15
+KV-SAR-0250,Banarasi Max 34,Sarees,Swadeshi Tech,44689,66002,5,3.8,Raipur,yes,15
+KV-SAR-0251,Banarasi Utsav 35,Sarees,Swadeshi Tech,37789,56388,5,4.0,Noida,yes,15
+KV-SAR-0252,Banarasi Classic 36,Sarees,Vedam,19699,24695,5,4.5,Madurai,yes,15
+KV-SAR-0253,Chanderi Plus 1,Sarees,Kaveri Basics,1269,1380,5,4.7,Ranchi,yes,15
+KV-SAR-0254,Chanderi Pro 2,Sarees,Desi Loom,31029,32898,5,4.1,Shimla,yes,15
+KV-SAR-0255,Chanderi Lite 3,Sarees,Annapurna,29439,43343,5,3.7,New Delhi,yes,15
+KV-SAR-0256,Chanderi Max 4,Sarees,Kaveri Basics,24609,30892,5,3.4,Hyderabad,yes,15
+KV-SAR-0257,Chanderi Utsav 5,Sarees,Annapurna,15899,20619,5,4.2,Guwahati,yes,15
+KV-SAR-0258,Chanderi Classic 6,Sarees,Annapurna,44019,66884,5,4.7,Jammu,yes,15
+KV-SAR-0259,Chanderi Plus 7,Sarees,Kaveri Basics,20179,22077,5,3.7,Ludhiana,yes,15
+KV-SAR-0260,Chanderi Pro 8,Sarees,Kaveri Basics,25519,38719,5,3.4,Bengaluru,yes,15
+KV-SAR-0261,Chanderi Lite 9,Sarees,Swadeshi Tech,1069,1220,5,3.7,Nashik,yes,15
+KV-SAR-0262,Chanderi Max 10,Sarees,Annapurna,47279,52206,5,4.8,Patna,yes,15
+KV-SAR-0263,Chanderi Utsav 11,Sarees,Kaveri Basics,40069,43873,5,4.9,Warangal,yes,15
+KV-SAR-0264,Chanderi Classic 12,Sarees,Kaveri Basics,22089,32698,5,4.6,Guwahati,yes,15
+KV-SAR-0265,Chanderi Plus 13,Sarees,Swadeshi Tech,23729,35183,5,4.3,Puducherry,yes,15
+KV-SAR-0266,Chanderi Pro 14,Sarees,Desi Loom,29019,33722,5,4.7,Dehradun,yes,15
+KV-SAR-0267,Chanderi Lite 15,Sarees,Desi Loom,36239,47842,5,4.7,Siliguri,yes,15
+KV-SAR-0268,Chanderi Max 16,Sarees,Vedam,33819,43312,5,4.0,New Delhi,yes,15
+KV-SAR-0269,Chanderi Utsav 17,Sarees,Vedam,7409,10220,5,4.8,Raipur,yes,15
+KV-SAR-0270,Chanderi Classic 18,Sarees,Annapurna,45399,59424,5,3.9,Panaji,yes,15
+KV-SAR-0271,Chanderi Plus 19,Sarees,Kaveri Basics,27109,34772,5,4.9,Indore,yes,15
+KV-SAR-0272,Chanderi Pro 20,Sarees,Annapurna,40139,53147,5,4.6,New Delhi,yes,15
+KV-SAR-0273,Chanderi Lite 21,Sarees,Swadeshi Tech,48399,66305,5,3.7,Gangtok,yes,15
+KV-SAR-0274,Chanderi Max 22,Sarees,Annapurna,7549,11638,5,4.7,New Delhi,yes,15
+KV-SAR-0275,Chanderi Utsav 23,Sarees,Annapurna,18989,24069,5,3.6,Hyderabad,yes,15
+KV-SAR-0276,Chanderi Classic 24,Sarees,Vedam,28439,42259,5,3.7,Panaji,yes,15
+KV-SAR-0277,Chanderi Plus 25,Sarees,Desi Loom,34769,48580,5,3.4,Jodhpur,yes,15
+KV-SAR-0278,Chanderi Pro 26,Sarees,Vedam,7449,8737,5,4.1,Ahmedabad,yes,15
+KV-SAR-0279,Chanderi Lite 27,Sarees,Vedam,38619,54010,5,3.9,Panaji,yes,15
+KV-SAR-0280,Chanderi Max 28,Sarees,Kaveri Basics,3799,5122,5,4.2,Shimla,yes,15
+KV-SAR-0281,Chanderi Utsav 29,Sarees,Swadeshi Tech,1429,1595,5,4.8,New Delhi,yes,15
+KV-SAR-0282,Chanderi Classic 30,Sarees,Desi Loom,40369,59033,5,3.6,Hyderabad,yes,15
+KV-SAR-0283,Chanderi Plus 31,Sarees,Annapurna,19379,28122,5,3.7,Amritsar,yes,15
+KV-SAR-0284,Chanderi Pro 32,Sarees,Desi Loom,26199,40698,5,4.0,Gangtok,yes,15
+KV-SAR-0285,Chanderi Lite 33,Sarees,Kaveri Basics,31829,45469,5,4.3,Lucknow,yes,15
+KV-SAR-0286,Chanderi Max 34,Sarees,Vedam,9309,14694,5,4.0,Siliguri,yes,15
+KV-SAR-0287,Chanderi Utsav 35,Sarees,Desi Loom,2919,3407,5,4.0,Vadodara,yes,15
+KV-SAR-0288,Chanderi Classic 36,Sarees,Swadeshi Tech,28799,33479,5,3.7,Dehradun,yes,15
+KV-SAR-0289,Pochampally Ikat Plus 1,Sarees,Swadeshi Tech,15119,23024,5,3.5,Gurugram,yes,15
+KV-SAR-0290,Pochampally Ikat Pro 2,Sarees,Swadeshi Tech,42709,47643,5,4.5,Agartala,yes,15
+KV-SAR-0291,Pochampally Ikat Lite 3,Sarees,Annapurna,21869,34582,5,4.5,Agartala,yes,15
+KV-SAR-0292,Pochampally Ikat Max 4,Sarees,Kaveri Basics,4399,5027,5,4.8,Shimla,yes,15
+KV-SAR-0293,Pochampally Ikat Utsav 5,Sarees,Swadeshi Tech,11799,12860,5,3.9,Shimla,yes,15
+KV-SAR-0294,Pochampally Ikat Classic 6,Sarees,Vedam,2599,3665,5,4.9,Puducherry,yes,15
+KV-SAR-0295,Pochampally Ikat Plus 7,Sarees,Swadeshi Tech,38049,44507,5,4.0,Indore,yes,15
+KV-SAR-0296,Pochampally Ikat Pro 8,Sarees,Kaveri Basics,10259,11588,5,3.9,Shimla,yes,15
+KV-SAR-0297,Pochampally Ikat Lite 9,Sarees,Desi Loom,6139,6452,5,4.9,Gangtok,yes,15
+KV-SAR-0298,Pochampally Ikat Max 10,Sarees,Desi Loom,4949,6832,5,3.8,Ranchi,yes,15
+KV-SAR-0299,Pochampally Ikat Utsav 11,Sarees,Swadeshi Tech,39759,44283,5,3.4,Kolkata,yes,15
+KV-SAR-0300,Pochampally Ikat Classic 12,Sarees,Annapurna,39929,58119,5,3.5,Guwahati,yes,15
+KV-SAR-0301,Pochampally Ikat Plus 13,Sarees,Kaveri Basics,18939,29306,5,3.6,Noida,yes,15
+KV-SAR-0302,Pochampally Ikat Pro 14,Sarees,Vedam,46189,71003,5,4.4,Srinagar,yes,15
+KV-SAR-0303,Pochampally Ikat Lite 15,Sarees,Vedam,24419,31872,5,4.0,Imphal,yes,15
+KV-SAR-0304,Pochampally Ikat Max 16,Sarees,Swadeshi Tech,35209,54575,5,3.8,Amritsar,yes,15
+KV-SAR-0305,Pochampally Ikat Utsav 17,Sarees,Swadeshi Tech,25899,36870,5,3.8,Bhopal,yes,15
+KV-SAR-0306,Pochampally Ikat Classic 18,Sarees,Kaveri Basics,21609,30237,5,3.6,Gangtok,yes,15
+KV-SAR-0307,Pochampally Ikat Plus 19,Sarees,Annapurna,15839,20149,5,3.5,Agartala,yes,15
+KV-SAR-0308,Pochampally Ikat Pro 20,Sarees,Desi Loom,5149,6514,5,3.5,Dehradun,yes,15
+KV-SAR-0309,Pochampally Ikat Lite 21,Sarees,Vedam,17279,21888,5,4.8,Jaipur,yes,15
+KV-SAR-0310,Pochampally Ikat Max 22,Sarees,Swadeshi Tech,28359,36439,5,4.4,Bengaluru,yes,15
+KV-SAR-0311,Pochampally Ikat Utsav 23,Sarees,Vedam,10679,12191,5,4.2,Cuttack,yes,15
+KV-SAR-0312,Pochampally Ikat Classic 24,Sarees,Vedam,23249,34088,5,4.3,Nagpur,yes,15
+KV-SAR-0313,Pochampally Ikat Plus 25,Sarees,Vedam,13149,16013,5,4.6,Gurugram,yes,15
+KV-SAR-0314,Pochampally Ikat Pro 26,Sarees,Swadeshi Tech,23009,29438,5,3.8,Pune,yes,15
+KV-SAR-0315,Pochampally Ikat Lite 27,Sarees,Kaveri Basics,40659,53368,5,4.0,Faridabad,yes,15
+KV-SAR-0316,Pochampally Ikat Max 28,Sarees,Swadeshi Tech,17929,24211,5,4.1,Patna,yes,15
+KV-SAR-0317,Pochampally Ikat Utsav 29,Sarees,Vedam,3039,3910,5,4.6,Hyderabad,yes,15
+KV-SAR-0318,Pochampally Ikat Classic 30,Sarees,Annapurna,28839,36781,5,3.9,Ranchi,yes,15
+KV-SAR-0319,Pochampally Ikat Plus 31,Sarees,Kaveri Basics,5159,7625,5,4.2,Nashik,yes,15
+KV-SAR-0320,Pochampally Ikat Pro 32,Sarees,Kaveri Basics,20509,23520,5,4.2,Pune,yes,15
+KV-SAR-0321,Pochampally Ikat Lite 33,Sarees,Annapurna,8939,9468,5,3.5,Nashik,yes,15
+KV-SAR-0322,Pochampally Ikat Max 34,Sarees,Vedam,47039,62879,5,3.9,Varanasi,yes,15
+KV-SAR-0323,Pochampally Ikat Utsav 35,Sarees,Annapurna,25749,37435,5,4.6,Mysuru,yes,15
+KV-SAR-0324,Pochampally Ikat Classic 36,Sarees,Kaveri Basics,42019,63708,5,4.6,Siliguri,yes,15
+KV-KUR-0325,Lucknowi Chikankari Plus 1,Kurtas,Annapurna,3269,3920,5,3.6,Imphal,yes,15
+KV-KUR-0326,Lucknowi Chikankari Pro 2,Kurtas,Annapurna,1239,1916,5,4.1,Srinagar,yes,15
+KV-KUR-0327,Lucknowi Chikankari Lite 3,Kurtas,Swadeshi Tech,1049,1582,5,3.7,Coimbatore,yes,15
+KV-KUR-0328,Lucknowi Chikankari Max 4,Kurtas,Vedam,2449,3889,5,4.0,Shimla,yes,15
+KV-KUR-0329,Lucknowi Chikankari Utsav 5,Kurtas,Desi Loom,4669,5064,5,4.8,Puducherry,yes,15
+KV-KUR-0330,Lucknowi Chikankari Classic 6,Kurtas,Desi Loom,5689,6201,5,4.5,Siliguri,yes,15
+KV-KUR-0331,Lucknowi Chikankari Plus 7,Kurtas,Desi Loom,3819,6062,5,3.6,Raipur,yes,15
+KV-KUR-0332,Lucknowi Chikankari Pro 8,Kurtas,Kaveri Basics,1929,2207,5,4.2,Siliguri,yes,15
+KV-KUR-0333,Lucknowi Chikankari Lite 9,Kurtas,Kaveri Basics,1089,1678,5,4.4,Panaji,yes,15
+KV-KUR-0334,Lucknowi Chikankari Max 10,Kurtas,Kaveri Basics,1479,1952,5,3.7,Surat,yes,15
+KV-KUR-0335,Lucknowi Chikankari Utsav 11,Kurtas,Vedam,6729,8919,5,4.1,Vijayawada,yes,15
+KV-KUR-0336,Lucknowi Chikankari Classic 12,Kurtas,Swadeshi Tech,5039,6195,5,4.0,Kolkata,yes,15
+KV-KUR-0337,Lucknowi Chikankari Plus 13,Kurtas,Swadeshi Tech,5109,6248,5,4.9,Agartala,yes,15
+KV-KUR-0338,Lucknowi Chikankari Pro 14,Kurtas,Vedam,1009,1587,5,3.8,Ludhiana,yes,15
+KV-KUR-0339,Lucknowi Chikankari Lite 15,Kurtas,Annapurna,5889,9289,5,4.7,Raipur,yes,15
+KV-KUR-0340,Lucknowi Chikankari Max 16,Kurtas,Kaveri Basics,2639,2811,5,4.3,Shillong,yes,15
+KV-KUR-0341,Lucknowi Chikankari Utsav 17,Kurtas,Vedam,1249,1391,5,3.4,Jaipur,yes,15
+KV-KUR-0342,Lucknowi Chikankari Classic 18,Kurtas,Swadeshi Tech,5719,7352,5,3.8,Madurai,yes,15
+KV-KUR-0343,Lucknowi Chikankari Plus 19,Kurtas,Desi Loom,689,1063,5,4.2,Srinagar,yes,15
+KV-KUR-0344,Lucknowi Chikankari Pro 20,Kurtas,Vedam,4459,5714,5,4.8,Gangtok,yes,15
+KV-KUR-0345,Lucknowi Chikankari Lite 21,Kurtas,Vedam,959,1380,5,4.8,New Delhi,yes,15
+KV-KUR-0346,Lucknowi Chikankari Max 22,Kurtas,Swadeshi Tech,5129,6255,5,3.5,Jaipur,yes,15
+KV-KUR-0347,Lucknowi Chikankari Utsav 23,Kurtas,Swadeshi Tech,6959,10148,5,3.8,Visakhapatnam,yes,15
+KV-KUR-0348,Lucknowi Chikankari Classic 24,Kurtas,Desi Loom,5429,6748,5,4.3,Hubballi,yes,15
+KV-KUR-0349,Lucknowi Chikankari Plus 25,Kurtas,Vedam,759,1133,5,3.6,Shimla,yes,15
+KV-KUR-0350,Lucknowi Chikankari Pro 26,Kurtas,Vedam,4079,6135,5,4.5,Guwahati,yes,15
+KV-KUR-0351,Lucknowi Chikankari Lite 27,Kurtas,Desi Loom,4309,6612,5,4.6,Indore,yes,15
+KV-KUR-0352,Lucknowi Chikankari Max 28,Kurtas,Desi Loom,1939,2265,5,4.0,Shimla,yes,15
+KV-KUR-0353,Lucknowi Chikankari Utsav 29,Kurtas,Kaveri Basics,4179,5347,5,3.9,Puducherry,yes,15
+KV-KUR-0354,Lucknowi Chikankari Classic 30,Kurtas,Swadeshi Tech,1419,1697,5,4.5,Bhubaneswar,yes,15
+KV-KUR-0355,Lucknowi Chikankari Plus 31,Kurtas,Vedam,2669,3538,5,4.5,Thiruvananthapuram,yes,15
+KV-KUR-0356,Lucknowi Chikankari Pro 32,Kurtas,Swadeshi Tech,2879,4470,5,4.5,Puducherry,yes,15
+KV-KUR-0357,Lucknowi Chikankari Lite 33,Kurtas,Vedam,5409,6489,5,4.9,Surat,yes,15
+KV-KUR-0358,Lucknowi Chikankari Max 34,Kurtas,Annapurna,999,1436,5,3.8,Guwahati,yes,15
+KV-KUR-0359,Lucknowi Chikankari Utsav 35,Kurtas,Swadeshi Tech,3099,4097,5,3.9,Siliguri,yes,15
+KV-KUR-0360,Lucknowi Chikankari Classic 36,Kurtas,Desi Loom,4309,5506,5,4.0,Udaipur,yes,15
+KV-KUR-0361,Khadi Plus 1,Kurtas,Swadeshi Tech,4019,5671,5,3.8,New Delhi,yes,15
+KV-KUR-0362,Khadi Pro 2,Kurtas,Swadeshi Tech,4479,5249,5,3.4,Coimbatore,yes,15
+KV-KUR-0363,Khadi Lite 3,Kurtas,Annapurna,3499,4048,5,4.7,Cuttack,yes,15
+KV-KUR-0364,Khadi Max 4,Kurtas,Vedam,4749,5015,5,4.5,Madurai,yes,15
+KV-KUR-0365,Khadi Utsav 5,Kurtas,Annapurna,2269,3413,5,4.8,Guwahati,yes,15
+KV-KUR-0366,Khadi Classic 6,Kurtas,Swadeshi Tech,4739,5095,5,4.8,Shimla,yes,15
+KV-KUR-0367,Khadi Plus 7,Kurtas,Annapurna,4499,7059,5,3.6,Bhopal,yes,15
+KV-KUR-0368,Khadi Pro 8,Kurtas,Swadeshi Tech,1729,2720,5,4.5,Raipur,yes,15
+KV-KUR-0369,Khadi Lite 9,Kurtas,Annapurna,3829,5968,5,3.9,Agartala,yes,15
+KV-KUR-0370,Khadi Max 10,Kurtas,Desi Loom,3959,6250,5,3.8,Vijayawada,yes,15
+KV-KUR-0371,Khadi Utsav 11,Kurtas,Desi Loom,3099,4731,5,4.9,Chennai,yes,15
+KV-KUR-0372,Khadi Classic 12,Kurtas,Swadeshi Tech,1709,2309,5,3.6,Gangtok,yes,15
+KV-KUR-0373,Khadi Plus 13,Kurtas,Desi Loom,5849,8311,5,4.7,Nashik,yes,15
+KV-KUR-0374,Khadi Pro 14,Kurtas,Annapurna,5469,7350,5,4.6,Imphal,yes,15
+KV-KUR-0375,Khadi Lite 15,Kurtas,Vedam,3859,4590,5,4.3,Vijayawada,yes,15
+KV-KUR-0376,Khadi Max 16,Kurtas,Annapurna,5529,7611,5,4.2,New Delhi,yes,15
+KV-KUR-0377,Khadi Utsav 17,Kurtas,Annapurna,2559,3290,5,4.5,Bhopal,yes,15
+KV-KUR-0378,Khadi Classic 18,Kurtas,Vedam,6779,7829,5,4.7,Udaipur,yes,15
+KV-KUR-0379,Khadi Plus 19,Kurtas,Annapurna,5059,6670,5,4.2,Jammu,yes,15
+KV-KUR-0380,Khadi Pro 20,Kurtas,Kaveri Basics,3769,4769,5,3.7,Siliguri,yes,15
+KV-KUR-0381,Khadi Lite 21,Kurtas,Kaveri Basics,6219,8202,5,3.8,Bhubaneswar,yes,15
+KV-KUR-0382,Khadi Max 22,Kurtas,Kaveri Basics,3149,4728,5,3.6,Kochi,yes,15
+KV-KUR-0383,Khadi Utsav 23,Kurtas,Desi Loom,4189,6318,5,4.3,Bhubaneswar,yes,15
+KV-KUR-0384,Khadi Classic 24,Kurtas,Swadeshi Tech,5489,5857,5,4.2,Cuttack,yes,15
+KV-KUR-0385,Khadi Plus 25,Kurtas,Vedam,5799,9204,5,4.6,Cuttack,yes,15
+KV-KUR-0386,Khadi Pro 26,Kurtas,Kaveri Basics,2799,2984,5,4.9,Raipur,yes,15
+KV-KUR-0387,Khadi Lite 27,Kurtas,Desi Loom,4289,6672,5,3.7,Raipur,yes,15
+KV-KUR-0388,Khadi Max 28,Kurtas,Annapurna,1419,2170,5,3.8,Chennai,yes,15
+KV-KUR-0389,Khadi Utsav 29,Kurtas,Desi Loom,6909,8468,5,3.6,Thiruvananthapuram,yes,15
+KV-KUR-0390,Khadi Classic 30,Kurtas,Vedam,4239,5507,5,4.0,Vijayawada,yes,15
+KV-KUR-0391,Khadi Plus 31,Kurtas,Swadeshi Tech,5519,7261,5,3.9,Imphal,yes,15
+KV-KUR-0392,Khadi Pro 32,Kurtas,Kaveri Basics,1769,2018,5,4.5,Warangal,yes,15
+KV-KUR-0393,Khadi Lite 33,Kurtas,Vedam,1389,2138,5,4.1,Shillong,yes,15
+KV-KUR-0394,Khadi Max 34,Kurtas,Annapurna,1979,2372,5,4.7,Agartala,yes,15
+KV-KUR-0395,Khadi Utsav 35,Kurtas,Kaveri Basics,2429,3313,5,4.0,Gangtok,yes,15
+KV-KUR-0396,Khadi Classic 36,Kurtas,Desi Loom,3879,5843,5,4.8,Jaipur,yes,15
+KV-KUR-0397,Block Print Plus 1,Kurtas,Kaveri Basics,1779,2730,5,4.2,Raipur,yes,15
+KV-KUR-0398,Block Print Pro 2,Kurtas,Swadeshi Tech,6479,9282,5,4.8,New Delhi,yes,15
+KV-KUR-0399,Block Print Lite 3,Kurtas,Swadeshi Tech,2339,2550,5,4.6,Shillong,yes,15
+KV-KUR-0400,Block Print Max 4,Kurtas,Annapurna,3069,3348,5,3.6,Puducherry,yes,15
+KV-KUR-0401,Block Print Utsav 5,Kurtas,Swadeshi Tech,659,922,5,4.0,Agartala,yes,15
+KV-KUR-0402,Block Print Classic 6,Kurtas,Annapurna,1009,1159,5,4.8,Panaji,yes,15
+KV-KUR-0403,Block Print Plus 7,Kurtas,Vedam,4019,6254,5,3.7,Ludhiana,yes,15
+KV-KUR-0404,Block Print Pro 8,Kurtas,Swadeshi Tech,819,925,5,4.7,Jammu,yes,15
+KV-KUR-0405,Block Print Lite 9,Kurtas,Swadeshi Tech,2799,3600,5,3.9,Raipur,yes,15
+KV-KUR-0406,Block Print Max 10,Kurtas,Vedam,6819,7994,5,3.4,Shimla,yes,15
+KV-KUR-0407,Block Print Utsav 11,Kurtas,Annapurna,3449,4241,5,3.9,Jodhpur,yes,15
+KV-KUR-0408,Block Print Classic 12,Kurtas,Desi Loom,3429,3988,5,3.8,Vadodara,yes,15
+KV-KUR-0409,Block Print Plus 13,Kurtas,Kaveri Basics,3899,6099,5,3.7,Warangal,yes,15
+KV-KUR-0410,Block Print Pro 14,Kurtas,Vedam,5169,7714,5,4.2,Kozhikode,yes,15
+KV-KUR-0411,Block Print Lite 15,Kurtas,Vedam,1619,2414,5,3.7,Warangal,yes,15
+KV-KUR-0412,Block Print Max 16,Kurtas,Kaveri Basics,5999,8587,5,3.6,Raipur,yes,15
+KV-KUR-0413,Block Print Utsav 17,Kurtas,Swadeshi Tech,1429,1755,5,4.7,Cuttack,yes,15
+KV-KUR-0414,Block Print Classic 18,Kurtas,Swadeshi Tech,4139,4991,5,3.8,Warangal,yes,15
+KV-KUR-0415,Block Print Plus 19,Kurtas,Swadeshi Tech,1019,1574,5,4.6,Raipur,yes,15
+KV-KUR-0416,Block Print Pro 20,Kurtas,Vedam,4539,6898,5,4.3,Kolkata,yes,15
+KV-KUR-0417,Block Print Lite 21,Kurtas,Desi Loom,3519,5071,5,3.5,Shillong,yes,15
+KV-KUR-0418,Block Print Max 22,Kurtas,Desi Loom,4989,5268,5,3.8,Cuttack,yes,15
+KV-KUR-0419,Block Print Utsav 23,Kurtas,Vedam,1429,1506,5,4.1,Patna,yes,15
+KV-KUR-0420,Block Print Classic 24,Kurtas,Kaveri Basics,839,1331,5,4.6,Agartala,yes,15
+KV-KUR-0421,Block Print Plus 25,Kurtas,Annapurna,5539,7052,5,3.6,Puducherry,yes,15
+KV-KUR-0422,Block Print Pro 26,Kurtas,Desi Loom,4279,6369,5,4.1,Ranchi,yes,15
+KV-KUR-0423,Block Print Lite 27,Kurtas,Annapurna,3459,3997,5,4.2,Agartala,yes,15
+KV-KUR-0424,Block Print Max 28,Kurtas,Annapurna,3999,5226,5,3.6,Surat,yes,15
+KV-KUR-0425,Block Print Utsav 29,Kurtas,Desi Loom,5839,7716,5,4.9,Bhopal,yes,15
+KV-KUR-0426,Block Print Classic 30,Kurtas,Kaveri Basics,4629,5539,5,3.6,Shillong,yes,15
+KV-KUR-0427,Block Print Plus 31,Kurtas,Annapurna,5009,5690,5,3.5,New Delhi,yes,15
+KV-KUR-0428,Block Print Pro 32,Kurtas,Swadeshi Tech,1599,1810,5,3.5,New Delhi,yes,15
+KV-KUR-0429,Block Print Lite 33,Kurtas,Swadeshi Tech,3649,5158,5,4.6,Cuttack,yes,15
+KV-KUR-0430,Block Print Max 34,Kurtas,Kaveri Basics,639,855,5,4.2,Ranchi,yes,15
+KV-KUR-0431,Block Print Utsav 35,Kurtas,Desi Loom,4009,5354,5,4.6,Raipur,yes,15
+KV-KUR-0432,Block Print Classic 36,Kurtas,Annapurna,6819,7299,5,3.5,Bhubaneswar,yes,15
+KV-KIT-0433,Pressure Cooker Plus 1,Kitchen,Kaveri Basics,6049,9480,12,4.7,Visakhapatnam,yes,10
+KV-KIT-0434,Pressure Cooker Pro 2,Kitchen,Annapurna,1909,2929,12,4.9,Dehradun,yes,10
+KV-KIT-0435,Pressure Cooker Lite 3,Kitchen,Vedam,11809,15342,12,4.2,Cuttack,yes,10
+KV-KIT-0436,Pressure Cooker Max 4,Kitchen,Kaveri Basics,5839,7628,12,4.1,Raipur,yes,10
+KV-KIT-0437,Pressure Cooker Utsav 5,Kitchen,Swadeshi Tech,9269,14229,12,3.7,Siliguri,yes,10
+KV-KIT-0438,Pressure Cooker Classic 6,Kitchen,Annapurna,12809,20202,12,4.0,Raipur,yes,10
+KV-KIT-0439,Pressure Cooker Plus 7,Kitchen,Desi Loom,5899,9235,12,3.9,Ranchi,yes,10
+KV-KIT-0440,Pressure Cooker Pro 8,Kitchen,Swadeshi Tech,3909,5163,12,4.4,Indore,yes,10
+KV-KIT-0441,Pressure Cooker Lite 9,Kitchen,Swadeshi Tech,8379,12314,12,4.5,Cuttack,yes,10
+KV-KIT-0442,Pressure Cooker Max 10,Kitchen,Desi Loom,12429,13144,12,4.6,Faridabad,yes,10
+KV-KIT-0443,Pressure Cooker Utsav 11,Kitchen,Vedam,3639,5679,12,3.6,New Delhi,yes,10
+KV-KIT-0444,Pressure Cooker Classic 12,Kitchen,Vedam,3059,3521,12,3.5,Vijayawada,yes,10
+KV-KIT-0445,Pressure Cooker Plus 13,Kitchen,Swadeshi Tech,499,682,12,4.0,Agartala,yes,10
+KV-KIT-0446,Pressure Cooker Pro 14,Kitchen,Vedam,1699,2233,12,4.1,Panaji,yes,10
+KV-KIT-0447,Pressure Cooker Lite 15,Kitchen,Desi Loom,3709,5905,12,4.4,Panaji,yes,10
+KV-KIT-0448,Pressure Cooker Max 16,Kitchen,Annapurna,6129,7619,12,4.6,Patna,yes,10
+KV-KIT-0449,Pressure Cooker Utsav 17,Kitchen,Swadeshi Tech,9039,12617,12,4.5,Amritsar,yes,10
+KV-KIT-0450,Pressure Cooker Classic 18,Kitchen,Swadeshi Tech,4509,6600,12,3.6,Cuttack,yes,10
+KV-KIT-0451,Pressure Cooker Plus 19,Kitchen,Kaveri Basics,10939,12325,12,4.4,Bengaluru,yes,10
+KV-KIT-0452,Pressure Cooker Pro 20,Kitchen,Annapurna,5299,7303,12,3.7,Surat,yes,10
+KV-KIT-0453,Pressure Cooker Lite 21,Kitchen,Annapurna,8679,12028,12,3.5,Faridabad,yes,10
+KV-KIT-0454,Pressure Cooker Max 22,Kitchen,Desi Loom,7879,8578,12,3.8,Visakhapatnam,yes,10
+KV-KIT-0455,Pressure Cooker Utsav 23,Kitchen,Swadeshi Tech,7549,12050,12,3.4,Panaji,yes,10
+KV-KIT-0456,Pressure Cooker Classic 24,Kitchen,Annapurna,10609,14442,12,4.8,Shillong,yes,10
+KV-KIT-0457,Pressure Cooker Plus 25,Kitchen,Desi Loom,4049,4554,12,3.9,Gurugram,yes,10
+KV-KIT-0458,Pressure Cooker Pro 26,Kitchen,Kaveri Basics,969,1530,12,4.2,Bhubaneswar,yes,10
+KV-KIT-0459,Pressure Cooker Lite 27,Kitchen,Desi Loom,6669,8511,12,4.9,Ranchi,yes,10
+KV-KIT-0460,Pressure Cooker Max 28,Kitchen,Swadeshi Tech,12279,14350,12,4.6,Mysuru,yes,10
+KV-KIT-0461,Pressure Cooker Utsav 29,Kitchen,Swadeshi Tech,12859,15604,12,4.8,Puducherry,yes,10
+KV-KIT-0462,Pressure Cooker Classic 30,Kitchen,Annapurna,2509,2699,12,4.1,Raipur,yes,10
+KV-KIT-0463,Pressure Cooker Plus 31,Kitchen,Swadeshi Tech,7139,8342,12,3.6,Patna,yes,10
+KV-KIT-0464,Pressure Cooker Pro 32,Kitchen,Vedam,4049,6014,12,4.1,Mysuru,yes,10
+KV-KIT-0465,Pressure Cooker Lite 33,Kitchen,Desi Loom,10759,14141,12,3.5,Agartala,yes,10
+KV-KIT-0466,Pressure Cooker Max 34,Kitchen,Kaveri Basics,9139,11591,12,4.8,Raipur,yes,10
+KV-KIT-0467,Pressure Cooker Utsav 35,Kitchen,Desi Loom,12549,15159,12,3.7,Jammu,yes,10
+KV-KIT-0468,Pressure Cooker Classic 36,Kitchen,Annapurna,10269,13901,12,4.2,Nashik,yes,10
+KV-KIT-0469,Tawa Plus 1,Kitchen,Swadeshi Tech,4149,5664,12,4.7,Agartala,yes,10
+KV-KIT-0470,Tawa Pro 2,Kitchen,Desi Loom,9159,10446,12,4.4,Lucknow,yes,10
+KV-KIT-0471,Tawa Lite 3,Kitchen,Swadeshi Tech,8329,9131,12,4.7,Warangal,yes,10
+KV-KIT-0472,Tawa Max 4,Kitchen,Swadeshi Tech,5729,6634,12,3.7,Bengaluru,yes,10
+KV-KIT-0473,Tawa Utsav 5,Kitchen,Kaveri Basics,10639,13543,12,4.2,Kanpur,yes,10
+KV-KIT-0474,Tawa Classic 6,Kitchen,Annapurna,5259,8333,12,3.5,New Delhi,yes,10
+KV-KIT-0475,Tawa Plus 7,Kitchen,Kaveri Basics,3699,4363,12,3.9,New Delhi,yes,10
+KV-KIT-0476,Tawa Pro 8,Kitchen,Annapurna,3989,4992,12,3.5,Guwahati,yes,10
+KV-KIT-0477,Tawa Lite 9,Kitchen,Vedam,959,1265,12,4.3,Puducherry,yes,10
+KV-KIT-0478,Tawa Max 10,Kitchen,Annapurna,12019,14650,12,4.2,Ludhiana,yes,10
+KV-KIT-0479,Tawa Utsav 11,Kitchen,Kaveri Basics,859,1140,12,3.5,Chennai,yes,10
+KV-KIT-0480,Tawa Classic 12,Kitchen,Desi Loom,2089,2262,12,4.0,Dehradun,yes,10
+KV-KIT-0481,Tawa Plus 13,Kitchen,Annapurna,12799,14012,12,4.7,Vijayawada,yes,10
+KV-KIT-0482,Tawa Pro 14,Kitchen,Vedam,10239,14747,12,4.6,Ahmedabad,yes,10
+KV-KIT-0483,Tawa Lite 15,Kitchen,Swadeshi Tech,859,1306,12,3.8,Kochi,yes,10
+KV-KIT-0484,Tawa Max 16,Kitchen,Vedam,5459,6018,12,4.6,Guwahati,yes,10
+KV-KIT-0485,Tawa Utsav 17,Kitchen,Annapurna,11389,14453,12,4.7,Kolkata,yes,10
+KV-KIT-0486,Tawa Classic 18,Kitchen,Kaveri Basics,12809,14739,12,4.3,Vadodara,yes,10
+KV-KIT-0487,Tawa Plus 19,Kitchen,Kaveri Basics,5179,5857,12,3.4,Patna,yes,10
+KV-KIT-0488,Tawa Pro 20,Kitchen,Desi Loom,12899,18552,12,4.2,Raipur,yes,10
+KV-KIT-0489,Tawa Lite 21,Kitchen,Annapurna,12809,18186,12,4.6,Mumbai,yes,10
+KV-KIT-0490,Tawa Max 22,Kitchen,Annapurna,3569,4566,12,3.6,Amritsar,yes,10
+KV-KIT-0491,Tawa Utsav 23,Kitchen,Swadeshi Tech,4879,6661,12,3.7,Lucknow,yes,10
+KV-KIT-0492,Tawa Classic 24,Kitchen,Annapurna,1939,2738,12,4.7,Srinagar,yes,10
+KV-KIT-0493,Tawa Plus 25,Kitchen,Swadeshi Tech,959,1411,12,4.9,Vadodara,yes,10
+KV-KIT-0494,Tawa Pro 26,Kitchen,Annapurna,3479,3840,12,4.9,Noida,yes,10
+KV-KIT-0495,Tawa Lite 27,Kitchen,Desi Loom,2969,3994,12,3.6,Raipur,yes,10
+KV-KIT-0496,Tawa Max 28,Kitchen,Vedam,2539,2924,12,3.8,Jaipur,yes,10
+KV-KIT-0497,Tawa Utsav 29,Kitchen,Desi Loom,12889,14389,12,3.7,Thiruvananthapuram,yes,10
+KV-KIT-0498,Tawa Classic 30,Kitchen,Kaveri Basics,9599,10153,12,4.6,Noida,yes,10
+KV-KIT-0499,Tawa Plus 31,Kitchen,Swadeshi Tech,11689,15169,12,4.5,Imphal,yes,10
+KV-KIT-0500,Tawa Pro 32,Kitchen,Swadeshi Tech,1939,2242,12,4.3,Dehradun,yes,10
+KV-KIT-0501,Tawa Lite 33,Kitchen,Kaveri Basics,4959,7309,12,4.6,New Delhi,yes,10
+KV-KIT-0502,Tawa Max 34,Kitchen,Desi Loom,6829,9242,12,3.9,Srinagar,yes,10
+KV-KIT-0503,Tawa Utsav 35,Kitchen,Annapurna,1749,2279,12,3.6,Bhopal,yes,10
+KV-KIT-0504,Tawa Classic 36,Kitchen,Kaveri Basics,11219,17033,12,4.4,New Delhi,yes,10
+KV-KIT-0505,Mixer Grinder Plus 1,Kitchen,Vedam,11629,13908,12,3.9,Faridabad,yes,10
+KV-KIT-0506,Mixer Grinder Pro 2,Kitchen,Swadeshi Tech,8389,11062,12,4.2,Dehradun,yes,10
+KV-KIT-0507,Mixer Grinder Lite 3,Kitchen,Vedam,3859,5188,12,4.5,Nagpur,yes,10
+KV-KIT-0508,Mixer Grinder Max 4,Kitchen,Swadeshi Tech,3179,4972,12,3.5,Raipur,yes,10
+KV-KIT-0509,Mixer Grinder Utsav 5,Kitchen,Kaveri Basics,7859,8543,12,3.8,Vijayawada,yes,10
+KV-KIT-0510,Mixer Grinder Classic 6,Kitchen,Desi Loom,7809,8345,12,4.7,Raipur,yes,10
+KV-KIT-0511,Mixer Grinder Plus 7,Kitchen,Vedam,10059,10909,12,4.2,Jodhpur,yes,10
+KV-KIT-0512,Mixer Grinder Pro 8,Kitchen,Swadeshi Tech,8919,13706,12,3.4,Hyderabad,yes,10
+KV-KIT-0513,Mixer Grinder Lite 9,Kitchen,Annapurna,10959,13408,12,3.5,Imphal,yes,10
+KV-KIT-0514,Mixer Grinder Max 10,Kitchen,Vedam,8499,10204,12,3.4,Gurugram,yes,10
+KV-KIT-0515,Mixer Grinder Utsav 11,Kitchen,Annapurna,4319,5442,12,3.5,Shillong,yes,10
+KV-KIT-0516,Mixer Grinder Classic 12,Kitchen,Annapurna,4169,4430,12,3.7,Vijayawada,yes,10
+KV-KIT-0517,Mixer Grinder Plus 13,Kitchen,Kaveri Basics,4559,4936,12,4.9,Lucknow,yes,10
+KV-KIT-0518,Mixer Grinder Pro 14,Kitchen,Swadeshi Tech,7369,11626,12,3.5,Bhubaneswar,yes,10
+KV-KIT-0519,Mixer Grinder Lite 15,Kitchen,Kaveri Basics,9939,14356,12,4.4,Imphal,yes,10
+KV-KIT-0520,Mixer Grinder Max 16,Kitchen,Vedam,9089,13866,12,4.7,Visakhapatnam,yes,10
+KV-KIT-0521,Mixer Grinder Utsav 17,Kitchen,Annapurna,1619,1810,12,4.1,Noida,yes,10
+KV-KIT-0522,Mixer Grinder Classic 18,Kitchen,Vedam,4219,6309,12,3.8,Indore,yes,10
+KV-KIT-0523,Mixer Grinder Plus 19,Kitchen,Vedam,3899,5625,12,4.4,Noida,yes,10
+KV-KIT-0524,Mixer Grinder Pro 20,Kitchen,Kaveri Basics,1559,1641,12,4.4,Raipur,yes,10
+KV-KIT-0525,Mixer Grinder Lite 21,Kitchen,Swadeshi Tech,5789,6197,12,4.2,Agartala,yes,10
+KV-KIT-0526,Mixer Grinder Max 22,Kitchen,Desi Loom,7989,10119,12,4.8,Shimla,yes,10
+KV-KIT-0527,Mixer Grinder Utsav 23,Kitchen,Desi Loom,10089,11571,12,3.8,New Delhi,yes,10
+KV-KIT-0528,Mixer Grinder Classic 24,Kitchen,Annapurna,8339,11808,12,4.5,Jammu,yes,10
+KV-KIT-0529,Mixer Grinder Plus 25,Kitchen,Vedam,8289,9955,12,3.8,Bhubaneswar,yes,10
+KV-KIT-0530,Mixer Grinder Pro 26,Kitchen,Annapurna,1799,2698,12,4.9,Bengaluru,yes,10
+KV-KIT-0531,Mixer Grinder Lite 27,Kitchen,Annapurna,9249,11358,12,3.9,Indore,yes,10
+KV-KIT-0532,Mixer Grinder Max 28,Kitchen,Vedam,7949,9429,12,4.8,Mysuru,yes,10
+KV-KIT-0533,Mixer Grinder Utsav 29,Kitchen,Desi Loom,5049,6217,12,4.3,Raipur,yes,10
+KV-KIT-0534,Mixer Grinder Classic 30,Kitchen,Annapurna,12919,16891,12,3.7,Hubballi,yes,10
+KV-KIT-0535,Mixer Grinder Plus 31,Kitchen,Kaveri Basics,3819,4766,12,3.8,Imphal,yes,10
+KV-KIT-0536,Mixer Grinder Pro 32,Kitchen,Vedam,6869,8739,12,4.8,Indore,yes,10
+KV-KIT-0537,Mixer Grinder Lite 33,Kitchen,Swadeshi Tech,849,1347,12,3.5,Agartala,yes,10
+KV-KIT-0538,Mixer Grinder Max 34,Kitchen,Vedam,1669,2347,12,4.2,Kanpur,yes,10
+KV-KIT-0539,Mixer Grinder Utsav 35,Kitchen,Vedam,12369,18781,12,3.8,Patna,yes,10
+KV-KIT-0540,Mixer Grinder Classic 36,Kitchen,Swadeshi Tech,11259,13622,12,4.6,Udaipur,yes,10
+KV-GRO-0541,Basmati Rice 5kg Plus 1,Groceries,Annapurna,599,671,5,3.7,Bhopal,yes,10
+KV-GRO-0542,Basmati Rice 5kg Pro 2,Groceries,Kaveri Basics,229,291,5,4.0,Imphal,yes,10
+KV-GRO-0543,Basmati Rice 5kg Lite 3,Groceries,Desi Loom,109,138,5,4.8,Jammu,yes,10
+KV-GRO-0544,Basmati Rice 5kg Max 4,Groceries,Annapurna,169,230,5,4.3,Warangal,yes,10
+KV-GRO-0545,Basmati Rice 5kg Utsav 5,Groceries,Annapurna,529,646,5,3.6,Guwahati,yes,10
+KV-GRO-0546,Basmati Rice 5kg Classic 6,Groceries,Swadeshi Tech,1239,1858,5,4.5,Guwahati,yes,10
+KV-GRO-0547,Basmati Rice 5kg Plus 7,Groceries,Annapurna,449,554,5,4.7,Varanasi,yes,10
+KV-GRO-0548,Basmati Rice 5kg Pro 8,Groceries,Desi Loom,149,219,5,3.8,Panaji,yes,10
+KV-GRO-0549,Basmati Rice 5kg Lite 9,Groceries,Kaveri Basics,1139,1775,5,3.6,Jammu,yes,10
+KV-GRO-0550,Basmati Rice 5kg Max 10,Groceries,Vedam,1159,1461,5,4.4,Agartala,yes,10
+KV-GRO-0551,Basmati Rice 5kg Utsav 11,Groceries,Swadeshi Tech,229,320,5,3.5,Ranchi,yes,10
+KV-GRO-0552,Basmati Rice 5kg Classic 12,Groceries,Swadeshi Tech,1159,1613,5,4.2,Surat,yes,10
+KV-GRO-0553,Basmati Rice 5kg Plus 13,Groceries,Swadeshi Tech,689,967,5,4.6,Ludhiana,yes,10
+KV-GRO-0554,Basmati Rice 5kg Pro 14,Groceries,Desi Loom,1029,1422,5,4.3,Indore,yes,10
+KV-GRO-0555,Basmati Rice 5kg Lite 15,Groceries,Desi Loom,1209,1852,5,4.3,Ahmedabad,yes,10
+KV-GRO-0556,Basmati Rice 5kg Max 16,Groceries,Swadeshi Tech,229,253,5,3.5,Dehradun,yes,10
+KV-GRO-0557,Basmati Rice 5kg Utsav 17,Groceries,Annapurna,969,1474,5,4.8,Bhubaneswar,yes,10
+KV-GRO-0558,Basmati Rice 5kg Classic 18,Groceries,Desi Loom,199,218,5,4.7,Patna,yes,10
+KV-GRO-0559,Basmati Rice 5kg Plus 19,Groceries,Desi Loom,219,313,5,4.4,Kozhikode,yes,10
+KV-GRO-0560,Basmati Rice 5kg Pro 20,Groceries,Vedam,1079,1474,5,4.7,Dehradun,yes,10
+KV-GRO-0561,Basmati Rice 5kg Lite 21,Groceries,Swadeshi Tech,949,1506,5,4.6,Faridabad,yes,10
+KV-GRO-0562,Basmati Rice 5kg Max 22,Groceries,Swadeshi Tech,289,355,5,3.8,Hubballi,yes,10
+KV-GRO-0563,Basmati Rice 5kg Utsav 23,Groceries,Vedam,489,625,5,4.4,Shillong,yes,10
+KV-GRO-0564,Basmati Rice 5kg Classic 24,Groceries,Vedam,369,466,5,4.0,Agartala,yes,10
+KV-GRO-0565,Basmati Rice 5kg Plus 25,Groceries,Annapurna,499,722,5,4.8,Raipur,yes,10
+KV-GRO-0566,Basmati Rice 5kg Pro 26,Groceries,Kaveri Basics,1029,1196,5,3.8,Cuttack,yes,10
+KV-GRO-0567,Basmati Rice 5kg Lite 27,Groceries,Annapurna,779,1159,5,4.0,Warangal,yes,10
+KV-GRO-0568,Basmati Rice 5kg Max 28,Groceries,Vedam,999,1522,5,3.5,Cuttack,yes,10
+KV-GRO-0569,Basmati Rice 5kg Utsav 29,Groceries,Swadeshi Tech,249,338,5,3.9,Warangal,yes,10
+KV-GRO-0570,Basmati Rice 5kg Classic 30,Groceries,Vedam,279,311,5,4.2,Gangtok,yes,10
+KV-GRO-0571,Basmati Rice 5kg Plus 31,Groceries,Swadeshi Tech,269,293,5,4.1,Patna,yes,10
+KV-GRO-0572,Basmati Rice 5kg Pro 32,Groceries,Desi Loom,129,199,5,3.8,Indore,yes,10
+KV-GRO-0573,Basmati Rice 5kg Lite 33,Groceries,Kaveri Basics,159,189,5,4.8,Indore,yes,10
+KV-GRO-0574,Basmati Rice 5kg Max 34,Groceries,Desi Loom,139,214,5,3.5,Raipur,yes,10
+KV-GRO-0575,Basmati Rice 5kg Utsav 35,Groceries,Annapurna,479,701,5,3.8,Bhopal,yes,10
+KV-GRO-0576,Basmati Rice 5kg Classic 36,Groceries,Vedam,129,162,5,4.0,Madurai,yes,10
+KV-GRO-0577,Toor Dal 1kg Plus 1,Groceries,Vedam,1029,1577,5,3.9,New Delhi,yes,10
+KV-GRO-0578,Toor Dal 1kg Pro 2,Groceries,Kaveri Basics,429,486,5,3.9,Hyderabad,yes,10
+KV-GRO-0579,Toor Dal 1kg Lite 3,Groceries,Kaveri Basics,859,1123,5,4.5,Chennai,yes,10
+KV-GRO-0580,Toor Dal 1kg Max 4,Groceries,Swadeshi Tech,549,736,5,3.6,Kochi,yes,10
+KV-GRO-0581,Toor Dal 1kg Utsav 5,Groceries,Kaveri Basics,439,526,5,4.2,Panaji,yes,10
+KV-GRO-0582,Toor Dal 1kg Classic 6,Groceries,Desi Loom,189,231,5,4.4,New Delhi,yes,10
+KV-GRO-0583,Toor Dal 1kg Plus 7,Groceries,Vedam,679,945,5,4.4,Puducherry,yes,10
+KV-GRO-0584,Toor Dal 1kg Pro 8,Groceries,Swadeshi Tech,709,764,5,4.6,Shillong,yes,10
+KV-GRO-0585,Toor Dal 1kg Lite 9,Groceries,Annapurna,239,381,5,3.8,Shillong,yes,10
+KV-GRO-0586,Toor Dal 1kg Max 10,Groceries,Swadeshi Tech,869,1202,5,4.3,Guwahati,yes,10
+KV-GRO-0587,Toor Dal 1kg Utsav 11,Groceries,Swadeshi Tech,379,505,5,4.3,Cuttack,yes,10
+KV-GRO-0588,Toor Dal 1kg Classic 12,Groceries,Kaveri Basics,809,859,5,3.9,Coimbatore,yes,10
+KV-GRO-0589,Toor Dal 1kg Plus 13,Groceries,Annapurna,499,777,5,4.9,Ranchi,yes,10
+KV-GRO-0590,Toor Dal 1kg Pro 14,Groceries,Annapurna,1209,1324,5,3.9,Srinagar,yes,10
+KV-GRO-0591,Toor Dal 1kg Lite 15,Groceries,Kaveri Basics,1059,1227,5,4.1,Guwahati,yes,10
+KV-GRO-0592,Toor Dal 1kg Max 16,Groceries,Desi Loom,339,470,5,4.8,New Delhi,yes,10
+KV-GRO-0593,Toor Dal 1kg Utsav 17,Groceries,Vedam,649,873,5,3.4,Shimla,yes,10
+KV-GRO-0594,Toor Dal 1kg Classic 18,Groceries,Kaveri Basics,969,1453,5,4.6,Gangtok,yes,10
+KV-GRO-0595,Toor Dal 1kg Plus 19,Groceries,Desi Loom,989,1187,5,4.6,Panaji,yes,10
+KV-GRO-0596,Toor Dal 1kg Pro 20,Groceries,Swadeshi Tech,539,638,5,4.2,Bhubaneswar,yes,10
+KV-GRO-0597,Toor Dal 1kg Lite 21,Groceries,Annapurna,359,387,5,4.3,Gangtok,yes,10
+KV-GRO-0598,Toor Dal 1kg Max 22,Groceries,Vedam,419,448,5,4.5,New Delhi,yes,10
+KV-GRO-0599,Toor Dal 1kg Utsav 23,Groceries,Vedam,699,790,5,3.6,Coimbatore,yes,10
+KV-GRO-0600,Toor Dal 1kg Classic 24,Groceries,Desi Loom,1039,1622,5,4.9,Puducherry,yes,10
+KV-GRO-0601,Toor Dal 1kg Plus 25,Groceries,Vedam,1089,1394,5,3.5,Shimla,yes,10
+KV-GRO-0602,Toor Dal 1kg Pro 26,Groceries,Annapurna,419,448,5,4.1,Agartala,yes,10
+KV-GRO-0603,Toor Dal 1kg Lite 27,Groceries,Vedam,489,536,5,4.8,Nagpur,yes,10
+KV-GRO-0604,Toor Dal 1kg Max 28,Groceries,Desi Loom,1209,1681,5,3.7,Visakhapatnam,yes,10
+KV-GRO-0605,Toor Dal 1kg Utsav 29,Groceries,Kaveri Basics,379,440,5,3.5,New Delhi,yes,10
+KV-GRO-0606,Toor Dal 1kg Classic 30,Groceries,Kaveri Basics,1009,1530,5,3.9,Dehradun,yes,10
+KV-GRO-0607,Toor Dal 1kg Plus 31,Groceries,Kaveri Basics,1109,1515,5,4.4,Visakhapatnam,yes,10
+KV-GRO-0608,Toor Dal 1kg Pro 32,Groceries,Vedam,249,308,5,4.3,Raipur,yes,10
+KV-GRO-0609,Toor Dal 1kg Lite 33,Groceries,Desi Loom,409,435,5,3.4,Surat,yes,10
+KV-GRO-0610,Toor Dal 1kg Max 34,Groceries,Annapurna,469,666,5,3.7,Guwahati,yes,10
+KV-GRO-0611,Toor Dal 1kg Utsav 35,Groceries,Swadeshi Tech,749,960,5,3.5,Agartala,yes,10
+KV-GRO-0612,Toor Dal 1kg Classic 36,Groceries,Annapurna,1059,1453,5,4.0,Cuttack,yes,10
+KV-GRO-0613,Cold-pressed Groundnut Oil 1L Plus 1,Groceries,Annapurna,159,208,5,4.4,Coimbatore,yes,10
+KV-GRO-0614,Cold-pressed Groundnut Oil 1L Pro 2,Groceries,Swadeshi Tech,409,452,5,4.5,Shillong,yes,10
+KV-GRO-0615,Cold-pressed Groundnut Oil 1L Lite 3,Groceries,Vedam,549,594,5,3.5,Visakhapatnam,yes,10
+KV-GRO-0616,Cold-pressed Groundnut Oil 1L Max 4,Groceries,Kaveri Basics,1109,1469,5,4.7,Surat,yes,10
+KV-GRO-0617,Cold-pressed Groundnut Oil 1L Utsav 5,Groceries,Swadeshi Tech,1079,1438,5,4.5,Indore,yes,10
+KV-GRO-0618,Cold-pressed Groundnut Oil 1L Classic 6,Groceries,Desi Loom,989,1439,5,4.6,Pune,yes,10
+KV-GRO-0619,Cold-pressed Groundnut Oil 1L Plus 7,Groceries,Swadeshi Tech,339,414,5,4.0,Srinagar,yes,10
+KV-GRO-0620,Cold-pressed Groundnut Oil 1L Pro 8,Groceries,Swadeshi Tech,479,583,5,3.9,Hyderabad,yes,10
+KV-GRO-0621,Cold-pressed Groundnut Oil 1L Lite 9,Groceries,Kaveri Basics,1019,1134,5,4.9,Surat,yes,10
+KV-GRO-0622,Cold-pressed Groundnut Oil 1L Max 10,Groceries,Desi Loom,879,1206,5,3.7,New Delhi,yes,10
+KV-GRO-0623,Cold-pressed Groundnut Oil 1L Utsav 11,Groceries,Swadeshi Tech,1029,1523,5,3.9,Kozhikode,yes,10
+KV-GRO-0624,Cold-pressed Groundnut Oil 1L Classic 12,Groceries,Vedam,329,513,5,3.7,Srinagar,yes,10
+KV-GRO-0625,Cold-pressed Groundnut Oil 1L Plus 13,Groceries,Annapurna,719,943,5,4.6,Warangal,yes,10
+KV-GRO-0626,Cold-pressed Groundnut Oil 1L Pro 14,Groceries,Desi Loom,159,182,5,3.6,Chennai,yes,10
+KV-GRO-0627,Cold-pressed Groundnut Oil 1L Lite 15,Groceries,Vedam,1139,1542,5,4.1,Udaipur,yes,10
+KV-GRO-0628,Cold-pressed Groundnut Oil 1L Max 16,Groceries,Annapurna,359,527,5,3.9,Kochi,yes,10
+KV-GRO-0629,Cold-pressed Groundnut Oil 1L Utsav 17,Groceries,Desi Loom,799,989,5,3.4,Shillong,yes,10
+KV-GRO-0630,Cold-pressed Groundnut Oil 1L Classic 18,Groceries,Annapurna,499,685,5,4.6,Thiruvananthapuram,yes,10
+KV-GRO-0631,Cold-pressed Groundnut Oil 1L Plus 19,Groceries,Desi Loom,529,712,5,3.8,Hyderabad,yes,10
+KV-GRO-0632,Cold-pressed Groundnut Oil 1L Pro 20,Groceries,Kaveri Basics,709,1110,5,3.9,Jodhpur,yes,10
+KV-GRO-0633,Cold-pressed Groundnut Oil 1L Lite 21,Groceries,Desi Loom,189,199,5,4.0,Kolkata,yes,10
+KV-GRO-0634,Cold-pressed Groundnut Oil 1L Max 22,Groceries,Kaveri Basics,569,690,5,4.2,Faridabad,yes,10
+KV-GRO-0635,Cold-pressed Groundnut Oil 1L Utsav 23,Groceries,Annapurna,1169,1767,5,3.8,Coimbatore,yes,10
+KV-GRO-0636,Cold-pressed Groundnut Oil 1L Classic 24,Groceries,Swadeshi Tech,1179,1484,5,4.8,Dehradun,yes,10
+KV-GRO-0637,Cold-pressed Groundnut Oil 1L Plus 25,Groceries,Vedam,439,481,5,4.1,Patna,yes,10
+KV-GRO-0638,Cold-pressed Groundnut Oil 1L Pro 26,Groceries,Annapurna,389,569,5,4.5,Imphal,yes,10
+KV-GRO-0639,Cold-pressed Groundnut Oil 1L Lite 27,Groceries,Swadeshi Tech,799,862,5,4.5,New Delhi,yes,10
+KV-GRO-0640,Cold-pressed Groundnut Oil 1L Max 28,Groceries,Desi Loom,309,341,5,3.6,Warangal,yes,10
+KV-GRO-0641,Cold-pressed Groundnut Oil 1L Utsav 29,Groceries,Swadeshi Tech,529,774,5,4.5,Dehradun,yes,10
+KV-GRO-0642,Cold-pressed Groundnut Oil 1L Classic 30,Groceries,Annapurna,219,265,5,4.9,Chennai,yes,10
+KV-GRO-0643,Cold-pressed Groundnut Oil 1L Plus 31,Groceries,Annapurna,119,164,5,3.8,Ranchi,yes,10
+KV-GRO-0644,Cold-pressed Groundnut Oil 1L Pro 32,Groceries,Swadeshi Tech,819,976,5,4.0,Guwahati,yes,10
+KV-GRO-0645,Cold-pressed Groundnut Oil 1L Lite 33,Groceries,Kaveri Basics,689,726,5,4.7,Indore,yes,10
+KV-GRO-0646,Cold-pressed Groundnut Oil 1L Max 34,Groceries,Kaveri Basics,1119,1301,5,4.5,Mumbai,yes,10
+KV-GRO-0647,Cold-pressed Groundnut Oil 1L Utsav 35,Groceries,Desi Loom,479,543,5,3.9,Lucknow,yes,10
+KV-GRO-0648,Cold-pressed Groundnut Oil 1L Classic 36,Groceries,Vedam,189,223,5,3.6,Vijayawada,yes,10
+KV-GRO-0649,Masala Chai 500g Plus 1,Groceries,Desi Loom,879,1405,5,4.8,Warangal,yes,10
+KV-GRO-0650,Masala Chai 500g Pro 2,Groceries,Annapurna,769,1123,5,4.7,Bhubaneswar,yes,10
+KV-GRO-0651,Masala Chai 500g Lite 3,Groceries,Kaveri Basics,669,793,5,3.9,Gurugram,yes,10
+KV-GRO-0652,Masala Chai 500g Max 4,Groceries,Vedam,699,834,5,4.4,Cuttack,yes,10
+KV-GRO-0653,Masala Chai 500g Utsav 5,Groceries,Vedam,489,607,5,3.8,Varanasi,yes,10
+KV-GRO-0654,Masala Chai 500g Classic 6,Groceries,Annapurna,1169,1509,5,4.6,Patna,yes,10
+KV-GRO-0655,Masala Chai 500g Plus 7,Groceries,Vedam,1239,1682,5,3.4,Kozhikode,yes,10
+KV-GRO-0656,Masala Chai 500g Pro 8,Groceries,Desi Loom,349,433,5,4.4,Imphal,yes,10
+KV-GRO-0657,Masala Chai 500g Lite 9,Groceries,Annapurna,879,1035,5,4.0,Shimla,yes,10
+KV-GRO-0658,Masala Chai 500g Max 10,Groceries,Swadeshi Tech,449,681,5,3.7,Kochi,yes,10
+KV-GRO-0659,Masala Chai 500g Utsav 11,Groceries,Desi Loom,799,1158,5,3.8,Agartala,yes,10
+KV-GRO-0660,Masala Chai 500g Classic 12,Groceries,Kaveri Basics,809,1220,5,4.1,Jodhpur,yes,10
+KV-GRO-0661,Masala Chai 500g Plus 13,Groceries,Desi Loom,1219,1289,5,4.1,Gangtok,yes,10
+KV-GRO-0662,Masala Chai 500g Pro 14,Groceries,Annapurna,179,283,5,3.7,Kolkata,yes,10
+KV-GRO-0663,Masala Chai 500g Lite 15,Groceries,Kaveri Basics,1139,1634,5,3.9,Shillong,yes,10
+KV-GRO-0664,Masala Chai 500g Max 16,Groceries,Vedam,999,1282,5,4.3,Imphal,yes,10
+KV-GRO-0665,Masala Chai 500g Utsav 17,Groceries,Desi Loom,479,699,5,4.5,Imphal,yes,10
+KV-GRO-0666,Masala Chai 500g Classic 18,Groceries,Desi Loom,509,656,5,3.5,Raipur,yes,10
+KV-GRO-0667,Masala Chai 500g Plus 19,Groceries,Swadeshi Tech,309,459,5,4.1,New Delhi,yes,10
+KV-GRO-0668,Masala Chai 500g Pro 20,Groceries,Desi Loom,979,1372,5,4.4,Puducherry,yes,10
+KV-GRO-0669,Masala Chai 500g Lite 21,Groceries,Desi Loom,579,653,5,3.6,Imphal,yes,10
+KV-GRO-0670,Masala Chai 500g Max 22,Groceries,Vedam,1169,1729,5,4.7,Shillong,yes,10
+KV-GRO-0671,Masala Chai 500g Utsav 23,Groceries,Vedam,209,234,5,3.8,Guwahati,yes,10
+KV-GRO-0672,Masala Chai 500g Classic 24,Groceries,Vedam,1049,1461,5,4.4,Thiruvananthapuram,yes,10
+KV-GRO-0673,Masala Chai 500g Plus 25,Groceries,Swadeshi Tech,459,586,5,4.0,New Delhi,yes,10
+KV-GRO-0674,Masala Chai 500g Pro 26,Groceries,Desi Loom,1259,1495,5,3.8,Siliguri,yes,10
+KV-GRO-0675,Masala Chai 500g Lite 27,Groceries,Swadeshi Tech,369,540,5,4.1,Ranchi,yes,10
+KV-GRO-0676,Masala Chai 500g Max 28,Groceries,Vedam,889,1056,5,3.8,Shimla,yes,10
+KV-GRO-0677,Masala Chai 500g Utsav 29,Groceries,Vedam,499,713,5,4.5,Guwahati,yes,10
+KV-GRO-0678,Masala Chai 500g Classic 30,Groceries,Annapurna,1259,1477,5,4.1,Nashik,yes,10
+KV-GRO-0679,Masala Chai 500g Plus 31,Groceries,Desi Loom,239,332,5,4.4,Cuttack,yes,10
+KV-GRO-0680,Masala Chai 500g Pro 32,Groceries,Swadeshi Tech,279,432,5,3.7,Faridabad,yes,10
+KV-GRO-0681,Masala Chai 500g Lite 33,Groceries,Swadeshi Tech,1289,1810,5,4.0,Ludhiana,yes,10
+KV-GRO-0682,Masala Chai 500g Max 34,Groceries,Desi Loom,1019,1544,5,4.9,Cuttack,yes,10
+KV-GRO-0683,Masala Chai 500g Utsav 35,Groceries,Vedam,409,460,5,4.0,Gangtok,yes,10
+KV-GRO-0684,Masala Chai 500g Classic 36,Groceries,Desi Loom,839,1340,5,4.2,Warangal,yes,10
+KV-AYU-0685,Ashwagandha Plus 1,Ayurveda,Swadeshi Tech,369,431,12,4.7,Puducherry,yes,10
+KV-AYU-0686,Ashwagandha Pro 2,Ayurveda,Annapurna,1099,1340,12,4.8,Kozhikode,yes,10
+KV-AYU-0687,Ashwagandha Lite 3,Ayurveda,Desi Loom,1179,1614,12,4.8,Udaipur,yes,10
+KV-AYU-0688,Ashwagandha Max 4,Ayurveda,Desi Loom,1589,2156,12,4.0,Hyderabad,yes,10
+KV-AYU-0689,Ashwagandha Utsav 5,Ayurveda,Kaveri Basics,1709,2601,12,3.6,Puducherry,yes,10
+KV-AYU-0690,Ashwagandha Classic 6,Ayurveda,Kaveri Basics,1949,2780,12,4.3,Mysuru,yes,10
+KV-AYU-0691,Ashwagandha Plus 7,Ayurveda,Swadeshi Tech,1189,1444,12,4.2,Chennai,yes,10
+KV-AYU-0692,Ashwagandha Pro 8,Ayurveda,Kaveri Basics,1439,2164,12,4.6,Ahmedabad,yes,10
+KV-AYU-0693,Ashwagandha Lite 9,Ayurveda,Swadeshi Tech,1019,1398,12,4.1,Guwahati,yes,10
+KV-AYU-0694,Ashwagandha Max 10,Ayurveda,Kaveri Basics,1519,2401,12,4.6,Bhubaneswar,yes,10
+KV-AYU-0695,Ashwagandha Utsav 11,Ayurveda,Annapurna,1379,1541,12,3.9,Panaji,yes,10
+KV-AYU-0696,Ashwagandha Classic 12,Ayurveda,Annapurna,1399,1866,12,3.7,Gangtok,yes,10
+KV-AYU-0697,Ashwagandha Plus 13,Ayurveda,Kaveri Basics,1379,1684,12,4.4,Puducherry,yes,10
+KV-AYU-0698,Ashwagandha Pro 14,Ayurveda,Desi Loom,1939,2407,12,3.8,Cuttack,yes,10
+KV-AYU-0699,Ashwagandha Lite 15,Ayurveda,Desi Loom,1459,2109,12,3.7,Patna,yes,10
+KV-AYU-0700,Ashwagandha Max 16,Ayurveda,Swadeshi Tech,1489,1739,12,3.5,Thiruvananthapuram,yes,10
+KV-AYU-0701,Ashwagandha Utsav 17,Ayurveda,Kaveri Basics,1219,1409,12,3.5,Shillong,yes,10
+KV-AYU-0702,Ashwagandha Classic 18,Ayurveda,Desi Loom,609,779,12,4.5,Coimbatore,yes,10
+KV-AYU-0703,Ashwagandha Plus 19,Ayurveda,Desi Loom,1279,1685,12,4.0,Hyderabad,yes,10
+KV-AYU-0704,Ashwagandha Pro 20,Ayurveda,Swadeshi Tech,499,644,12,4.6,Ranchi,yes,10
+KV-AYU-0705,Ashwagandha Lite 21,Ayurveda,Swadeshi Tech,509,808,12,4.7,Cuttack,yes,10
+KV-AYU-0706,Ashwagandha Max 22,Ayurveda,Swadeshi Tech,149,210,12,3.6,Ranchi,yes,10
+KV-AYU-0707,Ashwagandha Utsav 23,Ayurveda,Swadeshi Tech,539,716,12,4.6,Shillong,yes,10
+KV-AYU-0708,Ashwagandha Classic 24,Ayurveda,Annapurna,1909,2550,12,3.7,Shimla,yes,10
+KV-AYU-0709,Ashwagandha Plus 25,Ayurveda,Swadeshi Tech,719,924,12,4.7,Amritsar,yes,10
+KV-AYU-0710,Ashwagandha Pro 26,Ayurveda,Swadeshi Tech,1089,1358,12,3.5,Ahmedabad,yes,10
+KV-AYU-0711,Ashwagandha Lite 27,Ayurveda,Swadeshi Tech,969,1027,12,3.4,Vijayawada,yes,10
+KV-AYU-0712,Ashwagandha Max 28,Ayurveda,Swadeshi Tech,219,305,12,4.7,Dehradun,yes,10
+KV-AYU-0713,Ashwagandha Utsav 29,Ayurveda,Desi Loom,669,915,12,4.8,Chennai,yes,10
+KV-AYU-0714,Ashwagandha Classic 30,Ayurveda,Swadeshi Tech,749,1147,12,3.6,Mumbai,yes,10
+KV-AYU-0715,Ashwagandha Plus 31,Ayurveda,Annapurna,729,929,12,4.9,Agartala,yes,10
+KV-AYU-0716,Ashwagandha Pro 32,Ayurveda,Swadeshi Tech,1659,2263,12,3.6,Thiruvananthapuram,yes,10
+KV-AYU-0717,Ashwagandha Lite 33,Ayurveda,Annapurna,419,581,12,3.8,Panaji,yes,10
+KV-AYU-0718,Ashwagandha Max 34,Ayurveda,Annapurna,1159,1253,12,4.5,Kolkata,yes,10
+KV-AYU-0719,Ashwagandha Utsav 35,Ayurveda,Swadeshi Tech,1239,1678,12,4.7,Patna,yes,10
+KV-AYU-0720,Ashwagandha Classic 36,Ayurveda,Annapurna,1159,1837,12,4.3,Jammu,yes,10
+KV-AYU-0721,Chyawanprash Plus 1,Ayurveda,Annapurna,1829,2603,12,4.6,Jodhpur,yes,10
+KV-AYU-0722,Chyawanprash Pro 2,Ayurveda,Desi Loom,769,917,12,4.4,Warangal,yes,10
+KV-AYU-0723,Chyawanprash Lite 3,Ayurveda,Kaveri Basics,829,997,12,4.5,Faridabad,yes,10
+KV-AYU-0724,Chyawanprash Max 4,Ayurveda,Annapurna,619,985,12,4.7,Vadodara,yes,10
+KV-AYU-0725,Chyawanprash Utsav 5,Ayurveda,Kaveri Basics,799,1090,12,4.4,Amritsar,yes,10
+KV-AYU-0726,Chyawanprash Classic 6,Ayurveda,Annapurna,1029,1341,12,3.9,Vadodara,yes,10
+KV-AYU-0727,Chyawanprash Plus 7,Ayurveda,Desi Loom,1889,2140,12,4.5,Warangal,yes,10
+KV-AYU-0728,Chyawanprash Pro 8,Ayurveda,Vedam,369,543,12,3.9,Jammu,yes,10
+KV-AYU-0729,Chyawanprash Lite 9,Ayurveda,Desi Loom,1029,1600,12,4.2,Imphal,yes,10
+KV-AYU-0730,Chyawanprash Max 10,Ayurveda,Desi Loom,1379,2087,12,4.7,Gangtok,yes,10
+KV-AYU-0731,Chyawanprash Utsav 11,Ayurveda,Desi Loom,1789,2000,12,4.5,Jodhpur,yes,10
+KV-AYU-0732,Chyawanprash Classic 12,Ayurveda,Vedam,769,1195,12,3.7,Puducherry,yes,10
+KV-AYU-0733,Chyawanprash Plus 13,Ayurveda,Annapurna,389,551,12,4.1,Vijayawada,yes,10
+KV-AYU-0734,Chyawanprash Pro 14,Ayurveda,Swadeshi Tech,859,1239,12,3.8,Gurugram,yes,10
+KV-AYU-0735,Chyawanprash Lite 15,Ayurveda,Swadeshi Tech,449,578,12,4.1,Shillong,yes,10
+KV-AYU-0736,Chyawanprash Max 16,Ayurveda,Annapurna,1119,1704,12,3.5,Guwahati,yes,10
+KV-AYU-0737,Chyawanprash Utsav 17,Ayurveda,Kaveri Basics,1709,2682,12,4.7,Imphal,yes,10
+KV-AYU-0738,Chyawanprash Classic 18,Ayurveda,Desi Loom,1639,2622,12,3.9,Agartala,yes,10
+KV-AYU-0739,Chyawanprash Plus 19,Ayurveda,Annapurna,1039,1253,12,4.4,Ranchi,yes,10
+KV-AYU-0740,Chyawanprash Pro 20,Ayurveda,Kaveri Basics,759,818,12,4.2,Shimla,yes,10
+KV-AYU-0741,Chyawanprash Lite 21,Ayurveda,Vedam,1229,1789,12,4.2,Gurugram,yes,10
+KV-AYU-0742,Chyawanprash Max 22,Ayurveda,Kaveri Basics,1199,1722,12,4.1,Shimla,yes,10
+KV-AYU-0743,Chyawanprash Utsav 23,Ayurveda,Desi Loom,319,351,12,3.6,Indore,yes,10
+KV-AYU-0744,Chyawanprash Classic 24,Ayurveda,Kaveri Basics,849,1111,12,4.0,Cuttack,yes,10
+KV-AYU-0745,Chyawanprash Plus 25,Ayurveda,Annapurna,369,474,12,4.8,Bengaluru,yes,10
+KV-AYU-0746,Chyawanprash Pro 26,Ayurveda,Swadeshi Tech,609,753,12,4.6,Udaipur,yes,10
+KV-AYU-0747,Chyawanprash Lite 27,Ayurveda,Kaveri Basics,989,1142,12,4.7,Ahmedabad,yes,10
+KV-AYU-0748,Chyawanprash Max 28,Ayurveda,Annapurna,409,440,12,4.7,Shillong,yes,10
+KV-AYU-0749,Chyawanprash Utsav 29,Ayurveda,Annapurna,1659,1970,12,4.1,Nashik,yes,10
+KV-AYU-0750,Chyawanprash Classic 30,Ayurveda,Vedam,489,730,12,4.7,Noida,yes,10
+KV-AYU-0751,Chyawanprash Plus 31,Ayurveda,Desi Loom,529,623,12,3.6,Vijayawada,yes,10
+KV-AYU-0752,Chyawanprash Pro 32,Ayurveda,Desi Loom,1879,2253,12,3.8,Coimbatore,yes,10
+KV-AYU-0753,Chyawanprash Lite 33,Ayurveda,Annapurna,1059,1412,12,4.7,Amritsar,yes,10
+KV-AYU-0754,Chyawanprash Max 34,Ayurveda,Annapurna,1509,1986,12,4.2,Mysuru,yes,10
+KV-AYU-0755,Chyawanprash Utsav 35,Ayurveda,Swadeshi Tech,999,1110,12,3.5,Agartala,yes,10
+KV-AYU-0756,Chyawanprash Classic 36,Ayurveda,Vedam,519,675,12,4.0,Dehradun,yes,10
+KV-AYU-0757,Triphala Plus 1,Ayurveda,Vedam,1489,2339,12,4.8,Patna,yes,10
+KV-AYU-0758,Triphala Pro 2,Ayurveda,Kaveri Basics,1029,1484,12,4.9,Bhopal,yes,10
+KV-AYU-0759,Triphala Lite 3,Ayurveda,Desi Loom,469,723,12,3.7,Faridabad,yes,10
+KV-AYU-0760,Triphala Max 4,Ayurveda,Annapurna,1879,2234,12,3.7,Gurugram,yes,10
+KV-AYU-0761,Triphala Utsav 5,Ayurveda,Annapurna,1389,1591,12,3.6,Patna,yes,10
+KV-AYU-0762,Triphala Classic 6,Ayurveda,Kaveri Basics,1049,1356,12,4.0,Guwahati,yes,10
+KV-AYU-0763,Triphala Plus 7,Ayurveda,Vedam,549,775,12,4.1,Puducherry,yes,10
+KV-AYU-0764,Triphala Pro 8,Ayurveda,Desi Loom,1329,1728,12,4.1,Faridabad,yes,10
+KV-AYU-0765,Triphala Lite 9,Ayurveda,Vedam,589,825,12,4.7,Srinagar,yes,10
+KV-AYU-0766,Triphala Max 10,Ayurveda,Annapurna,189,247,12,3.5,Vadodara,yes,10
+KV-AYU-0767,Triphala Utsav 11,Ayurveda,Desi Loom,1999,2988,12,4.5,Ahmedabad,yes,10
+KV-AYU-0768,Triphala Classic 12,Ayurveda,Swadeshi Tech,1759,1934,12,4.4,Siliguri,yes,10
+KV-AYU-0769,Triphala Plus 13,Ayurveda,Annapurna,529,701,12,4.2,Ludhiana,yes,10
+KV-AYU-0770,Triphala Pro 14,Ayurveda,Kaveri Basics,179,250,12,3.5,Pune,yes,10
+KV-AYU-0771,Triphala Lite 15,Ayurveda,Kaveri Basics,839,1082,12,3.9,Hubballi,yes,10
+KV-AYU-0772,Triphala Max 16,Ayurveda,Desi Loom,199,267,12,4.2,Ranchi,yes,10
+KV-AYU-0773,Triphala Utsav 17,Ayurveda,Kaveri Basics,699,1106,12,3.6,New Delhi,yes,10
+KV-AYU-0774,Triphala Classic 18,Ayurveda,Swadeshi Tech,1899,2857,12,4.5,Imphal,yes,10
+KV-AYU-0775,Triphala Plus 19,Ayurveda,Kaveri Basics,349,443,12,4.8,Ranchi,yes,10
+KV-AYU-0776,Triphala Pro 20,Ayurveda,Desi Loom,1899,2513,12,3.6,Vijayawada,yes,10
+KV-AYU-0777,Triphala Lite 21,Ayurveda,Annapurna,329,429,12,4.0,Patna,yes,10
+KV-AYU-0778,Triphala Max 22,Ayurveda,Kaveri Basics,1199,1586,12,4.0,Patna,yes,10
+KV-AYU-0779,Triphala Utsav 23,Ayurveda,Annapurna,319,420,12,4.0,Indore,yes,10
+KV-AYU-0780,Triphala Classic 24,Ayurveda,Kaveri Basics,1429,2120,12,3.9,New Delhi,yes,10
+KV-AYU-0781,Triphala Plus 25,Ayurveda,Annapurna,429,487,12,4.5,Jammu,yes,10
+KV-AYU-0782,Triphala Pro 26,Ayurveda,Desi Loom,909,1066,12,4.4,Shillong,yes,10
+KV-AYU-0783,Triphala Lite 27,Ayurveda,Kaveri Basics,399,614,12,4.1,Raipur,yes,10
+KV-AYU-0784,Triphala Max 28,Ayurveda,Vedam,1509,2008,12,3.6,Varanasi,yes,10
+KV-AYU-0785,Triphala Utsav 29,Ayurveda,Desi Loom,469,557,12,4.7,Bhopal,yes,10
+KV-AYU-0786,Triphala Classic 30,Ayurveda,Kaveri Basics,349,489,12,3.7,Madurai,yes,10
+KV-AYU-0787,Triphala Plus 31,Ayurveda,Annapurna,969,1021,12,4.4,Gangtok,yes,10
+KV-AYU-0788,Triphala Pro 32,Ayurveda,Desi Loom,1989,2186,12,3.4,Gangtok,yes,10
+KV-AYU-0789,Triphala Lite 33,Ayurveda,Desi Loom,1459,1699,12,3.8,Ranchi,yes,10
+KV-AYU-0790,Triphala Max 34,Ayurveda,Annapurna,579,850,12,3.5,Dehradun,yes,10
+KV-AYU-0791,Triphala Utsav 35,Ayurveda,Kaveri Basics,1989,3170,12,4.2,Kozhikode,yes,10
+KV-AYU-0792,Triphala Classic 36,Ayurveda,Annapurna,1939,2059,12,3.6,Raipur,yes,10
+KV-BOO-0793,NCERT Set Plus 1,Books,Vedam,319,385,0,4.7,Shimla,yes,10
+KV-BOO-0794,NCERT Set Pro 2,Books,Vedam,1819,2636,0,4.3,Warangal,yes,10
+KV-BOO-0795,NCERT Set Lite 3,Books,Annapurna,2379,3061,0,3.8,Patna,yes,10
+KV-BOO-0796,NCERT Set Max 4,Books,Kaveri Basics,269,340,0,4.2,Shillong,yes,10
+KV-BOO-0797,NCERT Set Utsav 5,Books,Desi Loom,1729,2306,0,4.1,Srinagar,yes,10
+KV-BOO-0798,NCERT Set Classic 6,Books,Desi Loom,319,504,0,4.0,Dehradun,yes,10
+KV-BOO-0799,NCERT Set Plus 7,Books,Desi Loom,239,328,0,4.6,Amritsar,yes,10
+KV-BOO-0800,NCERT Set Pro 8,Books,Swadeshi Tech,1989,2318,0,4.4,New Delhi,yes,10
+KV-BOO-0801,NCERT Set Lite 9,Books,Desi Loom,359,470,0,4.8,Ranchi,yes,10
+KV-BOO-0802,NCERT Set Max 10,Books,Vedam,619,730,0,3.4,Agartala,yes,10
+KV-BOO-0803,NCERT Set Utsav 11,Books,Annapurna,479,606,0,4.4,New Delhi,yes,10
+KV-BOO-0804,NCERT Set Classic 12,Books,Kaveri Basics,609,954,0,4.3,Patna,yes,10
+KV-BOO-0805,NCERT Set Plus 13,Books,Kaveri Basics,1079,1282,0,4.4,Ranchi,yes,10
+KV-BOO-0806,NCERT Set Pro 14,Books,Vedam,509,573,0,4.7,Agartala,yes,10
+KV-BOO-0807,NCERT Set Lite 15,Books,Annapurna,1949,2828,0,4.2,Kozhikode,yes,10
+KV-BOO-0808,NCERT Set Max 16,Books,Desi Loom,2159,3186,0,4.7,Jodhpur,yes,10
+KV-BOO-0809,NCERT Set Utsav 17,Books,Annapurna,1249,1705,0,4.3,Cuttack,yes,10
+KV-BOO-0810,NCERT Set Classic 18,Books,Desi Loom,309,382,0,3.5,Panaji,yes,10
+KV-BOO-0811,NCERT Set Plus 19,Books,Kaveri Basics,1739,2525,0,4.5,Panaji,yes,10
+KV-BOO-0812,NCERT Set Pro 20,Books,Vedam,1769,2622,0,3.6,Vijayawada,yes,10
+KV-BOO-0813,NCERT Set Lite 21,Books,Swadeshi Tech,1849,2119,0,3.6,Bengaluru,yes,10
+KV-BOO-0814,NCERT Set Max 22,Books,Swadeshi Tech,1279,1954,0,4.9,Bengaluru,yes,10
+KV-BOO-0815,NCERT Set Utsav 23,Books,Swadeshi Tech,1139,1357,0,4.8,Jammu,yes,10
+KV-BOO-0816,NCERT Set Classic 24,Books,Swadeshi Tech,2169,3112,0,3.9,New Delhi,yes,10
+KV-BOO-0817,NCERT Set Plus 25,Books,Desi Loom,789,852,0,3.7,Raipur,yes,10
+KV-BOO-0818,NCERT Set Pro 26,Books,Vedam,1729,2717,0,3.7,Vadodara,yes,10
+KV-BOO-0819,NCERT Set Lite 27,Books,Vedam,1759,2280,0,4.0,Jammu,yes,10
+KV-BOO-0820,NCERT Set Max 28,Books,Vedam,1649,2365,0,3.6,Bhubaneswar,yes,10
+KV-BOO-0821,NCERT Set Utsav 29,Books,Kaveri Basics,1889,2488,0,4.6,Varanasi,yes,10
+KV-BOO-0822,NCERT Set Classic 30,Books,Swadeshi Tech,1019,1240,0,4.3,Gurugram,yes,10
+KV-BOO-0823,NCERT Set Plus 31,Books,Vedam,2469,3801,0,4.0,Shimla,yes,10
+KV-BOO-0824,NCERT Set Pro 32,Books,Vedam,929,1372,0,4.1,Ranchi,yes,10
+KV-BOO-0825,NCERT Set Lite 33,Books,Desi Loom,1209,1744,0,3.6,Ranchi,yes,10
+KV-BOO-0826,NCERT Set Max 34,Books,Kaveri Basics,1799,2352,0,4.2,Kochi,yes,10
+KV-BOO-0827,NCERT Set Utsav 35,Books,Vedam,469,694,0,3.8,Bengaluru,yes,10
+KV-BOO-0828,NCERT Set Classic 36,Books,Kaveri Basics,459,559,0,4.6,Panaji,yes,10
+KV-BOO-0829,UPSC Guide Plus 1,Books,Annapurna,1769,1979,0,4.8,Shimla,yes,10
+KV-BOO-0830,UPSC Guide Pro 2,Books,Annapurna,1809,2579,0,3.5,Jaipur,yes,10
+KV-BOO-0831,UPSC Guide Lite 3,Books,Desi Loom,629,821,0,3.8,Shimla,yes,10
+KV-BOO-0832,UPSC Guide Max 4,Books,Vedam,899,1384,0,4.4,Vijayawada,yes,10
+KV-BOO-0833,UPSC Guide Utsav 5,Books,Desi Loom,1129,1557,0,4.1,Shillong,yes,10
+KV-BOO-0834,UPSC Guide Classic 6,Books,Swadeshi Tech,1399,1636,0,4.3,Panaji,yes,10
+KV-BOO-0835,UPSC Guide Plus 7,Books,Vedam,369,471,0,4.1,Bengaluru,yes,10
+KV-BOO-0836,UPSC Guide Pro 8,Books,Annapurna,859,1283,0,3.9,Raipur,yes,10
+KV-BOO-0837,UPSC Guide Lite 9,Books,Vedam,1989,2292,0,4.6,Bhubaneswar,yes,10
+KV-BOO-0838,UPSC Guide Max 10,Books,Swadeshi Tech,2079,2849,0,4.4,Agartala,yes,10
+KV-BOO-0839,UPSC Guide Utsav 11,Books,Desi Loom,1829,2261,0,4.7,Chennai,yes,10
+KV-BOO-0840,UPSC Guide Classic 12,Books,Swadeshi Tech,889,965,0,4.4,Guwahati,yes,10
+KV-BOO-0841,UPSC Guide Plus 13,Books,Vedam,2139,2980,0,4.4,Vadodara,yes,10
+KV-BOO-0842,UPSC Guide Pro 14,Books,Kaveri Basics,2429,3748,0,3.7,Agartala,yes,10
+KV-BOO-0843,UPSC Guide Lite 15,Books,Swadeshi Tech,359,499,0,4.0,Visakhapatnam,yes,10
+KV-BOO-0844,UPSC Guide Max 16,Books,Swadeshi Tech,1859,2330,0,3.9,Bhopal,yes,10
+KV-BOO-0845,UPSC Guide Utsav 17,Books,Kaveri Basics,2069,3296,0,4.6,Jodhpur,yes,10
+KV-BOO-0846,UPSC Guide Classic 18,Books,Vedam,939,1200,0,3.6,Imphal,yes,10
+KV-BOO-0847,UPSC Guide Plus 19,Books,Annapurna,539,634,0,3.6,Amritsar,yes,10
+KV-BOO-0848,UPSC Guide Pro 20,Books,Swadeshi Tech,2279,2689,0,3.7,Agartala,yes,10
+KV-BOO-0849,UPSC Guide Lite 21,Books,Kaveri Basics,389,596,0,4.3,Chennai,yes,10
+KV-BOO-0850,UPSC Guide Max 22,Books,Kaveri Basics,2469,3086,0,4.0,Patna,yes,10
+KV-BOO-0851,UPSC Guide Utsav 23,Books,Vedam,659,938,0,3.8,Patna,yes,10
+KV-BOO-0852,UPSC Guide Classic 24,Books,Kaveri Basics,649,955,0,4.0,Jodhpur,yes,10
+KV-BOO-0853,UPSC Guide Plus 25,Books,Kaveri Basics,239,373,0,3.5,Hubballi,yes,10
+KV-BOO-0854,UPSC Guide Pro 26,Books,Vedam,999,1181,0,3.8,Gangtok,yes,10
+KV-BOO-0855,UPSC Guide Lite 27,Books,Vedam,209,305,0,3.9,Bhopal,yes,10
+KV-BOO-0856,UPSC Guide Max 28,Books,Swadeshi Tech,829,1015,0,4.1,Mysuru,yes,10
+KV-BOO-0857,UPSC Guide Utsav 29,Books,Desi Loom,1979,2338,0,3.9,Shillong,yes,10
+KV-BOO-0858,UPSC Guide Classic 30,Books,Kaveri Basics,949,1177,0,3.9,New Delhi,yes,10
+KV-BOO-0859,UPSC Guide Plus 31,Books,Desi Loom,789,1132,0,3.6,Imphal,yes,10
+KV-BOO-0860,UPSC Guide Pro 32,Books,Kaveri Basics,1299,1548,0,3.6,Gangtok,yes,10
+KV-BOO-0861,UPSC Guide Lite 33,Books,Annapurna,1009,1122,0,4.4,Surat,yes,10
+KV-BOO-0862,UPSC Guide Max 34,Books,Swadeshi Tech,2369,3174,0,3.6,Guwahati,yes,10
+KV-BOO-0863,UPSC Guide Utsav 35,Books,Annapurna,999,1522,0,3.5,Vijayawada,yes,10
+KV-BOO-0864,UPSC Guide Classic 36,Books,Kaveri Basics,739,1064,0,4.5,Srinagar,yes,10
+KV-BOO-0865,Thirukkural Commentary Plus 1,Books,Annapurna,1189,1588,0,3.4,Noida,yes,10
+KV-BOO-0866,Thirukkural Commentary Pro 2,Books,Desi Loom,1469,1779,0,3.7,Bengaluru,yes,10
+KV-BOO-0867,Thirukkural Commentary Lite 3,Books,Swadeshi Tech,2489,2720,0,3.7,Puducherry,yes,10
+KV-BOO-0868,Thirukkural Commentary Max 4,Books,Swadeshi Tech,829,965,0,3.6,Bhubaneswar,yes,10
+KV-BOO-0869,Thirukkural Commentary Utsav 5,Books,Vedam,2309,3232,0,4.8,Guwahati,yes,10
+KV-BOO-0870,Thirukkural Commentary Classic 6,Books,Vedam,1339,2100,0,4.7,Ranchi,yes,10
+KV-BOO-0871,Thirukkural Commentary Plus 7,Books,Desi Loom,589,837,0,3.5,Varanasi,yes,10
+KV-BOO-0872,Thirukkural Commentary Pro 8,Books,Vedam,1799,2615,0,3.4,Dehradun,yes,10
+KV-BOO-0873,Thirukkural Commentary Lite 9,Books,Annapurna,769,817,0,3.4,Amritsar,yes,10
+KV-BOO-0874,Thirukkural Commentary Max 10,Books,Annapurna,1819,2845,0,3.6,Agartala,yes,10
+KV-BOO-0875,Thirukkural Commentary Utsav 11,Books,Kaveri Basics,1299,1442,0,4.5,Ludhiana,yes,10
+KV-BOO-0876,Thirukkural Commentary Classic 12,Books,Kaveri Basics,2109,3077,0,3.8,Shimla,yes,10
+KV-BOO-0877,Thirukkural Commentary Plus 13,Books,Desi Loom,729,1066,0,3.9,New Delhi,yes,10
+KV-BOO-0878,Thirukkural Commentary Pro 14,Books,Swadeshi Tech,1669,1999,0,3.4,Visakhapatnam,yes,10
+KV-BOO-0879,Thirukkural Commentary Lite 15,Books,Annapurna,1319,1855,0,3.5,Ranchi,yes,10
+KV-BOO-0880,Thirukkural Commentary Max 16,Books,Kaveri Basics,249,301,0,4.3,Jammu,yes,10
+KV-BOO-0881,Thirukkural Commentary Utsav 17,Books,Vedam,869,1317,0,3.9,Amritsar,yes,10
+KV-BOO-0882,Thirukkural Commentary Classic 18,Books,Vedam,2309,2526,0,4.6,Bengaluru,yes,10
+KV-BOO-0883,Thirukkural Commentary Plus 19,Books,Desi Loom,1429,2121,0,3.6,Vijayawada,yes,10
+KV-BOO-0884,Thirukkural Commentary Pro 20,Books,Swadeshi Tech,909,1273,0,3.5,Panaji,yes,10
+KV-BOO-0885,Thirukkural Commentary Lite 21,Books,Desi Loom,1779,2762,0,3.9,Raipur,yes,10
+KV-BOO-0886,Thirukkural Commentary Max 22,Books,Desi Loom,1619,2037,0,4.2,Udaipur,yes,10
+KV-BOO-0887,Thirukkural Commentary Utsav 23,Books,Desi Loom,1919,2316,0,4.8,Kozhikode,yes,10
+KV-BOO-0888,Thirukkural Commentary Classic 24,Books,Vedam,669,1052,0,4.0,Pune,yes,10
+KV-BOO-0889,Thirukkural Commentary Plus 25,Books,Annapurna,1139,1205,0,4.5,Visakhapatnam,yes,10
+KV-BOO-0890,Thirukkural Commentary Pro 26,Books,Annapurna,1229,1352,0,4.9,Raipur,yes,10
+KV-BOO-0891,Thirukkural Commentary Lite 27,Books,Swadeshi Tech,1219,1777,0,4.2,Raipur,yes,10
+KV-BOO-0892,Thirukkural Commentary Max 28,Books,Kaveri Basics,329,394,0,4.2,Cuttack,yes,10
+KV-BOO-0893,Thirukkural Commentary Utsav 29,Books,Vedam,1579,2480,0,4.8,Dehradun,yes,10
+KV-BOO-0894,Thirukkural Commentary Classic 30,Books,Swadeshi Tech,979,1125,0,4.4,Varanasi,yes,10
+KV-BOO-0895,Thirukkural Commentary Plus 31,Books,Annapurna,2179,3035,0,4.4,Kolkata,yes,10
+KV-BOO-0896,Thirukkural Commentary Pro 32,Books,Annapurna,479,520,0,4.2,Shillong,yes,10
+KV-BOO-0897,Thirukkural Commentary Lite 33,Books,Swadeshi Tech,1809,2502,0,3.6,Raipur,yes,10
+KV-BOO-0898,Thirukkural Commentary Max 34,Books,Swadeshi Tech,1709,2522,0,4.6,Shillong,yes,10
+KV-BOO-0899,Thirukkural Commentary Utsav 35,Books,Swadeshi Tech,2409,3283,0,4.3,Puducherry,yes,10
+KV-BOO-0900,Thirukkural Commentary Classic 36,Books,Swadeshi Tech,2029,2351,0,4.3,Gangtok,yes,10
+KV-MOB-9001,Saral 5G Pro,Mobiles,Swadeshi Tech,18999,22999,18,4.6,Bengaluru,yes,7
+KV-SAR-9002,Kanjivaram Silk Utsav Gold,Sarees,Desi Loom,24999,31999,5,4.8,Chennai,yes,15
+KV-LAP-9003,Kalam Air 14,Laptops,Swadeshi Tech,54999,64999,18,4.5,Pune,no,7

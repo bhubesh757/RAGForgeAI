@@ -1,0 +1,105 @@
+warehouse_id,city,state,pin_code,area_sq_ft,daily_capacity_orders,same_day_delivery,monsoon_risk
+WH-001,Mumbai,Maharashtra,380891,401000,34000,yes,high
+WH-002,Mumbai,Maharashtra,300577,353000,69000,yes,high
+WH-003,Pune,Maharashtra,674845,161000,42000,yes,medium
+WH-004,Pune,Maharashtra,280229,135000,4000,yes,low
+WH-005,Nagpur,Maharashtra,529525,115000,67000,no,medium
+WH-006,Nagpur,Maharashtra,825622,369000,10000,no,medium
+WH-007,Nashik,Maharashtra,341404,299000,92000,no,medium
+WH-008,Nashik,Maharashtra,826279,410000,54000,no,low
+WH-009,Bengaluru,Karnataka,395029,416000,58000,yes,low
+WH-010,Bengaluru,Karnataka,415165,54000,17000,yes,medium
+WH-011,Mysuru,Karnataka,627788,85000,76000,no,low
+WH-012,Mysuru,Karnataka,127071,95000,56000,no,medium
+WH-013,Hubballi,Karnataka,783950,407000,95000,no,low
+WH-014,Hubballi,Karnataka,201682,314000,51000,no,low
+WH-015,Chennai,Tamil Nadu,304548,100000,33000,yes,high
+WH-016,Chennai,Tamil Nadu,514272,295000,57000,yes,high
+WH-017,Coimbatore,Tamil Nadu,488927,99000,19000,no,medium
+WH-018,Coimbatore,Tamil Nadu,643155,57000,75000,no,medium
+WH-019,Madurai,Tamil Nadu,395791,43000,36000,no,medium
+WH-020,Madurai,Tamil Nadu,126795,356000,12000,no,medium
+WH-021,New Delhi,Delhi,395129,186000,87000,yes,medium
+WH-022,New Delhi,Delhi,698530,50000,24000,yes,low
+WH-023,Lucknow,Uttar Pradesh,836610,51000,71000,no,medium
+WH-024,Lucknow,Uttar Pradesh,266128,64000,21000,no,low
+WH-025,Noida,Uttar Pradesh,405068,119000,38000,no,low
+WH-026,Noida,Uttar Pradesh,546214,330000,32000,no,low
+WH-027,Kanpur,Uttar Pradesh,834069,80000,6000,no,low
+WH-028,Kanpur,Uttar Pradesh,463986,269000,47000,no,medium
+WH-029,Varanasi,Uttar Pradesh,302894,301000,64000,no,medium
+WH-030,Varanasi,Uttar Pradesh,200706,294000,60000,no,low
+WH-031,Ahmedabad,Gujarat,199899,72000,4000,no,medium
+WH-032,Ahmedabad,Gujarat,330166,341000,4000,no,low
+WH-033,Surat,Gujarat,133838,86000,79000,no,low
+WH-034,Surat,Gujarat,153868,196000,7000,no,medium
+WH-035,Vadodara,Gujarat,773395,158000,31000,no,medium
+WH-036,Vadodara,Gujarat,160020,86000,95000,no,low
+WH-037,Kolkata,West Bengal,830596,359000,92000,no,high
+WH-038,Kolkata,West Bengal,251735,231000,32000,no,high
+WH-039,Siliguri,West Bengal,801694,352000,51000,no,medium
+WH-040,Siliguri,West Bengal,585639,151000,35000,no,medium
+WH-041,Hyderabad,Telangana,508406,97000,64000,yes,medium
+WH-042,Hyderabad,Telangana,550813,272000,51000,yes,low
+WH-043,Warangal,Telangana,376723,319000,53000,no,medium
+WH-044,Warangal,Telangana,243284,85000,20000,no,medium
+WH-045,Kochi,Kerala,443111,60000,92000,no,high
+WH-046,Kochi,Kerala,115918,254000,20000,no,high
+WH-047,Thiruvananthapuram,Kerala,655669,410000,44000,no,medium
+WH-048,Thiruvananthapuram,Kerala,311859,292000,48000,no,low
+WH-049,Kozhikode,Kerala,397996,331000,49000,no,low
+WH-050,Kozhikode,Kerala,239379,127000,83000,no,medium
+WH-051,Jaipur,Rajasthan,762657,108000,69000,no,medium
+WH-052,Jaipur,Rajasthan,814094,137000,51000,no,low
+WH-053,Jodhpur,Rajasthan,676072,348000,88000,no,medium
+WH-054,Jodhpur,Rajasthan,130012,115000,35000,no,low
+WH-055,Udaipur,Rajasthan,353677,121000,21000,no,medium
+WH-056,Udaipur,Rajasthan,172232,167000,21000,no,medium
+WH-057,Indore,Madhya Pradesh,144385,318000,63000,no,low
+WH-058,Indore,Madhya Pradesh,560574,83000,34000,no,medium
+WH-059,Bhopal,Madhya Pradesh,721085,120000,93000,no,low
+WH-060,Bhopal,Madhya Pradesh,572471,149000,36000,no,medium
+WH-061,Ludhiana,Punjab,277024,223000,26000,no,low
+WH-062,Ludhiana,Punjab,769244,360000,10000,no,low
+WH-063,Amritsar,Punjab,605296,66000,12000,no,medium
+WH-064,Amritsar,Punjab,740463,60000,34000,no,low
+WH-065,Gurugram,Haryana,136001,311000,33000,no,low
+WH-066,Gurugram,Haryana,409322,348000,47000,no,medium
+WH-067,Faridabad,Haryana,441529,225000,52000,no,medium
+WH-068,Faridabad,Haryana,491609,358000,69000,no,medium
+WH-069,Patna,Bihar,400925,41000,67000,no,medium
+WH-070,Patna,Bihar,173645,198000,11000,no,low
+WH-071,Bhubaneswar,Odisha,659530,280000,81000,no,low
+WH-072,Bhubaneswar,Odisha,341968,244000,60000,no,low
+WH-073,Cuttack,Odisha,236251,58000,55000,no,medium
+WH-074,Cuttack,Odisha,683240,277000,36000,no,low
+WH-075,Visakhapatnam,Andhra Pradesh,287361,49000,70000,no,medium
+WH-076,Visakhapatnam,Andhra Pradesh,369805,307000,48000,no,low
+WH-077,Vijayawada,Andhra Pradesh,264481,375000,45000,no,low
+WH-078,Vijayawada,Andhra Pradesh,757655,142000,70000,no,low
+WH-079,Guwahati,Assam,559659,103000,7000,no,high
+WH-080,Guwahati,Assam,339309,191000,65000,no,high
+WH-081,Ranchi,Jharkhand,183708,115000,20000,no,low
+WH-082,Ranchi,Jharkhand,594621,381000,7000,no,medium
+WH-083,Raipur,Chhattisgarh,391012,239000,93000,no,low
+WH-084,Raipur,Chhattisgarh,156542,336000,57000,no,low
+WH-085,Dehradun,Uttarakhand,681807,260000,39000,no,low
+WH-086,Dehradun,Uttarakhand,382809,258000,34000,no,medium
+WH-087,Shimla,Himachal Pradesh,838174,140000,56000,no,low
+WH-088,Shimla,Himachal Pradesh,243155,101000,95000,no,medium
+WH-089,Panaji,Goa,600472,167000,7000,no,medium
+WH-090,Panaji,Goa,716026,307000,45000,no,medium
+WH-091,Srinagar,Jammu and Kashmir,478459,268000,41000,no,low
+WH-092,Srinagar,Jammu and Kashmir,559509,298000,18000,no,medium
+WH-093,Jammu,Jammu and Kashmir,732852,396000,45000,no,medium
+WH-094,Jammu,Jammu and Kashmir,368642,132000,10000,no,medium
+WH-095,Agartala,Tripura,345273,332000,18000,no,low
+WH-096,Agartala,Tripura,173696,183000,44000,no,medium
+WH-097,Shillong,Meghalaya,441149,217000,54000,no,low
+WH-098,Shillong,Meghalaya,622453,351000,49000,no,medium
+WH-099,Imphal,Manipur,214709,298000,27000,no,low
+WH-100,Imphal,Manipur,182221,114000,60000,no,medium
+WH-101,Gangtok,Sikkim,353322,228000,40000,no,medium
+WH-102,Gangtok,Sikkim,238083,241000,54000,no,low
+WH-103,Puducherry,Puducherry,636177,384000,6000,no,low
+WH-104,Puducherry,Puducherry,293080,202000,18000,no,low
