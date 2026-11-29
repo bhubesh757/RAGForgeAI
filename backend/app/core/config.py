@@ -103,6 +103,10 @@ class Settings(BaseSettings):
         "gemini-3.1-flash-lite",
         "gemini-3.1-pro-preview",
     ]
+    # Gemini 3.x "thinking" tokens count against maxOutputTokens: request a low thinking level
+    # (None = model default) and add headroom so max_tokens is the visible answer budget.
+    gemini_thinking_level: str | None = "low"
+    gemini_thinking_headroom_tokens: int = Field(default=2048, ge=0, le=32000)
     gemini_embedding_model: str = "gemini-embedding-001"
     gemini_embedding_dimension: int = Field(default=768, ge=128, le=3072)
     default_temperature: float = Field(default=0.2, ge=0.0, le=2.0)

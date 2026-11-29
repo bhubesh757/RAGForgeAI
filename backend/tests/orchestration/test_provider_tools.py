@@ -117,7 +117,11 @@ async def test_gemini_maps_function_declarations_calls_and_responses() -> None:
         "parametersJsonSchema": CALC.parameters,
     }
     assert body["systemInstruction"]["parts"][0]["text"] == "SYSTEM"
-    assert body["generationConfig"] == {"maxOutputTokens": 128, "temperature": 0.1}
+    assert body["generationConfig"] == {
+        "maxOutputTokens": 128 + 2048,
+        "temperature": 0.1,
+        "thinkingConfig": {"thinkingLevel": "low"},
+    }
     user, model, tool = body["contents"]
     assert user == {"role": "user", "parts": [{"text": "What is 2+2?"}]}
     assert model["role"] == "model"

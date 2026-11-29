@@ -17,7 +17,7 @@ import {
   MAX_CHUNK_SIZE,
   MIN_CHUNK_SIZE,
 } from "@/config/constants";
-import { useEmbeddingProviders } from "@/hooks/useCatalog";
+import { useEmbeddingProviders, useProjectProviders } from "@/hooks/useCatalog";
 import {
   useCreateKnowledgeBase,
   useDeleteKnowledgeBase,
@@ -30,6 +30,11 @@ export function KnowledgeBasesPage() {
   const { projectId = "" } = useParams();
   const kbs = useKnowledgeBases(projectId);
   const providers = useEmbeddingProviders();
+  // Project-aware status: a provider counts as configured when the project or user has a key.
+  const projectProviders = useProjectProviders(projectId);
+  const projectConfigured = new Map(
+    (projectProviders.data?.embedding ?? []).map((p) => [p.id, p.configured]),
+  );
   const create = useCreateKnowledgeBase(projectId);
   const remove = useDeleteKnowledgeBase(projectId);
   const navigate = useNavigate();
@@ -170,12 +175,15 @@ export function KnowledgeBasesPage() {
             onChange={(e) => setProvider(e.target.value)}
           >
             <option value="">Server default</option>
-            {providers.data?.map((p) => (
-              <option key={p.id} value={p.id} disabled={!p.configured}>
-                {p.display_name} ({p.model}, {p.dimension}d){p.local_demo ? " · local demo" : ""}
-                {p.configured ? "" : " · not configured"}
-              </option>
-            ))}
+            {providers.data?.map((p) => {
+              const configured = projectConfigured.get(p.id) ?? p.configured;
+              return (
+                <option key={p.id} value={p.id} disabled={!configured}>
+                  {p.display_name} ({p.model}, {p.dimension}d){p.local_demo ? " · local demo" : ""}
+                  {configured ? "" : " · not configured"}
+                </option>
+              );
+            })}
           </Select>
         </Field>
       </NameDescriptionDialog>

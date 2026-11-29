@@ -66,7 +66,12 @@ async def test_generate_maps_request_and_response() -> None:
     body = json.loads(sent.content)
     assert body["systemInstruction"]["parts"][0]["text"] == "Answer only from sources."
     assert [c["role"] for c in body["contents"]] == ["user", "model", "user"]
-    assert body["generationConfig"] == {"maxOutputTokens": 256, "temperature": 0.3}
+    # Thinking headroom is added on top of the answer budget (Gemini counts thoughts against it).
+    assert body["generationConfig"] == {
+        "maxOutputTokens": 256 + 2048,
+        "temperature": 0.3,
+        "thinkingConfig": {"thinkingLevel": "low"},
+    }
 
 
 async def test_temperature_omitted_when_unset() -> None:
@@ -190,3 +195,18 @@ def test_registries_list_gemini_and_report_configuration() -> None:
     with pytest.raises(ProviderNotConfiguredError):
         get_llm_provider("gemini", unconfigured)
     assert get_llm_provider("gemini", _settings()).configured is True
+
+
+async def test_thinking_can_be_disabled_by_settings() -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_ok_generation())
+
+    provider = GeminiLLMProvider(
+        _settings(gemini_thinking_level=None, gemini_thinking_headroom_tokens=0),
+        transport=httpx.MockTransport(handler),
+    )
+    await provider.generate(_request(temperature=0.3))
+    assert bodies[0]["generationConfig"] == {"maxOutputTokens": 256, "temperature": 0.3}

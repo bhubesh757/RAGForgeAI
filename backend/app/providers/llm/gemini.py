@@ -55,6 +55,8 @@ class GeminiLLMProvider(LLMProvider):
             retry_base_delay_seconds=retry_base_delay_seconds,
         )
         self._default_model = settings.gemini_model
+        self._thinking_level = settings.gemini_thinking_level
+        self._thinking_headroom = settings.gemini_thinking_headroom_tokens
         self._models = list(dict.fromkeys([settings.gemini_model, *settings.gemini_models]))
 
     @property
@@ -74,15 +76,23 @@ class GeminiLLMProvider(LLMProvider):
 
     async def generate(self, request: LLMRequest) -> LLMResponse:
         """Generate an answer; system instructions go in ``systemInstruction``."""
-        payload = await self._client.post(request.model, _GENERATE_METHOD, _build_body(request))
+        body = self._with_thinking(_build_body(request))
+        payload = await self._client.post(request.model, _GENERATE_METHOD, body)
         return _parse_response(payload, request.model)
 
     async def generate_with_tools(self, request: ToolCallingRequest) -> ToolCallingResponse:
         """One turn with ``functionDeclarations``; returns text and/or ``functionCall`` parts."""
-        payload = await self._client.post(
-            request.model, _GENERATE_METHOD, build_tool_calling_body(request)
-        )
+        body = self._with_thinking(build_tool_calling_body(request))
+        payload = await self._client.post(request.model, _GENERATE_METHOD, body)
         return parse_tool_calling_response(payload, request.model)
+
+    def _with_thinking(self, body: dict[str, Any]) -> dict[str, Any]:
+        """Reserve thinking headroom on top of the answer budget and set the thinking level."""
+        config = body["generationConfig"]
+        config["maxOutputTokens"] = config["maxOutputTokens"] + self._thinking_headroom
+        if self._thinking_level:
+            config["thinkingConfig"] = {"thinkingLevel": self._thinking_level}
+        return body
 
 
 def _build_body(request: LLMRequest) -> dict[str, Any]:
