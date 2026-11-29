@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
@@ -44,7 +45,8 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
   };
 
   return (
-    <main className="flex min-h-full items-center justify-center p-4">
+    <main className="relative flex min-h-full items-center justify-center p-4">
+      <ThemeToggle className="absolute top-3 right-3" />
       <Card className="w-full max-w-sm p-6">
         <div className="mb-6 flex flex-col gap-1">
           <span className="text-sm font-semibold text-primary">RAGForge</span>

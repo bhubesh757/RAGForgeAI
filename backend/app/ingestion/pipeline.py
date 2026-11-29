@@ -30,9 +30,9 @@ from app.ingestion.storage import StorageKeyError, StorageObjectNotFoundError, g
 from app.jobs.contract import PermanentJobError
 from app.observability.logging import get_logger
 from app.providers.embeddings.base import EmbeddingProvider
-from app.providers.embeddings.registry import get_embedding_provider_for_kb
 from app.rag.vector_store.base import ChunkRecord
 from app.rag.vector_store.pgvector_store import PgVectorStore
+from app.secrets.credentials import kb_embedding_provider_detached
 
 DOCUMENT_ID_KEY = "document_id"
 EMPTY_DOCUMENT_MESSAGE = (
@@ -106,14 +106,16 @@ async def _embed(
     return vectors
 
 
-async def _build_index(target: _Target, settings: Settings) -> _IndexResult:
+async def _build_index(
+    target: _Target, settings: Settings, session_factory: async_sessionmaker[AsyncSession]
+) -> _IndexResult:
     """Run every processing step for ``target`` without touching the database."""
     document, knowledge_base = target.document, target.knowledge_base
     document_format = EXTENSION_FORMATS.get(PurePosixPath(document.filename).suffix.lower())
     if document_format is None:
         raise _PermanentIngestionError(UNSUPPORTED_FORMAT_MESSAGE)
     try:
-        provider = get_embedding_provider_for_kb(knowledge_base, settings)
+        provider = await kb_embedding_provider_detached(session_factory, knowledge_base, settings)
     except ProviderNotConfiguredError as exc:
         raise _PermanentIngestionError(exc.message) from None
     try:
@@ -194,7 +196,7 @@ async def handle_ingest_job(
         _logger.info("ingest_document_missing", document_id=str(document_id))
         return
     try:
-        result = await _build_index(target, settings)
+        result = await _build_index(target, settings, session_factory)
     except _PermanentIngestionError as exc:
         await _mark_failed(session_factory, document_id, exc.message)
         raise PermanentJobError(exc.message) from None

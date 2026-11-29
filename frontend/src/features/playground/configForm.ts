@@ -14,6 +14,8 @@ export interface PlaygroundFormState {
   promptTemplate: string;
   llmProvider: string;
   model: string;
+  /** Secret name holding the provider key; "" = automatic (conventional secret or server key). */
+  credential: string;
   temperature: string;
   maxTokens: string;
   noAnswerBehavior: NoAnswerBehavior;
@@ -28,6 +30,7 @@ export const INITIAL_PLAYGROUND_FORM: PlaygroundFormState = {
   promptTemplate: "",
   llmProvider: "",
   model: "",
+  credential: "",
   temperature: "",
   maxTokens: "",
   noAnswerBehavior: "refuse",
@@ -50,6 +53,7 @@ export function toPlaygroundConfig(form: PlaygroundFormState): PlaygroundConfigR
   if (form.promptTemplate.trim()) config.prompt_template = form.promptTemplate;
   if (form.llmProvider) config.llm_provider = form.llmProvider;
   if (form.model) config.model = form.model;
+  if (form.credential) config.credential = form.credential;
   if (form.temperature.trim() !== "") {
     const temperature = Number(form.temperature);
     if (Number.isNaN(temperature)) return { ok: false, error: "Temperature must be a number." };

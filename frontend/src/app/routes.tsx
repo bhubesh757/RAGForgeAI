@@ -44,8 +44,36 @@ export const routes: RouteObject[] = [
               { path: "playground", element: <PlaygroundPage /> },
               { path: "runs", element: <RunsPage /> },
               { path: "runs/:runId", element: <RunDetailPage /> },
+              {
+                path: "deployments",
+                lazy: async () => ({
+                  Component: (await import("@/routes/DeploymentsPage")).DeploymentsPage,
+                }),
+              },
+              {
+                path: "api-keys",
+                lazy: async () => ({
+                  Component: (await import("@/routes/ApiKeysPage")).ApiKeysPage,
+                }),
+              },
+              {
+                path: "secrets",
+                lazy: async () => ({
+                  Component: (await import("@/routes/SecretsPage")).SecretsPage,
+                }),
+              },
+              {
+                path: "mcp",
+                lazy: async () => ({ Component: (await import("@/routes/McpPage")).McpPage }),
+              },
               { path: "settings", element: <SettingsPage /> },
             ],
+          },
+          {
+            path: "account/api-keys",
+            lazy: async () => ({
+              Component: (await import("@/routes/AccountApiKeysPage")).AccountApiKeysPage,
+            }),
           },
           { path: "*", element: <NotFoundPage /> },
         ],

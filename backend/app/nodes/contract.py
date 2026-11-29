@@ -39,6 +39,8 @@ class NodeCategory(StrEnum):
     MODELS = "models"
     LOGIC = "logic"
     TRANSFORM = "transform"
+    ORCHESTRATION = "orchestration"
+    TOOLS = "tools"
 
 
 class PortSpec(BaseModel):

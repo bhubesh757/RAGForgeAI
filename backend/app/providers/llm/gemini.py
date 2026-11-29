@@ -1,5 +1,6 @@
 """Google Gemini LLM provider (``generateContent`` REST API)."""
 
+import uuid
 from typing import Any
 
 import httpx
@@ -7,12 +8,27 @@ import httpx
 from app.core.config import Settings
 from app.core.errors import ProviderError
 from app.providers.gemini_http import DEFAULT_RETRY_BASE_DELAY_SECONDS, GeminiClient
-from app.providers.llm.base import LLMProvider, LLMRequest, LLMResponse, LLMUsage
+from app.providers.llm.base import (
+    AgentMessage,
+    AgentRole,
+    LLMProvider,
+    LLMRequest,
+    LLMResponse,
+    LLMUsage,
+    ToolCall,
+    ToolCallingRequest,
+    ToolCallingResponse,
+)
 
 GEMINI_PROVIDER_ID = "gemini"
 _DISPLAY_NAME = "Google Gemini"
 _GENERATE_METHOD = "generateContent"
 _ROLE_MAP = {"user": "user", "assistant": "model"}
+_USER_ROLE = "user"
+_MODEL_ROLE = "model"
+_THOUGHT_SIGNATURE = "thoughtSignature"
+_CALL_ID_PREFIX = "gemini-call-"
+_CALL_ID_HEX_CHARS = 12
 
 
 class GeminiLLMProvider(LLMProvider):
@@ -22,6 +38,7 @@ class GeminiLLMProvider(LLMProvider):
     display_name = _DISPLAY_NAME
     local_demo = False
     supports_temperature = True
+    supports_tools = True
 
     def __init__(
         self,
@@ -60,12 +77,17 @@ class GeminiLLMProvider(LLMProvider):
         payload = await self._client.post(request.model, _GENERATE_METHOD, _build_body(request))
         return _parse_response(payload, request.model)
 
+    async def generate_with_tools(self, request: ToolCallingRequest) -> ToolCallingResponse:
+        """One turn with ``functionDeclarations``; returns text and/or ``functionCall`` parts."""
+        payload = await self._client.post(
+            request.model, _GENERATE_METHOD, build_tool_calling_body(request)
+        )
+        return parse_tool_calling_response(payload, request.model)
+
 
 def _build_body(request: LLMRequest) -> dict[str, Any]:
     """Map an :class:`LLMRequest` onto the Gemini request schema."""
-    generation_config: dict[str, Any] = {"maxOutputTokens": request.max_tokens}
-    if request.temperature is not None:
-        generation_config["temperature"] = request.temperature
+    generation_config = _generation_config(request.max_tokens, request.temperature)
     return {
         "systemInstruction": {"parts": [{"text": request.system}]},
         "contents": [
@@ -74,6 +96,122 @@ def _build_body(request: LLMRequest) -> dict[str, Any]:
         ],
         "generationConfig": generation_config,
     }
+
+
+def _generation_config(max_tokens: int, temperature: float | None) -> dict[str, Any]:
+    config: dict[str, Any] = {"maxOutputTokens": max_tokens}
+    if temperature is not None:
+        config["temperature"] = temperature
+    return config
+
+
+def _agent_content(message: AgentMessage) -> dict[str, Any]:
+    """Map one provider-neutral message onto a Gemini ``Content``."""
+    if message.role is AgentRole.TOOL:
+        return {
+            "role": _USER_ROLE,
+            "parts": [
+                {
+                    "functionResponse": {
+                        **({"id": result.call_id} if _is_gemini_id(result.call_id) else {}),
+                        "name": result.name,
+                        "response": {"error" if result.is_error else "result": result.content},
+                    }
+                }
+                for result in message.tool_results
+            ],
+        }
+    parts: list[dict[str, Any]] = []
+    if message.content:
+        parts.append({"text": message.content})
+    for call in message.tool_calls:
+        function_call: dict[str, Any] = {"name": call.name, "args": call.arguments}
+        if "id" in call.provider_data:
+            function_call["id"] = call.provider_data["id"]
+        part: dict[str, Any] = {"functionCall": function_call}
+        if _THOUGHT_SIGNATURE in call.provider_data:
+            part[_THOUGHT_SIGNATURE] = call.provider_data[_THOUGHT_SIGNATURE]
+        parts.append(part)
+    role = _MODEL_ROLE if message.role is AgentRole.ASSISTANT else _USER_ROLE
+    return {"role": role, "parts": parts or [{"text": ""}]}
+
+
+def _is_gemini_id(call_id: str) -> bool:
+    """Ids we generated locally are not echoed to Gemini (it did not issue them)."""
+    return not call_id.startswith(_CALL_ID_PREFIX)
+
+
+def build_tool_calling_body(request: ToolCallingRequest) -> dict[str, Any]:
+    """Map a :class:`ToolCallingRequest` onto the Gemini request schema."""
+    body: dict[str, Any] = {
+        "systemInstruction": {"parts": [{"text": request.system}]},
+        "contents": [_agent_content(message) for message in request.messages],
+        "generationConfig": _generation_config(request.max_tokens, request.temperature),
+    }
+    if request.tools:
+        body["tools"] = [
+            {
+                "functionDeclarations": [
+                    {
+                        "name": tool.name,
+                        "description": tool.description,
+                        "parametersJsonSchema": tool.parameters,
+                    }
+                    for tool in request.tools
+                ]
+            }
+        ]
+    return body
+
+
+def parse_tool_calling_response(
+    payload: dict[str, Any], requested_model: str
+) -> ToolCallingResponse:
+    """Extract text (thought parts excluded) and ``functionCall`` parts."""
+    block_reason = (payload.get("promptFeedback") or {}).get("blockReason")
+    if block_reason:
+        raise ProviderError(f"Gemini blocked the prompt ({block_reason})")
+    try:
+        candidate = payload["candidates"][0]
+        parts = (candidate.get("content") or {}).get("parts") or []
+        finish_reason = candidate.get("finishReason")
+        texts: list[str] = []
+        calls: list[ToolCall] = []
+        for part in parts:
+            if "functionCall" in part:
+                calls.append(_tool_call(part))
+            elif not part.get("thought"):
+                texts.append(str(part.get("text", "")))
+    except (KeyError, IndexError, TypeError, AttributeError):
+        raise ProviderError("Gemini returned a malformed response") from None
+    text = "".join(texts).strip()
+    if not text and not calls:
+        reason = f" ({finish_reason})" if finish_reason else ""
+        raise ProviderError(f"Gemini returned neither text nor a tool call{reason}")
+    return ToolCallingResponse(
+        text=text,
+        tool_calls=calls,
+        model=str(payload.get("modelVersion") or requested_model),
+        finish_reason=str(finish_reason) if finish_reason else None,
+        usage=_parse_usage(payload.get("usageMetadata")),
+    )
+
+
+def _tool_call(part: dict[str, Any]) -> ToolCall:
+    """Build a :class:`ToolCall`, keeping Gemini's id / thought signature for the echo."""
+    function_call = part["functionCall"]
+    name = function_call["name"]
+    args = function_call.get("args") or {}
+    if not isinstance(name, str) or not isinstance(args, dict):
+        raise TypeError("malformed functionCall")
+    provider_data: dict[str, Any] = {}
+    gemini_id = function_call.get("id")
+    if isinstance(gemini_id, str) and gemini_id:
+        provider_data["id"] = gemini_id
+    if isinstance(part.get(_THOUGHT_SIGNATURE), str):
+        provider_data[_THOUGHT_SIGNATURE] = part[_THOUGHT_SIGNATURE]
+    call_id = gemini_id or f"{_CALL_ID_PREFIX}{uuid.uuid4().hex[:_CALL_ID_HEX_CHARS]}"
+    return ToolCall(id=call_id, name=name, arguments=args, provider_data=provider_data)
 
 
 def _parse_response(payload: dict[str, Any], requested_model: str) -> LLMResponse:

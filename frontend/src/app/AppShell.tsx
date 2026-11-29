@@ -1,8 +1,10 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, UserCircle2 } from "lucide-react";
+import { KeyRound, LogOut, UserCircle2 } from "lucide-react";
 import { Link, Outlet, useNavigate } from "react-router-dom";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { ACCOUNT_API_KEYS_PATH } from "@/config/constants";
 import { useAuthStore } from "@/stores/authStore";
 
 /** Top-level chrome: brand, account menu, and the routed content area. */
@@ -36,7 +38,8 @@ export function AppShell() {
           </span>
           RAGForge
         </Link>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+          <ThemeToggle />
           <DropdownMenu.Root>
             <DropdownMenu.Trigger
               className="flex items-center gap-2 rounded-md px-2 py-1 text-sm hover:bg-muted"
@@ -56,6 +59,12 @@ export function AppShell() {
                     {user.email}
                   </DropdownMenu.Label>
                 ) : null}
+                <DropdownMenu.Item
+                  onSelect={() => navigate(ACCOUNT_API_KEYS_PATH)}
+                  className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 outline-none data-[highlighted]:bg-muted"
+                >
+                  <KeyRound className="size-4" aria-hidden /> My API keys
+                </DropdownMenu.Item>
                 <DropdownMenu.Item
                   onSelect={logout}
                   className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 outline-none data-[highlighted]:bg-muted"

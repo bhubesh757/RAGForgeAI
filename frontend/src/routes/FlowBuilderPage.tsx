@@ -40,10 +40,12 @@ import { RunInputsDialog } from "@/features/flow-builder/RunInputsDialog";
 import { VersionsDialog } from "@/features/flow-builder/VersionsDialog";
 import { isTerminalRunStatus } from "@/features/runs/runTrace";
 import { RunTracePanel } from "@/features/runs/RunTracePanel";
-import { useLlmProviders, useNodeTypes } from "@/hooks/useCatalog";
+import { useLlmProviders, useNodeTypes, useProjectProviders } from "@/hooks/useCatalog";
 import { useFlow, useRunFlow, useUpdateFlow, useValidateFlow } from "@/hooks/useFlows";
 import { useKnowledgeBases } from "@/hooks/useKnowledgeBases";
+import { useMcpServers } from "@/hooks/useMcp";
 import { useCancelRun, useLiveRunTrace } from "@/hooks/useRuns";
+import { useSecrets } from "@/hooks/useSecrets";
 import { downloadText } from "@/lib/download";
 import { cn } from "@/lib/cn";
 import { errorMessage } from "@/services/http";
@@ -65,6 +67,9 @@ export function FlowBuilderPage() {
   const nodeTypes = useNodeTypes();
   const knowledgeBases = useKnowledgeBases(projectId);
   const llmProviders = useLlmProviders();
+  const projectProviders = useProjectProviders(projectId);
+  const secrets = useSecrets(projectId);
+  const mcpServers = useMcpServers(projectId);
 
   const { nodes, edges, viewport, dirty, issues, selectedNodeId, canUndo, canRedo } =
     useFlowEditorStore(
@@ -424,7 +429,9 @@ export function FlowBuilderPage() {
                 issues={issues.filter((i) => i.node_id === selectedNode.id)}
                 options={{
                   knowledgeBases: knowledgeBases.data ?? [],
-                  llmProviders: llmProviders.data ?? [],
+                  llmProviders: projectProviders.data?.llm ?? llmProviders.data ?? [],
+                  secrets: secrets.data ?? [],
+                  mcpServers: mcpServers.data,
                 }}
                 onConfigChange={(field, value) => store.updateConfig(selectedNode.id, field, value)}
                 onLabelChange={(label) => store.updateLabel(selectedNode.id, label)}

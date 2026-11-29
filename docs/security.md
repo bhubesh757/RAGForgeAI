@@ -12,7 +12,9 @@ Last review: 2026-11-28 (code as of the first integration pass; findings at the 
 | Access tokens (JWT, HS256) | browser `localStorage`, `Authorization` header, SSE `?access_token=` |
 | Uploaded documents, chunks, embeddings | `storage_root/<project>/<kb>/<uuid><ext>`, `documents`, `chunks` |
 | Flow graphs, run traces, playground history | `flows`, `flow_versions`, `runs`, `node_runs`, `run_events`, playground tables |
-| Provider API keys (Anthropic, OpenAI-compatible) | process environment only (`RAGFORGE_*`), never in the DB |
+| Provider API keys from the environment (`RAGFORGE_*`) | process environment only, never in the DB |
+| Project secrets (v0.2, e.g. `GEMINI_API_KEY`) | `project_secrets`, AES-256-GCM encrypted (see v0.2 additions) |
+| API keys (v0.2, `rfk_...`) | `api_keys`, SHA-256 hash only; shown once |
 
 Untrusted inputs: every HTTP request, uploaded file content and names, document text (also once
 it is inside a prompt), flow graphs/node config, LLM output.
@@ -73,8 +75,10 @@ No output validation/moderation is implemented yet.
 
 ## SSRF
 
-No user-supplied URL is fetched today (no URL ingestion, no HTTP node). The only outbound calls go
-to provider endpoints configured by the operator (`RAGFORGE_OPENAI_BASE_URL`, Anthropic SDK).
+No user-supplied URL is fetched by the document pipeline (no URL ingestion). Outbound calls go to provider
+endpoints configured by the operator (`RAGFORGE_OPENAI_BASE_URL`, Anthropic SDK). **v0.2:** the MCP client
+fetches URLs that a project registers (external MCP servers); it applies the guard described under
+"v0.2 additions".
 Before adding URL ingestion or an HTTP node: block loopback/private/link-local/metadata ranges,
 re-resolve and re-check after redirects (DNS rebinding), cap size/time/redirects, allowlist schemes.
 
@@ -100,7 +104,13 @@ origins are not reflected (tested). TLS termination, HSTS and security headers (
 `X-Content-Type-Options`, `frame-ancestors`) are expected from a reverse proxy and are **not**
 configured yet.
 
-## Rate limiting and abuse — gap
+## Rate limiting and abuse — partial (v0.2)
+
+v0.2 adds a per-API-key in-memory limit on the public deployment invoke endpoint only (see
+"Rate limiting (v0.2)" below). Auth, upload, playground and run endpoints are still unlimited (F1).
+
+### Previous gap statement (v0.1)
+
 
 There is **no rate limiting** on any endpoint (login, register, upload, playground, runs). Brute
 force, credential stuffing and cost-amplification (LLM calls with operator keys) are unmitigated
@@ -115,6 +125,73 @@ runs/uploads (reverse proxy or middleware), and account lockout/backoff.
 (GHSA-wrjc-x8rr-h8h6 open redirect via backslash in `<Link>`/`useNavigate`; GHSA-337j-9hxr-rhxg
 SSR-only), fix requires react-router 7 (breaking). Not exploitable in our usage unless untrusted
 URLs are passed to navigation; tracked for upgrade.
+
+## v0.2 additions
+
+Status: v0.2 controls, implemented by the v0.2 agents. Re-verify with the full backend suite before a
+release (see docs/testing.md).
+
+### Secret encryption (AES-256-GCM)
+
+- Project secrets (`project_secrets`) are encrypted with AES-256-GCM (`app/secrets/crypto.py`) using a fresh
+  random 96-bit nonce per write. The associated data is `"{project_id}:{name}"`, so a ciphertext cannot be
+  moved between projects or names without authentication failing.
+- Key: `RAGFORGE_SECRETS_ENCRYPTION_KEY` (urlsafe base64 of 32 bytes). Generate with
+  `python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())"`. If unset, the key is
+  derived with HKDF-SHA256 from `RAGFORGE_JWT_SECRET` (`info=ragforge-secrets-v1`).
+- **Key management.** Store the key in the host's secret store (Render: a `sync: false` env var, as in
+  `render.yaml`). Never commit it. Back it up with the database: a database dump without the key cannot be
+  decrypted.
+- **Rotation caveat.** There is no re-encryption job. Changing the key, or the JWT secret when no explicit
+  key is set, makes every stored secret undecryptable. Rotation means re-entering the secrets. Each row
+  carries `key_version` (1) for a future rotation.
+- **Never returned.** `SecretOut` has only a masked preview (last four characters, only for values of at
+  least 12 characters). Values are not logged; trace redaction masks secret-named keys.
+- Flows reference secrets by name (`credential`). The flow validator rejects raw values in node config.
+- Tests: `backend/tests/secrets/`.
+
+### API keys
+
+- Format `rfk_<random>`. The server stores only a SHA-256 hash and a display `prefix` (first 10 characters).
+- The full token is returned **once**, in the create response. It cannot be retrieved later; a lost key must
+  be revoked and replaced.
+- Scopes: `invoke` (public deployment invoke) and `mcp` (MCP server). A key is bound to one project and is
+  rejected for any other project's resources.
+- Revocation: `DELETE /projects/{id}/api-keys/{key_id}` sets `revoked_at`; revoked keys stop authenticating
+  on the next request.
+- `last_used_at` is updated on use. Keys are not accepted from query strings.
+- Tests: `backend/tests/api_keys/`.
+
+### Deployments
+
+- A deployment pins a flow version (latest by default). Slugs are globally unique, `^[a-z0-9-]{3,48}$`.
+- `POST /public/deployments/{slug}/invoke` needs a key with the `invoke` scope from the deployment's project.
+  Runs are recorded like any other run, so they appear in the Runs history with their traces.
+
+### MCP SSRF guard (outbound MCP servers)
+
+- Only `http` and `https` URLs are accepted for external MCP servers.
+- Loopback, private, link-local and metadata targets are rejected unless `RAGFORGE_MCP_ALLOW_PRIVATE_NETWORKS`
+  is true. The default is true in development and test and false in production.
+- Header values come from a project secret and are never echoed in responses or traces.
+- Open question: redirect and DNS-rebinding coverage (F15). Confirm before exposing to untrusted users.
+- Tests: `backend/tests/mcp/`.
+
+### Rate limiting (v0.2)
+
+- Public deployment invoke and the MCP server each have a simple per-API-key, in-memory limit:
+  `RAGFORGE_DEPLOYMENT_RATE_LIMIT_REQUESTS` (default 60) and `RAGFORGE_MCP_RATE_LIMIT_REQUESTS` (default 300),
+  per window `RAGFORGE_RATE_LIMIT_WINDOW_SECONDS` (default 60). Limits are per process, so with several API
+  instances the effective limit multiplies. They are not a substitute for a reverse-proxy limit.
+- Not rate limited in v0.2: login, register, uploads, playground and runs (F1 remains open).
+
+### Open items (v0.2)
+
+| # | Severity | Item |
+|---|---|---|
+| F13 | Medium | No automated secret re-encryption or rotation; a key change makes stored secrets unreadable |
+| F14 | Medium | In-memory rate limits (deployments, MCP) are per process; no shared store across replicas |
+| F15 | Low | MCP SSRF guard: confirm DNS-rebinding and redirect coverage before exposing to untrusted users |
 
 ## Findings log (open)
 

@@ -1,14 +1,23 @@
+import { CredentialPicker } from "@/components/CredentialPicker";
 import { Field } from "@/components/ui/field";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { MAX_OUTPUT_TOKENS, MAX_TEMPERATURE, MAX_TOP_K, MIN_TEMPERATURE } from "@/config/constants";
 import type { PlaygroundFormState } from "@/features/playground/configForm";
-import type { KnowledgeBase, LlmProvider, NoAnswerBehavior } from "@/types/api";
+import type {
+  KnowledgeBase,
+  LlmProvider,
+  NoAnswerBehavior,
+  ProjectLlmProvider,
+  Secret,
+} from "@/types/api";
 
 interface PlaygroundConfigPanelProps {
   form: PlaygroundFormState;
   onChange: (patch: Partial<PlaygroundFormState>) => void;
   knowledgeBases: KnowledgeBase[];
-  llmProviders: LlmProvider[];
+  /** Project-aware providers (with `credential_source`) when available, else the global list. */
+  llmProviders: (LlmProvider | ProjectLlmProvider)[];
+  secrets: Secret[];
 }
 
 /** Retrieval and generation parameters for playground questions. */
@@ -17,6 +26,7 @@ export function PlaygroundConfigPanel({
   onChange,
   knowledgeBases,
   llmProviders,
+  secrets,
 }: PlaygroundConfigPanelProps) {
   const provider = llmProviders.find((p) => p.id === form.llmProvider);
   return (
@@ -87,13 +97,22 @@ export function PlaygroundConfigPanel({
           >
             <option value="">Server default</option>
             {llmProviders.map((p) => (
-              <option key={p.id} value={p.id} disabled={!p.configured}>
+              <option key={p.id} value={p.id} disabled={!p.configured && form.credential === ""}>
                 {p.display_name}
                 {p.local_demo ? " (local demo)" : ""}
                 {p.configured ? "" : " (not configured)"}
               </option>
             ))}
           </Select>
+        </Field>
+        <Field id="pg-credential" label="API key">
+          <CredentialPicker
+            id="pg-credential"
+            provider={provider}
+            value={form.credential}
+            secrets={secrets}
+            onChange={(credential) => onChange({ credential })}
+          />
         </Field>
         <Field id="pg-model" label="Model">
           <Select

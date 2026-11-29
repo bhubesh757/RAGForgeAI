@@ -191,7 +191,15 @@ export interface CitationSource {
 export type PortType = "text" | "knowledge_base" | "retrieval" | "prompt" | "answer" | "any";
 
 export type NodeCategory =
-  "input_output" | "knowledge" | "retrieval" | "prompts" | "models" | "logic" | "transform";
+  | "input_output"
+  | "knowledge"
+  | "retrieval"
+  | "prompts"
+  | "models"
+  | "logic"
+  | "transform"
+  | "orchestration"
+  | "tools";
 
 export interface PortSpec {
   name: string;
@@ -442,6 +450,8 @@ export interface PlaygroundConfig {
   prompt_template?: string;
   llm_provider?: string;
   model?: string;
+  /** Personal key ID or project secret NAME; omit for automatic resolution. */
+  credential?: string;
   temperature?: number;
   max_tokens?: number;
   no_answer_behavior?: NoAnswerBehavior;
@@ -486,4 +496,222 @@ export interface AskResponse {
   user_message: PlaygroundMessage;
   assistant_message: PlaygroundMessage;
   run: Run;
+}
+
+/* ---------- Provider credentials (Contract S) ---------- */
+
+export type CredentialSource = "personal_key" | "project_secret" | "server" | null;
+
+/** A personal key summary embedded in a project provider entry. */
+export interface PersonalKeySummary {
+  id: UUID;
+  label: string;
+  preview: string;
+  is_default: boolean;
+}
+
+/**
+ * Provider entry from `GET /projects/{id}/providers`: `configured` reflects personal keys,
+ * project secrets and the built-in server key.
+ */
+export interface ProjectLlmProvider extends LlmProvider {
+  credential_source: CredentialSource;
+  /** A built-in server key is available (e.g. RAGForge's Gemini). */
+  builtin?: boolean;
+  /** The signed-in user's personal keys for this provider. */
+  personal_keys?: PersonalKeySummary[];
+}
+
+export interface ProjectEmbeddingProvider extends EmbeddingProvider {
+  credential_source: CredentialSource;
+  builtin?: boolean;
+  personal_keys?: PersonalKeySummary[];
+}
+
+/* ---------- Personal LLM keys (`/me/llm-keys`) ---------- */
+
+export type LlmKeyProvider = "gemini" | "anthropic" | "openai";
+
+export interface LlmKey {
+  id: UUID;
+  provider: LlmKeyProvider;
+  label: string;
+  /** "••••abcd" or "" — the key itself is never returned. */
+  preview: string;
+  is_default: boolean;
+  created_at: ISODateTime;
+  updated_at: ISODateTime;
+  last_used_at: ISODateTime | null;
+}
+
+export interface LlmKeyCreateInput {
+  provider: LlmKeyProvider;
+  label: string;
+  api_key: string;
+  is_default?: boolean;
+}
+
+export interface LlmKeyUpdateInput {
+  label?: string;
+  api_key?: string;
+  is_default?: boolean;
+}
+
+/* ---------- Secrets (Contract S) ---------- */
+
+export interface Secret {
+  id: UUID;
+  name: string;
+  description: string;
+  /** "••••abcd" or "" — the value itself is never returned. */
+  preview: string;
+  created_at: ISODateTime;
+  updated_at: ISODateTime;
+  last_used_at: ISODateTime | null;
+}
+
+export interface SecretCreateInput {
+  name: string;
+  value: string;
+  description?: string;
+}
+
+export interface SecretUpdateInput {
+  value?: string;
+  description?: string;
+}
+
+/* ---------- API keys (Contract D) ---------- */
+
+export type ApiKeyScope = "invoke" | "mcp";
+
+export interface ApiKey {
+  id: UUID;
+  name: string;
+  prefix: string;
+  scopes: ApiKeyScope[];
+  created_at: ISODateTime;
+  last_used_at: ISODateTime | null;
+  revoked_at: ISODateTime | null;
+}
+
+export interface ApiKeyCreateInput {
+  name: string;
+  scopes?: ApiKeyScope[];
+}
+
+export interface ApiKeyCreated {
+  api_key: ApiKey;
+  /** Full token, returned only once. */
+  token: string;
+}
+
+/* ---------- Deployments (Contract D) ---------- */
+
+export type DeploymentStatus = "active" | "paused";
+
+export interface Deployment {
+  id: UUID;
+  name: string;
+  slug: string;
+  flow_id: UUID;
+  flow_version_id: UUID;
+  flow_version_number: number;
+  status: DeploymentStatus;
+  invoke_url: string;
+  created_at: ISODateTime;
+  updated_at: ISODateTime;
+  last_invoked_at: ISODateTime | null;
+  invocation_count: number;
+}
+
+export interface DeploymentCreateInput {
+  flow_id: UUID;
+  name: string;
+  slug?: string;
+  flow_version_id?: UUID;
+}
+
+export interface DeploymentUpdateInput {
+  status?: DeploymentStatus;
+  flow_version_id?: UUID;
+  name?: string;
+}
+
+/* ---------- MCP (Contract D) ---------- */
+
+export interface McpConnection {
+  url: string;
+  claude_code_command: string;
+  claude_desktop_config: JsonObject;
+}
+
+export interface McpTool {
+  name: string;
+  description: string;
+  input_schema: JsonSchema;
+}
+
+export interface McpServer {
+  id: UUID;
+  name: string;
+  url: string;
+  header_name: string;
+  headers_credential: string | null;
+  enabled: boolean;
+  tools: McpTool[];
+  last_refreshed_at: ISODateTime | null;
+  created_at: ISODateTime;
+}
+
+export interface McpServerCreateInput {
+  name: string;
+  url: string;
+  headers_credential?: string;
+  header_name?: string;
+}
+
+export interface McpServerUpdateInput {
+  name?: string;
+  url?: string;
+  headers_credential?: string | null;
+  header_name?: string;
+  enabled?: boolean;
+}
+
+export interface McpRefreshResponse {
+  tools: McpTool[];
+}
+
+export interface McpCallInput {
+  tool: string;
+  arguments: JsonObject;
+}
+
+/** MCP tool result content block (e.g. `{type: "text", text: "..."}`). */
+export interface McpContentBlock {
+  type: string;
+  text?: string;
+  [key: string]: unknown;
+}
+
+export interface McpCallResponse {
+  content: McpContentBlock[];
+  is_error: boolean;
+}
+
+/* ---------- Flow templates (Contract T) ---------- */
+
+export interface FlowTemplate {
+  id: string;
+  name: string;
+  description: string;
+  tags: string[];
+  node_count: number;
+}
+
+export interface FlowFromTemplateInput {
+  template_id: string;
+  name?: string;
+  knowledge_base_id?: UUID;
 }

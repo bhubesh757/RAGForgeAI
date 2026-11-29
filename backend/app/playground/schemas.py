@@ -22,6 +22,11 @@ class PlaygroundConfig(RequestModel):
     system_prompt: str | None = None
     prompt_template: str | None = None
     llm_provider: str | None = None
+    credential: str | None = Field(
+        default=None,
+        pattern=r"^([A-Z][A-Z0-9_]{0,63}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        description="Personal API key id (UUID) or project secret name; omit for automatic",
+    )
     model: str | None = None
     temperature: float | None = Field(default=None, ge=0.0, le=2.0)
     max_tokens: int | None = Field(default=None, ge=1)

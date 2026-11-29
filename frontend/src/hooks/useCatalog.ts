@@ -34,3 +34,12 @@ export function useLlmProviders() {
     staleTime: CATALOG_STALE_TIME_MS,
   });
 }
+
+/** Providers with per-project credential status (`configured` reflects project secrets). */
+export function useProjectProviders(projectId: string) {
+  return useQuery({
+    queryKey: queryKeys.projectProviders(projectId),
+    queryFn: () => providersApi.forProject(projectId),
+    enabled: projectId !== "",
+  });
+}

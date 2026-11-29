@@ -24,6 +24,7 @@ from app.nodes.values import AnswerValue, PromptValue
 from app.providers.llm.base import LLMRequest
 from app.providers.llm.registry import get_llm_provider
 from app.rag.citations import extract_citations
+from app.secrets.credentials import project_settings, resolved_settings
 
 LLM_NODE_TYPE = "rag.llm"
 PROMPT_INPUT = "prompt"
@@ -31,6 +32,8 @@ ANSWER_OUTPUT = "answer"
 TEXT_OUTPUT = "text"
 NO_ANSWER_FINISH_REASON = "no_context"
 PROVIDER_FIELD = "provider"
+CREDENTIAL_FIELD = "credential"
+INVALID_CREDENTIAL_CODE = "llm_credential_invalid"
 MODEL_FIELD = "model"
 PROVIDER_UNAVAILABLE_CODE = "llm_provider_unavailable"
 UNKNOWN_MODEL_CODE = "llm_model_not_offered"
@@ -46,6 +49,10 @@ class LLMConfig(NodeConfig):
         default=None, description="LLM provider id (default from settings)"
     )
     model: str | None = Field(default=None, description="Model id (provider default if unset)")
+    credential: str | None = Field(
+        default=None,
+        description="Personal API key id (UUID) or project secret name; unset = automatic",
+    )
     temperature: float | None = Field(
         default=None,
         ge=MIN_TEMPERATURE,
@@ -76,10 +83,19 @@ class LLMNode(NodeHandler):
     async def validate(self, ctx: ValidationContext, config: NodeConfig) -> list[ValidationIssue]:
         """Check the provider is known and configured, and the model is offered."""
         assert isinstance(config, LLMConfig)  # noqa: S101
+        provider_id = config.provider or ctx.settings.default_llm_provider
         try:
-            provider = get_llm_provider(
-                config.provider or ctx.settings.default_llm_provider, ctx.settings
+            resolved = await project_settings(
+                ctx.session, ctx.settings, ctx.project_id, provider_id, config.credential
             )
+        except AppError as exc:
+            return [
+                ValidationIssue(
+                    code=INVALID_CREDENTIAL_CODE, message=exc.message, field=CREDENTIAL_FIELD
+                )
+            ]
+        try:
+            provider = get_llm_provider(provider_id, resolved)
         except AppError as exc:
             return [
                 ValidationIssue(
@@ -106,8 +122,12 @@ class LLMNode(NodeHandler):
         """Generate the answer (or return the configured no-answer text)."""
         assert isinstance(config, LLMConfig)  # noqa: S101
         prompt = PromptValue.model_validate(inputs[PROMPT_INPUT])
+        provider_id = config.provider or ctx.settings.default_llm_provider
         provider = get_llm_provider(
-            config.provider or ctx.settings.default_llm_provider, ctx.settings
+            provider_id,
+            await resolved_settings(
+                ctx.session_factory, ctx.settings, ctx.project_id, provider_id, config.credential
+            ),
         )
         model = config.model or provider.default_model
         if prompt.no_context and prompt.no_answer_text is not None:

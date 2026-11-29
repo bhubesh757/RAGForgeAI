@@ -1,4 +1,4 @@
-import { Plus, Trash2, Workflow } from "lucide-react";
+import { LayoutTemplate, Plus, Trash2, Workflow } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
+import { TemplateGalleryDialog } from "@/features/flows/TemplateGalleryDialog";
 import { useCreateFlow, useDeleteFlow, useFlows } from "@/hooks/useFlows";
 import { formatDateTime } from "@/lib/format";
 import { errorMessage } from "@/services/http";
@@ -20,10 +21,17 @@ export function FlowsPage() {
   const remove = useDeleteFlow(projectId);
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [templatesOpen, setTemplatesOpen] = useState(false);
 
   const createButton = (
     <Button onClick={() => setOpen(true)}>
       <Plus /> New flow
+    </Button>
+  );
+
+  const templateButton = (
+    <Button variant="secondary" onClick={() => setTemplatesOpen(true)}>
+      <LayoutTemplate /> New from template
     </Button>
   );
 
@@ -32,7 +40,12 @@ export function FlowsPage() {
       <PageHeader
         title="Flows"
         description="Design workflows visually and run them on the shared runtime."
-        actions={createButton}
+        actions={
+          <>
+            {templateButton}
+            {createButton}
+          </>
+        }
       />
       {remove.error ? (
         <p role="alert" className="mb-4 text-sm text-danger">
@@ -45,8 +58,13 @@ export function FlowsPage() {
         <EmptyState
           icon={<Workflow />}
           title="No flows yet"
-          description="Create a flow, then drag Input, Knowledge Base, Retriever, Prompt Template, LLM and Output nodes onto the canvas."
-          action={createButton}
+          description="Create a flow, then drag Input, Knowledge Base, Retriever, Prompt Template, LLM and Output nodes onto the canvas, or start from a template such as agentic RAG."
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              {templateButton}
+              {createButton}
+            </div>
+          }
         />
       ) : null}
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -84,6 +102,17 @@ export function FlowsPage() {
           </li>
         ))}
       </ul>
+      {templatesOpen ? (
+        <TemplateGalleryDialog
+          open
+          onOpenChange={setTemplatesOpen}
+          projectId={projectId}
+          onCreated={(flow) => {
+            setTemplatesOpen(false);
+            navigate(flow.id);
+          }}
+        />
+      ) : null}
       <NameDescriptionDialog
         key={open ? "open" : "closed"}
         open={open}

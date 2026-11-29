@@ -1,6 +1,9 @@
 import {
   Activity,
   BookOpen,
+  KeyRound,
+  KeySquare,
+  Plug,
   ChevronLeft,
   FlaskConical,
   LayoutDashboard,
@@ -24,13 +27,16 @@ const NAV = [
   { to: "knowledge-bases", label: "Knowledge bases", icon: BookOpen },
   { to: "playground", label: "Playground", icon: MessagesSquare },
   { to: "runs", label: "Runs", icon: History },
+  { to: "deployments", label: "Deployments", icon: Rocket },
+  { to: "api-keys", label: "API keys", icon: KeySquare },
+  { to: "secrets", label: "Secrets", icon: KeyRound },
+  { to: "mcp", label: "MCP", icon: Plug },
   { to: "settings", label: "Settings", icon: Settings },
 ] as const;
 
 /** Workspace areas from the product spec that have no backend yet; shown honestly as planned. */
 const PLANNED = [
   { label: "Evaluation", icon: FlaskConical },
-  { label: "Deployments", icon: Rocket },
   { label: "Monitoring", icon: LineChart },
 ] as const;
 

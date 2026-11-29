@@ -76,3 +76,4 @@ class AnswerValue(BaseModel):
     provider: str
     model: str
     finish_reason: str | None = None
+    metadata: dict[str, Any] = {}  # e.g. agent ``steps`` (orchestration.agent)

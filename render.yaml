@@ -22,6 +22,15 @@ services:
         generateValue: true
       - key: RAGFORGE_CORS_ORIGINS
         value: '["https://bhubesh757.github.io"]'
+      # Public base URL of this API; used to build deployment invoke URLs and MCP connection snippets.
+      - key: RAGFORGE_PUBLIC_API_BASE_URL
+        value: https://ragforge-api-62iu.onrender.com
+      # Encrypts project secrets (AES-256-GCM). Generate once with:
+      #   python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+      # If unset, a key is derived with HKDF-SHA256 from RAGFORGE_JWT_SECRET, so rotating the JWT
+      # secret then makes existing secrets unreadable. Set this key explicitly before storing secrets.
+      - key: RAGFORGE_SECRETS_ENCRYPTION_KEY
+        sync: false
       - key: RAGFORGE_STORAGE_ROOT
         value: /tmp/ragforge-storage
       - key: RAGFORGE_DB_POOL_SIZE

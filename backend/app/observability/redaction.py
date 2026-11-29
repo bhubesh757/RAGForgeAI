@@ -16,8 +16,14 @@ REDACTED = "***"
 _SECRET_KEY_PATTERN = re.compile(r"(?:^|_)(?:api_?key|secret|token|password)(?:$|_)", re.IGNORECASE)
 
 
+CREDENTIAL_REFERENCE_KEYS = frozenset({"credential"})
+"""Config keys holding a secret *name* (a reference), which is not itself secret."""
+
+
 def is_secret_key(key: str) -> bool:
-    """Return True when ``key`` names a secret value."""
+    """Return True when ``key`` names a secret value (credential references are not secret)."""
+    if key in CREDENTIAL_REFERENCE_KEYS:
+        return False
     return bool(_SECRET_KEY_PATTERN.search(key))
 
 

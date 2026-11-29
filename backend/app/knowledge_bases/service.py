@@ -13,6 +13,7 @@ from app.knowledge_bases.schemas import KnowledgeBaseCreate, KnowledgeBaseOut, K
 from app.observability.logging import get_logger
 from app.projects.access import get_accessible_project
 from app.providers.embeddings.registry import get_embedding_provider
+from app.secrets.credentials import project_settings
 
 _logger = get_logger(__name__)
 
@@ -112,8 +113,9 @@ async def create_knowledge_base(
             "chunk_overlap must be smaller than chunk_size",
             details={"chunk_size": chunk_size, "chunk_overlap": chunk_overlap},
         )
+    provider_id = body.embedding_provider or settings.default_embedding_provider
     provider = get_embedding_provider(
-        body.embedding_provider or settings.default_embedding_provider, settings
+        provider_id, await project_settings(session, settings, project_id, provider_id)
     )
     knowledge_base = KnowledgeBase(
         project_id=project_id,

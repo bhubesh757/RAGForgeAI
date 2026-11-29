@@ -1,6 +1,29 @@
 # Agent Status Board
 
-_Last updated: 2026-11-28 by Agent 1_
+_Last updated: 2026-11-29 (v0.2 section) by Agent 5_
+
+## v0.2 (2026-11-29)
+
+Plan and contracts: [`docs/v0.2-plan.md`](v0.2-plan.md). Ownership and models were assigned by workload weight.
+
+| Agent | Model | Workstream | Status | Owns |
+|---|---|---|---|---|
+| Agent 1 | fable | Orchestration (agent, router, merge, provider tool calling, flow templates) | IN PROGRESS | `app/orchestration/**`, `app/nodes/orchestration/**`, `app/flows/templates/**`, `tests/orchestration/**` |
+| Agent 2 | opus | API keys, deployments, MCP server and client, MCP tool node | IN PROGRESS | `app/api_keys/**`, `app/deployments/**`, `app/mcp/**`, `app/nodes/tools/**`, migration `de9104000002` |
+| Agent 3 | sonnet | Secret manager and provider credentials | IN PROGRESS | `app/secrets/**`, migration `5ec2e7000001`, provider registries and router |
+| Agent 4 | opus | Frontend (theme, secrets, API keys, deployments, MCP, flow gallery, orchestration trace) | IN PROGRESS | `frontend/**` |
+| Agent 5 | haiku | Docs, seed script, infra config, e2e | IN PROGRESS | `README.md`, `CHANGELOG.md`, `docs/**`, `render.yaml`, `.env.example`, `infra/scripts/seed_demo.py`, `e2e/**` |
+
+Agent 5 delivered: `infra/scripts/seed_demo.py` (compiles; `--help` and `--dry-run` checked; full run not yet
+executed against a live API), `render.yaml` and `.env.example` entries, README / CHANGELOG 0.2.0 entry,
+`docs/security.md` v0.2 controls, `docs/contracts.md` v0.2 endpoints, ADRs 0006 and 0007, and
+`e2e/tests/theme.spec.ts` (typechecks; browsers not installed, so not run).
+
+Release gate for v0.2 (not yet run): backend `ruff`, `mypy`, `pytest`; frontend lint, typecheck, test, build;
+e2e critical path and theme once Playwright browsers are installed; seed script against the Render API.
+
+---
+
 
 **Current milestone:** First vertical slice VERIFIED end to end (M1–M4 core). Next: E2E run, CI on GitHub, deployment.
 

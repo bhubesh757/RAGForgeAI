@@ -18,10 +18,10 @@ from app.nodes.contract import (
 )
 from app.nodes.rag.log_levels import LOG_INFO, LOG_WARNING
 from app.nodes.values import KnowledgeBaseRef
-from app.providers.embeddings.registry import get_embedding_provider_for_kb
 from app.rag.retriever import RetrievalParams, embed_query, resolve_top_k, retrieve
 from app.rag.vector_store.base import MetadataFilter
 from app.rag.vector_store.pgvector_store import PgVectorStore
+from app.secrets.credentials import kb_embedding_provider_detached
 
 RETRIEVER_NODE_TYPE = "rag.retriever"
 QUERY_INPUT = "query"
@@ -77,7 +77,9 @@ class RetrieverNode(NodeHandler):
             knowledge_base = await get_knowledge_base(
                 session, ctx.project_id, reference.knowledge_base_id
             )
-        provider = get_embedding_provider_for_kb(knowledge_base, ctx.settings)
+        provider = await kb_embedding_provider_detached(
+            ctx.session_factory, knowledge_base, ctx.settings
+        )
         if config.top_k is not None and resolve_top_k(config.top_k, ctx.settings) < config.top_k:
             await ctx.emit_log(
                 LOG_WARNING, f"top_k capped at the server maximum of {ctx.settings.max_top_k}"

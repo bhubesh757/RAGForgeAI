@@ -19,8 +19,27 @@ Contracts: [`docs/contracts.md`](docs/contracts.md) · Status: [`docs/agent-stat
   and flows containing raw secret values are rejected.
 - Data survives restarts of the database, API, worker and frontend.
 
-Not built yet (shown as "Planned" in the UI): evaluation, experiment comparison, deployments/API keys,
-monitoring, Docker Compose (deferred, see ADR 0005).
+### v0.2 (see [`CHANGELOG.md`](CHANGELOG.md) and [`docs/agent-status.md`](docs/agent-status.md))
+
+- **Theme:** Light / Dark / System toggle in the header and on the auth pages, persisted in the browser.
+- **Bring your own LLM key, or use the built-in Gemini:** each user adds personal Gemini / Anthropic / OpenAI keys
+  under *Account → My API keys* (encrypted with AES-256-GCM, write-only, owner-only) and picks one in the
+  Playground or on LLM / Agent / Router nodes. With no key selected, RAGForge uses the user's default key, then the
+  operator's built-in key (`RAGFORGE_GEMINI_API_KEY`, with `RAGFORGE_DEFAULT_LLM_PROVIDER=gemini`).
+- **Project secrets:** encrypted per-project secrets (e.g. MCP server auth headers), referenced by name, never
+  returned by the API. See [`docs/security.md`](docs/security.md).
+- **Orchestration nodes:** a tool-using Agent node (built-in KB search, calculator, current time, MCP tools),
+  an LLM Router node and a Merge node. Each agent step is recorded in the run trace.
+- **Flow templates:** "New from template" gallery (RAG Q&A, Agentic RAG, router to specialist agents, research
+  agent with MCP tools).
+- **Deployments and API keys:** publish a flow version as an authenticated HTTP endpoint
+  (`POST /api/v1/public/deployments/{slug}/invoke`). Keys are shown once and can be revoked.
+- **MCP server and client:** RAGForge exposes its knowledge bases, deployments and an `ask` tool over MCP
+  (streamable HTTP, API-key auth). It can also call external MCP servers from flows.
+- **Demo seed script:** `infra/scripts/seed_demo.py` creates a demo project end to end (see below).
+
+Not built yet (shown as "Planned" in the UI): evaluation, experiment comparison, monitoring, Docker Compose
+(deferred, see ADR 0005).
 
 ## Providers
 
@@ -30,8 +49,11 @@ monitoring, Docker Compose (deferred, see ADR 0005).
 | Embeddings | `openai` | Set `RAGFORGE_OPENAI_API_KEY` (any OpenAI-compatible endpoint via `RAGFORGE_OPENAI_BASE_URL`). |
 | LLM | `local-extractive` | Default. **Local demo**: composes the answer from retrieved sources; no model is called. |
 | LLM | `anthropic` | Set `RAGFORGE_ANTHROPIC_API_KEY` (model: `RAGFORGE_ANTHROPIC_MODEL`, default `claude-sonnet-5-5`). |
-| LLM | `gemini` | Set `RAGFORGE_GEMINI_API_KEY` (model: `RAGFORGE_GEMINI_MODEL`, default `gemini-2.5-flash`; supports temperature). |
+| LLM | `gemini` | Set `RAGFORGE_GEMINI_API_KEY` (model: `RAGFORGE_GEMINI_MODEL`, default `gemini-3.5-flash`; supports temperature). |
 | Embeddings | `gemini` | Same key; `RAGFORGE_GEMINI_EMBEDDING_MODEL` (default `gemini-embedding-001`) at `RAGFORGE_GEMINI_EMBEDDING_DIMENSION` (default 768). |
+| LLM / Embeddings | project secret `GEMINI_API_KEY` (v0.2) | Set the key in the project's **Secrets** page. Takes precedence over the server key for that project. Choose a credential by secret name in the LLM config. |
+| LLM / Embeddings | `anthropic`, `openai` (project secrets `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`, v0.2) | Same resolution as Gemini: explicit `credential` name, then the conventional project secret, then the server key. |
+| Tools | MCP servers (v0.2) | Register an external server per project (`/projects/{id}/mcp-servers`). Private network targets are blocked in production (`RAGFORGE_MCP_ALLOW_PRIVATE_NETWORKS`). |
 
 The UI labels local demo providers explicitly. To make Gemini the default, set
 `RAGFORGE_DEFAULT_LLM_PROVIDER=gemini` and/or `RAGFORGE_DEFAULT_EMBEDDING_PROVIDER=gemini`.
@@ -62,6 +84,35 @@ Start/stop it with `infra/scripts/dev-db.sh start|stop|status`.
 A `Makefile` wraps these commands, but on macOS `make` requires the Xcode Command Line Tools
 (`xcode-select --install`); the scripts above work without them.
 
+## Demo workspace (v0.2 seed script)
+
+`infra/scripts/seed_demo.py` (standard library only) registers or logs in a demo account, creates the
+project "RAGForge Demo (Gemini)", optionally stores `GEMINI_API_KEY` as a project secret, uploads the
+handbook fixture, waits for indexing, creates flows from templates, creates an API key and a deployment
+for the Agentic RAG flow, and asks one playground question.
+
+```bash
+export RAGFORGE_DEMO_EMAIL=demo@example.com
+export RAGFORGE_DEMO_PASSWORD='choose-a-long-password'
+export GEMINI_API_KEY=...                  # optional; never printed or logged
+python3 infra/scripts/seed_demo.py --api https://ragforge-api-62iu.onrender.com
+python3 infra/scripts/seed_demo.py --dry-run   # only checks GET /health (default --api http://localhost:8000)
+```
+
+The script is idempotent where cheap (it reuses resources by name). The API key token is printed once;
+store it then. Render's free tier can cold-start, so the script retries gateway errors with backoff.
+
+## Connect Claude Code (MCP, v0.2)
+
+With a key that has the `mcp` scope (create one on the project's **API keys** page):
+
+```bash
+claude mcp add --transport http ragforge https://ragforge-api-62iu.onrender.com/api/v1/mcp --header "Authorization: Bearer rfk_..."
+```
+
+The project's **MCP** page shows the same command with your URL. The server exposes `list_knowledge_bases`,
+`search_knowledge_base`, `ask`, `list_deployments` and `invoke_deployment`.
+
 ## Checks
 
 ```bash
@@ -78,7 +129,7 @@ the schema is migrated from empty on every test session. See [`docs/testing.md`]
 ```text
 backend/    FastAPI app (app/), Alembic migrations, pytest suite
 frontend/   React + TypeScript + Vite, React Flow, Zustand, TanStack Query
-infra/      local DB, dev runner, audit and secret-scan scripts
-e2e/        Playwright critical-path test (browsers not yet installed)
+infra/      local DB, dev runner, audit and secret-scan scripts, demo seed script
+e2e/        Playwright suites: critical path and theme (browsers not yet installed)
 docs/       architecture, contracts, ADRs, testing, security, status
 ```

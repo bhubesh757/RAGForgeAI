@@ -5,7 +5,9 @@ from functools import lru_cache
 
 from app.nodes.contract import NodeDefinition, NodeHandler
 from app.nodes.core import CORE_NODE_HANDLERS
+from app.nodes.orchestration import ORCHESTRATION_NODE_HANDLERS
 from app.nodes.rag import RAG_NODE_HANDLERS
+from app.nodes.tools import TOOLS_NODE_HANDLERS
 
 
 class DuplicateNodeTypeError(ValueError):
@@ -41,4 +43,11 @@ class NodeRegistry:
 @lru_cache(maxsize=1)
 def get_node_registry() -> NodeRegistry:
     """The process-wide registry of core and RAG nodes."""
-    return NodeRegistry([*CORE_NODE_HANDLERS, *RAG_NODE_HANDLERS])
+    return NodeRegistry(
+        [
+            *CORE_NODE_HANDLERS,
+            *RAG_NODE_HANDLERS,
+            *ORCHESTRATION_NODE_HANDLERS,
+            *TOOLS_NODE_HANDLERS,
+        ]
+    )

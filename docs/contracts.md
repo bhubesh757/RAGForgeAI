@@ -168,3 +168,76 @@ Tests live in `backend/tests/<area>/` owned by the area's owner.
 
 Schema migrations: only Agent 3 adds Alembic revisions (on request from others). The initial revision is generated
 from `app/db/models` by Agent 1.
+
+## 8. v0.2 additions
+
+Added 2026-11-29 from `docs/v0.2-plan.md` (Contracts S, T, D). Paths were cross-checked against the
+routers at integration time; if a router differs, the router is authoritative and this section is fixed.
+All v0.2 routes keep the conventions in section 1 (envelope, 404-for-invisible, `{items}` lists).
+
+### Secrets (Contract S)
+- `GET /projects/{pid}/secrets` → `{items: SecretOut[]}`
+- `POST /projects/{pid}/secrets` `{name, value, description?}` → 201 `SecretOut` (409 on duplicate name)
+- `PATCH /projects/{pid}/secrets/{sid}` `{value?, description?}` → `SecretOut`
+- `DELETE /projects/{pid}/secrets/{sid}` → 204
+- `SecretOut = {id, name, description, preview, created_at, updated_at, last_used_at}`. `preview` is `"••••abcd"`
+  or `""` (values under 12 characters). **No endpoint returns a value.**
+- `name` matches `^[A-Z][A-Z0-9_]{0,63}$`.
+- `GET /projects/{pid}/providers` → same shape as `GET /llm-providers`/`/embedding-providers`, with `configured`
+  reflecting project secrets and `credential_source: "server" | "project_secret" | null`.
+- Node config field `credential` holds a secret **name**, never a value.
+
+### Agent tools and orchestration nodes (Contract T)
+- Python: `app.orchestration.tools.AgentTool(name, description, parameters, call)`; `name` matches
+  `^[a-zA-Z0-9_-]{1,64}$`.
+- `orchestration.agent`: inputs `task: text` (required), `context: any`; outputs `answer: answer`, `text: text`.
+  Config: `provider`, `model`, `credential`, `system_prompt`, `max_steps` (capped by settings), `temperature`,
+  `knowledge_base_ids`, `builtin_tools` (`knowledge_base_search`, `calculator`, `current_time`), `mcp_server_ids`.
+  Each step is logged and returned in the answer metadata as `steps`.
+- `orchestration.router`: input `text`; outputs `route_a`, `route_b`, `route_c`, `fallback` (text). Only the chosen
+  port is active.
+- `orchestration.merge`: inputs `a`, `b`, `c`, `d` (optional); output `text`; config `separator` / `template`.
+- `GET /flow-templates` → `[{id, name, description, tags, node_count}]` (bare list, as in the plan; verify against the router)
+- `POST /projects/{pid}/flows/from-template` `{template_id, name?, knowledge_base_id?}` → 201 `Flow`.
+  Templates include "RAG Q&A", "Agentic RAG (tool-using agent)", "Router: support triage → specialist agents"
+  and "Research agent with MCP tools".
+
+### API keys (Contract D)
+- `GET /projects/{pid}/api-keys` → `{items: ApiKeyOut[]}`
+- `POST /projects/{pid}/api-keys` `{name, scopes?: ["invoke","mcp"]}` → 201 `{api_key: ApiKeyOut, token: "rfk_..."}`.
+  `token` is returned **once**.
+- `DELETE /projects/{pid}/api-keys/{kid}` → 204 (revoke)
+- `ApiKeyOut = {id, name, prefix, scopes, created_at, last_used_at, revoked_at}`
+
+### Deployments (Contract D)
+- `GET /projects/{pid}/deployments` → `{items: DeploymentOut[]}`
+- `POST /projects/{pid}/deployments` `{flow_id, name, slug?, flow_version_id?}` → 201 `DeploymentOut`. Pins the latest
+  version when `flow_version_id` is omitted. `slug` is globally unique, `^[a-z0-9-]{3,48}$`.
+- `PATCH /projects/{pid}/deployments/{did}` `{status?: "active"|"paused", flow_version_id?, name?}`
+- `DELETE /projects/{pid}/deployments/{did}` → 204
+- `DeploymentOut = {id, name, slug, flow_id, flow_version_id, flow_version_number, status, invoke_url, created_at,
+  updated_at, last_invoked_at, invocation_count}`
+- Public: `POST /public/deployments/{slug}/invoke` with `Authorization: Bearer rfk_...` (scope `invoke`, key from the
+  deployment's project), body `{inputs: {...}}` → `{run_id, status, outputs, error?}`. Synchronous up to the settings
+  timeout; the run is recorded in Runs. Per-key in-memory rate limit (`RAGFORGE_DEPLOYMENT_RATE_LIMIT_REQUESTS` per
+  `RAGFORGE_RATE_LIMIT_WINDOW_SECONDS`).
+
+### MCP server (Contract D)
+- `POST /mcp`: MCP streamable HTTP, JSON-RPC 2.0. Methods: `initialize`, `notifications/initialized`, `ping`,
+  `tools/list`, `tools/call`. JSON responses only. `GET /mcp` → 405.
+- Auth: `Authorization: Bearer rfk_...` with scope `mcp`; the project is the key's project. Per-key in-memory limit
+  `RAGFORGE_MCP_RATE_LIMIT_REQUESTS` per window.
+- Tools: `list_knowledge_bases`, `search_knowledge_base {knowledge_base_id, query, top_k?}`,
+  `ask {question, knowledge_base_id?}`, `list_deployments`, `invoke_deployment {slug, inputs}`.
+- `GET /projects/{pid}/mcp/connection` → `{url, claude_code_command, claude_desktop_config}`
+
+### MCP client (Contract D)
+- `GET /projects/{pid}/mcp-servers` → `{items: McpServerOut[]}`; `POST` `{name, url, headers_credential?, header_name?}`
+  (`headers_credential` is a secret **name**; `header_name` defaults to `Authorization`).
+- `PATCH` / `DELETE /projects/{pid}/mcp-servers/{sid}`
+- `POST /projects/{pid}/mcp-servers/{sid}/refresh` → `{tools: [{name, description, input_schema}]}`
+- `POST /projects/{pid}/mcp-servers/{sid}/call` `{tool, arguments}` → `{content, is_error}`
+- `McpServerOut = {id, name, url, header_name, headers_credential, enabled, tools, last_refreshed_at, created_at}`
+- Node `tools.mcp_tool` (category `tools`): input `input: any`; outputs `text: text`, `result: any`; config
+  `server_id`, `tool`, `arguments` (JSON object; string values may contain `{{input}}`).
+- SSRF guard: see `docs/security.md` ("v0.2 additions").

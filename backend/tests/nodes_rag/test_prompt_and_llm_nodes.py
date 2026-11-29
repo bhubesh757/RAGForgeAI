@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 from pydantic import SecretStr
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import Settings
 from app.core.errors import ProviderNotConfiguredError, ValidationFailedError
@@ -132,16 +133,20 @@ async def test_temperature_unsupported_is_logged(settings: Settings) -> None:
     assert any(level == "warning" and "temperature" in msg for level, msg in logs.lines)
 
 
-async def test_llm_node_unconfigured_provider_fails(settings: Settings) -> None:
+async def test_llm_node_unconfigured_provider_fails(
+    settings: Settings, session_factory: async_sessionmaker[AsyncSession]
+) -> None:
     prompt = await _prompt(settings, make_retrieval("x").model_dump(mode="json"))
     with pytest.raises(ProviderNotConfiguredError):
         await LLMNode().execute(
-            make_context(settings), LLMConfig(provider="anthropic"), {"prompt": prompt}
+            make_context(settings, session_factory=session_factory),
+            LLMConfig(provider="anthropic"),
+            {"prompt": prompt},
         )
 
 
-async def test_llm_node_validation(settings: Settings) -> None:
-    ctx = ValidationContext(project_id=uuid.uuid4(), session=None, settings=settings)  # type: ignore[arg-type]
+async def test_llm_node_validation(settings: Settings, db_session: AsyncSession) -> None:
+    ctx = ValidationContext(project_id=uuid.uuid4(), session=db_session, settings=settings)
     node = LLMNode()
     assert await node.validate(ctx, LLMConfig()) == []
     [unconfigured] = await node.validate(ctx, LLMConfig(provider="anthropic"))
@@ -149,7 +154,7 @@ async def test_llm_node_validation(settings: Settings) -> None:
     [unknown] = await node.validate(ctx, LLMConfig(provider="nope"))
     assert unknown.code == "llm_provider_unavailable"
     configured = settings.model_copy(update={"anthropic_api_key": SecretStr("k")})
-    ctx2 = ValidationContext(project_id=uuid.uuid4(), session=None, settings=configured)  # type: ignore[arg-type]
+    ctx2 = ValidationContext(project_id=uuid.uuid4(), session=db_session, settings=configured)
     [model_issue] = await node.validate(ctx2, LLMConfig(provider="anthropic", model="gpt-x"))
     assert model_issue.severity is ValidationSeverity.WARNING
 

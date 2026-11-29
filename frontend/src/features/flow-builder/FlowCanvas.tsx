@@ -15,6 +15,7 @@ import { useFlowEditorContext } from "@/features/flow-builder/editorContext";
 import { FlowNodeCard } from "@/features/flow-builder/FlowNodeCard";
 import { EDITOR_NODE_KIND, type EditorEdge } from "@/features/flow-builder/types";
 import { useFlowEditorStore } from "@/stores/flowEditorStore";
+import { useThemeStore } from "@/stores/themeStore";
 
 const NODE_TYPES = { [EDITOR_NODE_KIND]: FlowNodeCard };
 
@@ -37,6 +38,7 @@ export function FlowCanvas({ onDropNodeType, onConnectionRejected }: FlowCanvasP
   const select = useFlowEditorStore((s) => s.select);
   const setViewport = useFlowEditorStore((s) => s.setViewport);
   const { screenToFlowPosition } = useReactFlow();
+  const colorMode = useThemeStore((s) => s.resolved);
 
   const isValidConnection: IsValidConnection<EditorEdge> = useCallback(
     (c) => connectionError(c, nodes, edges, definitions) === null,
@@ -75,6 +77,7 @@ export function FlowCanvas({ onDropNodeType, onConnectionRejected }: FlowCanvasP
         nodes={nodes}
         edges={edges}
         nodeTypes={NODE_TYPES}
+        colorMode={colorMode}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}

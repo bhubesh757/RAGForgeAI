@@ -17,7 +17,7 @@ import { PlaygroundConfigPanel } from "@/features/playground/PlaygroundConfigPan
 import { RunInspector } from "@/features/playground/RunInspector";
 import { isTerminalRunStatus } from "@/features/runs/runTrace";
 import { queryKeys } from "@/hooks/queryKeys";
-import { useLlmProviders } from "@/hooks/useCatalog";
+import { useLlmProviders, useProjectProviders } from "@/hooks/useCatalog";
 import { useKnowledgeBases } from "@/hooks/useKnowledgeBases";
 import {
   useAsk,
@@ -29,6 +29,7 @@ import {
   useSessions,
 } from "@/hooks/usePlayground";
 import { useLiveRunTrace } from "@/hooks/useRuns";
+import { useSecrets } from "@/hooks/useSecrets";
 import { cn } from "@/lib/cn";
 import { errorMessage } from "@/services/http";
 
@@ -39,6 +40,8 @@ export function PlaygroundPage() {
   const sessions = useSessions(projectId);
   const knowledgeBases = useKnowledgeBases(projectId);
   const llmProviders = useLlmProviders();
+  const projectProviders = useProjectProviders(projectId);
+  const secrets = useSecrets(projectId);
   const createSession = useCreateSession(projectId);
   const deleteSession = useDeleteSession(projectId);
 
@@ -278,7 +281,8 @@ export function PlaygroundPage() {
               form={{ ...form, knowledgeBaseId }}
               onChange={(patch) => setForm((f) => ({ ...f, knowledgeBaseId, ...patch }))}
               knowledgeBases={knowledgeBases.data ?? []}
-              llmProviders={llmProviders.data ?? []}
+              llmProviders={projectProviders.data?.llm ?? llmProviders.data ?? []}
+              secrets={secrets.data ?? []}
             />
           </TabsContent>
           <TabsContent value="inspect" className="p-4">

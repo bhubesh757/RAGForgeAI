@@ -50,6 +50,9 @@ const common = {
   "GET /projects/p1": () => json(project),
   "GET /node-types": () => json({ items: nodeDefinitions }),
   "GET /projects/p1/knowledge-bases": () => json({ items: [knowledgeBase] }),
+  "GET /projects/p1/secrets": () => json({ items: [] }),
+  "GET /projects/p1/mcp-servers": () => json({ items: [] }),
+  "GET /projects/p1/providers": () => json({ llm: [], embedding: [] }),
   "GET /llm-providers": () =>
     json({
       items: [

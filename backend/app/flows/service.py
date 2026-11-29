@@ -14,9 +14,14 @@ from app.flows.schemas import FlowCreate, FlowSummary, FlowUpdate, ValidationRes
 from app.flows.validation import has_errors, raise_if_invalid, validate_graph
 from app.nodes.contract import ValidationContext
 from app.nodes.registry import get_node_registry
-from app.observability.redaction import is_secret_key
+from app.observability.redaction import CREDENTIAL_REFERENCE_KEYS, is_secret_key
 from app.projects.access import get_accessible_project
 from app.runtime.runs import create_run
+from app.secrets.credentials import is_valid_credential_reference
+
+
+def _is_credential_reference(value: Any) -> bool:
+    return is_valid_credential_reference(value)
 
 
 def _find_secret_paths(value: Any, path: str) -> list[str]:
@@ -25,7 +30,9 @@ def _find_secret_paths(value: Any, path: str) -> list[str]:
     if isinstance(value, dict):
         for key, item in value.items():
             child = f"{path}.{key}"
-            if isinstance(key, str) and is_secret_key(key):
+            if key in CREDENTIAL_REFERENCE_KEYS and _is_credential_reference(item):
+                continue  # a secret *name* (reference), not a value
+            if isinstance(key, str) and (is_secret_key(key) or key in CREDENTIAL_REFERENCE_KEYS):
                 found.append(child)
             else:
                 found.extend(_find_secret_paths(item, child))

@@ -10,6 +10,8 @@ export const CATEGORY_ORDER: NodeCategory[] = [
   "models",
   "logic",
   "transform",
+  "orchestration",
+  "tools",
 ];
 
 export const CATEGORY_LABELS: Record<NodeCategory, string> = {
@@ -20,4 +22,6 @@ export const CATEGORY_LABELS: Record<NodeCategory, string> = {
   models: "Models",
   logic: "Logic",
   transform: "Transform",
+  orchestration: "Orchestration",
+  tools: "Tools",
 };

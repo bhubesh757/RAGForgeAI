@@ -3,6 +3,8 @@ import { ChevronRight, Wifi, WifiOff } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import { ErrorState, LoadingState } from "@/components/ui/states";
+import { agentStepsFromOutputs } from "@/features/runs/agentSteps";
+import { AgentStepsTimeline } from "@/features/runs/AgentStepsTimeline";
 import { JsonView } from "@/features/runs/JsonView";
 import type { LiveRunTrace } from "@/hooks/useRuns";
 import { formatCost, formatCount, formatDateTime, formatDuration } from "@/lib/format";
@@ -104,6 +106,7 @@ export function RunTracePanel({ trace, nodeOrder = [], nodeLabels = {} }: RunTra
             const status = live?.status ?? record?.status ?? "pending";
             const logs = live?.logs ?? record?.logs ?? [];
             const error = live?.error ?? record?.error ?? null;
+            const steps = record ? agentStepsFromOutputs(record.outputs) : null;
             return (
               <li key={id} className="rounded-md border border-border">
                 <details>
@@ -119,6 +122,7 @@ export function RunTracePanel({ trace, nodeOrder = [], nodeLabels = {} }: RunTra
                       </span>
                     ) : null}
                     <span className="ml-auto flex items-center gap-2">
+                      {steps ? <Badge tone="info">{steps.length} steps</Badge> : null}
                       {logs.length > 0 ? <Badge>{logs.length} logs</Badge> : null}
                       <span className="text-xs text-muted-foreground tabular-nums">
                         {formatDuration(live?.durationMs ?? record?.duration_ms)}
@@ -143,6 +147,12 @@ export function RunTracePanel({ trace, nodeOrder = [], nodeLabels = {} }: RunTra
                             ? ` · ${formatCount(record.metrics.total_tokens)} tokens`
                             : ""}
                         </p>
+                        {steps ? (
+                          <div>
+                            <h4 className="mb-2 text-xs font-semibold">Agent steps</h4>
+                            <AgentStepsTimeline steps={steps} label={`${id} agent steps`} />
+                          </div>
+                        ) : null}
                         <div className="grid gap-3 lg:grid-cols-2">
                           <div>
                             <h4 className="mb-1 text-xs font-semibold">Inputs</h4>

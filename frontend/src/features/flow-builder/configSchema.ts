@@ -6,7 +6,16 @@
 
 import type { JsonObject, JsonSchema } from "@/types/api";
 
-export type FieldKind = "string" | "text" | "integer" | "number" | "boolean" | "enum" | "json";
+export type FieldKind =
+  | "string"
+  | "text"
+  | "integer"
+  | "number"
+  | "boolean"
+  | "enum"
+  | "multiEnum"
+  | "stringList"
+  | "json";
 
 export interface FieldSpec {
   name: string;
@@ -60,8 +69,13 @@ function unwrap(schema: JsonSchema, root: JsonSchema): { schema: JsonSchema; nul
   return { schema: current, nullable };
 }
 
-function kindOf(name: string, schema: JsonSchema): FieldKind {
+function kindOf(name: string, schema: JsonSchema, root: JsonSchema): FieldKind {
   if (schema.enum && schema.enum.every((v) => typeof v === "string")) return "enum";
+  if (schema.type === "array" && schema.items) {
+    const items = unwrap(schema.items, root).schema;
+    if (items.enum && items.enum.every((v) => typeof v === "string")) return "multiEnum";
+    if (items.type === "string") return "stringList";
+  }
   switch (schema.type) {
     case "string":
       return MULTILINE_FIELD_PATTERN.test(name) ? "text" : "string";
@@ -81,14 +95,16 @@ export function fieldsFromSchema(root: JsonSchema): FieldSpec[] {
   const required = new Set(root.required ?? []);
   return Object.entries(root.properties ?? {}).map(([name, raw]) => {
     const { schema, nullable } = unwrap(raw, root);
+    const items =
+      schema.type === "array" && schema.items ? unwrap(schema.items, root).schema : null;
     return {
       name,
       title: raw.title ?? schema.title ?? name,
       description: raw.description ?? schema.description ?? "",
-      kind: kindOf(name, schema),
+      kind: kindOf(name, schema, root),
       required: required.has(name),
       nullable,
-      enumValues: (schema.enum ?? []).map(String),
+      enumValues: (schema.enum ?? items?.enum ?? []).map(String),
       minimum: schema.minimum ?? schema.exclusiveMinimum,
       maximum: schema.maximum ?? schema.exclusiveMaximum,
       minLength: schema.minLength,
@@ -149,6 +165,14 @@ export function validateField(field: FieldSpec, value: unknown): string | null {
         : `${field.title} has an invalid value.`;
     case "boolean":
       return typeof value === "boolean" ? null : `${field.title} must be true or false.`;
+    case "multiEnum":
+      return Array.isArray(value) && value.every((v) => field.enumValues.includes(String(v)))
+        ? null
+        : `${field.title} has an invalid value.`;
+    case "stringList":
+      return Array.isArray(value) && value.every((v) => typeof v === "string")
+        ? null
+        : `${field.title} must be a list.`;
     case "json":
       return null;
   }

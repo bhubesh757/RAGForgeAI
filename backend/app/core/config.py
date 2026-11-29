@@ -5,15 +5,31 @@ loaded from environment variables prefixed with ``RAGFORGE_``. Configuration is
 validated once at startup via :func:`get_settings`.
 """
 
+import base64
+import binascii
 from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _ASYNCPG_SCHEME = "postgresql+asyncpg://"
 _INSECURE_DEV_JWT_SECRET = "dev-insecure-change-me-0123456789abcdef"  # noqa: S105
+
+
+_ENCRYPTION_KEY_BYTES = 32
+
+
+def _validate_encryption_key(value: str) -> None:
+    """Ensure an explicit secrets key is urlsafe base64 of exactly 32 bytes."""
+    try:
+        raw = base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
+    except (ValueError, binascii.Error):
+        raise ValueError("RAGFORGE_SECRETS_ENCRYPTION_KEY must be urlsafe base64") from None
+    if len(raw) != _ENCRYPTION_KEY_BYTES:
+        raise ValueError("RAGFORGE_SECRETS_ENCRYPTION_KEY must decode to exactly 32 bytes")
 
 
 class Environment(StrEnum):
@@ -48,6 +64,9 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     min_password_length: int = Field(default=8, ge=8)
     max_password_length: int = Field(default=1024, ge=64)  # Agent 3 addition (DoS guard)
+    # Secret manager (v0.2): urlsafe base64 of 32 bytes; falls back to HKDF(jwt_secret)
+    secrets_encryption_key: SecretStr | None = None
+    secret_value_max_chars: int = Field(default=8192, ge=16)
 
     # Storage
     storage_root: Path = Path("./var/storage")
@@ -77,8 +96,13 @@ class Settings(BaseSettings):
     anthropic_model: str = "claude-sonnet-5-5"
     gemini_api_key: SecretStr | None = None
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
-    gemini_model: str = "gemini-2.5-flash"
-    gemini_models: list[str] = ["gemini-2.5-flash", "gemini-2.5-pro"]
+    gemini_model: str = "gemini-3.5-flash"
+    gemini_models: list[str] = [
+        "gemini-3.5-flash",
+        "gemini-3.8-flash",
+        "gemini-3.1-flash-lite",
+        "gemini-3.1-pro-preview",
+    ]
     gemini_embedding_model: str = "gemini-embedding-001"
     gemini_embedding_dimension: int = Field(default=768, ge=128, le=3072)
     default_temperature: float = Field(default=0.2, ge=0.0, le=2.0)
@@ -108,6 +132,48 @@ class Settings(BaseSettings):
     overview_recent_runs: int = Field(default=5, ge=1, le=100)
     playground_max_question_chars: int = Field(default=8000, ge=100)
 
+    # Orchestration / agents (Agent 1, v0.2)
+    agent_default_max_steps: int = Field(default=6, ge=1, le=50)
+    agent_max_steps_limit: int = Field(default=12, ge=1, le=50)  # hard cap per agent run
+    agent_tool_timeout_seconds: float = Field(default=30.0, gt=0)
+    agent_tool_result_max_chars: int = Field(default=8000, ge=200)
+    agent_step_preview_chars: int = Field(default=500, ge=50)
+    agent_max_tools: int = Field(default=64, ge=1, le=512)
+    calculator_max_expression_chars: int = Field(default=500, ge=10)
+    calculator_max_exponent: int = Field(default=1000, ge=1)
+
+    # API keys, deployments and MCP (Agent 2, v0.2)
+    public_api_base_url: str | None = None  # e.g. https://api.example.com (no api_prefix)
+    api_key_random_bytes: int = Field(default=32, ge=24, le=128)
+    api_key_display_prefix_chars: int = Field(default=10, ge=6, le=16)
+    rate_limit_window_seconds: float = Field(default=60.0, gt=0)
+    deployment_rate_limit_requests: int = Field(default=60, ge=1)
+    mcp_rate_limit_requests: int = Field(default=300, ge=1)
+    deployment_invoke_timeout_seconds: float = Field(default=120.0, gt=0)
+    deployment_cancel_grace_seconds: float = Field(default=10.0, gt=0)
+    deployment_max_input_chars: int = Field(default=32_000, ge=100)
+    mcp_protocol_versions: list[str] = ["2025-06-18", "2025-03-26", "2024-11-05"]
+    mcp_max_request_bytes: int = Field(default=1024 * 1024, ge=1024)
+    mcp_tool_result_max_chars: int = Field(default=50_000, ge=1000)
+    mcp_client_timeout_seconds: float = Field(default=30.0, gt=0)
+    mcp_client_max_response_bytes: int = Field(default=2 * 1024 * 1024, ge=1024)
+    mcp_client_max_tools: int = Field(default=200, ge=1)
+    mcp_client_max_list_pages: int = Field(default=10, ge=1)
+    # Default: True in development/test, False in production (see _default_mcp_networks)
+    mcp_allow_private_networks: bool = False
+
+    @model_validator(mode="before")
+    @classmethod
+    def _default_mcp_networks(cls, data: Any) -> Any:
+        """Allow private MCP targets by default only outside production (SSRF guard)."""
+        if isinstance(data, dict) and data.get("mcp_allow_private_networks") in (None, ""):
+            environment = str(data.get("environment") or Environment.DEVELOPMENT.value)
+            return {
+                **data,
+                "mcp_allow_private_networks": environment.lower() != Environment.PRODUCTION.value,
+            }
+        return data
+
     @field_validator("database_url")
     @classmethod
     def _use_asyncpg_driver(cls, value: str) -> str:
@@ -124,6 +190,11 @@ class Settings(BaseSettings):
             raise ValueError("default_chunk_overlap must be smaller than default_chunk_size")
         if self.default_top_k > self.max_top_k:
             raise ValueError("default_top_k must not exceed max_top_k")
+        if (
+            self.secrets_encryption_key is not None
+            and self.secrets_encryption_key.get_secret_value()
+        ):
+            _validate_encryption_key(self.secrets_encryption_key.get_secret_value())
         if self.environment is Environment.PRODUCTION:
             if self.jwt_secret.get_secret_value() == _INSECURE_DEV_JWT_SECRET:
                 raise ValueError("RAGFORGE_JWT_SECRET must be set in production")

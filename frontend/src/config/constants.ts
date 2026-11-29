@@ -90,3 +90,36 @@ export const LLM_MODEL_CONFIG_FIELD = "model";
 
 /** Max characters rendered in JSON trace previews. */
 export const JSON_PREVIEW_MAX_CHARS = 20_000;
+
+/** localStorage key for the theme preference (also read by the inline script in index.html). */
+export const THEME_STORAGE_KEY = "ragforge-theme";
+/** Duration of the color cross-fade when switching theme. */
+export const THEME_TRANSITION_MS = 200;
+
+/** Config field names for orchestration/tool node pickers (backend Contract T / D). */
+export const KNOWLEDGE_BASE_IDS_CONFIG_FIELD = "knowledge_base_ids";
+export const MCP_SERVER_IDS_CONFIG_FIELD = "mcp_server_ids";
+export const MCP_SERVER_ID_CONFIG_FIELD = "server_id";
+export const MCP_TOOL_CONFIG_FIELD = "tool";
+export const CREDENTIAL_CONFIG_FIELD = "credential";
+/** Node types whose `server_id` field refers to an MCP server. */
+export const NODE_TYPE_MCP_TOOL = "tools.mcp_tool";
+export const NODE_TYPE_AGENT = "orchestration.agent";
+
+/** Secret names (match backend regex in Contract S). */
+export const SECRET_NAME_PATTERN = /^[A-Z][A-Z0-9_]{0,63}$/;
+/** Deployment slugs (match backend regex in Contract D). */
+export const DEPLOYMENT_SLUG_PATTERN = /^[a-z0-9-]{3,48}$/;
+/** API key scopes (Contract D). */
+export const API_KEY_SCOPES = ["invoke", "mcp"] as const;
+/** How long the "Copied" confirmation stays visible. */
+export const COPY_FEEDBACK_MS = 1500;
+
+/** Providers that accept personal LLM keys (backend `KEY_PROVIDERS`). */
+export const LLM_KEY_PROVIDERS = [
+  { id: "gemini", label: "Google Gemini" },
+  { id: "anthropic", label: "Anthropic" },
+  { id: "openai", label: "OpenAI" },
+] as const;
+/** Route of the personal LLM keys page. */
+export const ACCOUNT_API_KEYS_PATH = "/account/api-keys";

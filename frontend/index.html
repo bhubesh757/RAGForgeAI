@@ -6,6 +6,24 @@
     <meta name="description" content="RAGForge: visual RAG workflow builder and playground" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>RAGForge</title>
+    <script>
+      // Apply the saved theme before first paint (see src/stores/themeStore.ts).
+      (function () {
+        var pref = "system";
+        try {
+          var stored = localStorage.getItem("ragforge-theme");
+          if (stored === "light" || stored === "dark" || stored === "system") pref = stored;
+        } catch (e) {}
+        var dark =
+          pref === "dark" ||
+          (pref === "system" &&
+            !!window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var theme = dark ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

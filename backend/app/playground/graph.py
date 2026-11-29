@@ -80,6 +80,7 @@ def build_playground_graph(knowledge_base_id: uuid.UUID, config: PlaygroundConfi
             _present(
                 {
                     "provider": config.llm_provider,
+                    "credential": config.credential,
                     "model": config.model,
                     "temperature": config.temperature,
                     "max_tokens": config.max_tokens,
