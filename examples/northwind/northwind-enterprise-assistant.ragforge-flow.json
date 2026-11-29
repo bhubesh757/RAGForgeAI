@@ -1,0 +1,275 @@
+{
+ "schema_version": 1,
+ "nodes": [
+  {
+   "id": "question",
+   "type": "core.input",
+   "label": "Question",
+   "config": {
+    "name": "question"
+   },
+   "position": {
+    "x": 0,
+    "y": 255.0
+   }
+  },
+  {
+   "id": "router",
+   "type": "orchestration.router",
+   "label": "Gemini router",
+   "config": {
+    "provider": "gemini",
+    "routes": [
+     {
+      "label": "people_policies",
+      "description": "HR, PTO, leave, benefits, remote work, compensation, conduct, security policy, passwords, travel and expenses"
+     },
+     {
+      "label": "products_pricing",
+      "description": "Drone models, specs, prices, payload, flight time, IP rating, warranty, returns, FleetCloud pricing, support hours"
+     },
+     {
+      "label": "engineering_finance",
+      "description": "Deploys, rollbacks, on-call, telemetry, firmware rollout, incidents and postmortems, revenue, margins, headcount, guidance"
+     }
+    ],
+    "model": "gemini-3.1-flash-lite"
+   },
+   "position": {
+    "x": 300,
+    "y": 255.0
+   }
+  },
+  {
+   "id": "hr_agent",
+   "type": "orchestration.agent",
+   "label": "HR & policy agent",
+   "config": {
+    "provider": "gemini",
+    "system_prompt": "You are Northwind's People & Policy specialist. Always search the knowledge base before answering, cite sources as [n], use the calculator for any arithmetic, and say clearly when the documents do not contain the answer.",
+    "knowledge_base_ids": [
+     "<PEOPLE_KB_ID>"
+    ],
+    "builtin_tools": [
+     "knowledge_base_search",
+     "calculator",
+     "current_time"
+    ],
+    "max_steps": 6,
+    "model": "gemini-3.1-flash-lite"
+   },
+   "position": {
+    "x": 600,
+    "y": 0
+   }
+  },
+  {
+   "id": "product_agent",
+   "type": "orchestration.agent",
+   "label": "Product specialist agent",
+   "config": {
+    "provider": "gemini",
+    "system_prompt": "You are Northwind's product and pricing specialist. Compare models precisely using the catalog and manual. Always search the knowledge base before answering, cite sources as [n], use the calculator for any arithmetic, and say clearly when the documents do not contain the answer.",
+    "knowledge_base_ids": [
+     "<PRODUCTS_KB_ID>"
+    ],
+    "builtin_tools": [
+     "knowledge_base_search",
+     "calculator",
+     "current_time"
+    ],
+    "max_steps": 6,
+    "model": "gemini-3.1-flash-lite"
+   },
+   "position": {
+    "x": 600,
+    "y": 170
+   }
+  },
+  {
+   "id": "eng_agent",
+   "type": "orchestration.agent",
+   "label": "Engineering & finance agent",
+   "config": {
+    "provider": "gemini",
+    "system_prompt": "You are Northwind's engineering operations and finance analyst. Always search the knowledge base before answering, cite sources as [n], use the calculator for any arithmetic, and say clearly when the documents do not contain the answer.",
+    "knowledge_base_ids": [
+     "<ENGINEERING_KB_ID>"
+    ],
+    "builtin_tools": [
+     "knowledge_base_search",
+     "calculator",
+     "current_time"
+    ],
+    "max_steps": 6,
+    "model": "gemini-3.1-flash-lite"
+   },
+   "position": {
+    "x": 600,
+    "y": 340
+   }
+  },
+  {
+   "id": "general_agent",
+   "type": "orchestration.agent",
+   "label": "Generalist agent (all KBs)",
+   "config": {
+    "provider": "gemini",
+    "system_prompt": "You are a generalist assistant with access to every Northwind knowledge base and the RAGForge documentation. Always search the knowledge base before answering, cite sources as [n], use the calculator for any arithmetic, and say clearly when the documents do not contain the answer.",
+    "knowledge_base_ids": [
+     "<PEOPLE_KB_ID>",
+     "<PRODUCTS_KB_ID>",
+     "<ENGINEERING_KB_ID>",
+     "<RAGFORGE_DOCS_KB_ID>"
+    ],
+    "builtin_tools": [
+     "knowledge_base_search",
+     "calculator",
+     "current_time"
+    ],
+    "max_steps": 6,
+    "model": "gemini-3.1-flash-lite"
+   },
+   "position": {
+    "x": 600,
+    "y": 510
+   }
+  },
+  {
+   "id": "merge",
+   "type": "orchestration.merge",
+   "label": "Merge answers",
+   "config": {},
+   "position": {
+    "x": 900,
+    "y": 255.0
+   }
+  },
+  {
+   "id": "answer",
+   "type": "core.output",
+   "label": "Answer",
+   "config": {
+    "name": "answer"
+   },
+   "position": {
+    "x": 1200,
+    "y": 170
+   }
+  },
+  {
+   "id": "summary_agent",
+   "type": "orchestration.agent",
+   "label": "Executive summary agent",
+   "config": {
+    "provider": "gemini",
+    "builtin_tools": [],
+    "max_steps": 2,
+    "system_prompt": "Rewrite the given answer as an executive summary of at most 3 bullet points. Keep numbers exact and keep [n] citation markers.",
+    "model": "gemini-3.1-flash-lite"
+   },
+   "position": {
+    "x": 1200,
+    "y": 390.99999999999994
+   }
+  },
+  {
+   "id": "summary",
+   "type": "core.output",
+   "label": "Executive summary",
+   "config": {
+    "name": "summary"
+   },
+   "position": {
+    "x": 1500,
+    "y": 390.99999999999994
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "question.text->router.text",
+   "source": "question",
+   "source_port": "text",
+   "target": "router",
+   "target_port": "text"
+  },
+  {
+   "id": "router.route_a->hr_agent.task",
+   "source": "router",
+   "source_port": "route_a",
+   "target": "hr_agent",
+   "target_port": "task"
+  },
+  {
+   "id": "router.route_b->product_agent.task",
+   "source": "router",
+   "source_port": "route_b",
+   "target": "product_agent",
+   "target_port": "task"
+  },
+  {
+   "id": "router.route_c->eng_agent.task",
+   "source": "router",
+   "source_port": "route_c",
+   "target": "eng_agent",
+   "target_port": "task"
+  },
+  {
+   "id": "router.fallback->general_agent.task",
+   "source": "router",
+   "source_port": "fallback",
+   "target": "general_agent",
+   "target_port": "task"
+  },
+  {
+   "id": "hr_agent.answer->merge.a",
+   "source": "hr_agent",
+   "source_port": "answer",
+   "target": "merge",
+   "target_port": "a"
+  },
+  {
+   "id": "product_agent.answer->merge.b",
+   "source": "product_agent",
+   "source_port": "answer",
+   "target": "merge",
+   "target_port": "b"
+  },
+  {
+   "id": "eng_agent.answer->merge.c",
+   "source": "eng_agent",
+   "source_port": "answer",
+   "target": "merge",
+   "target_port": "c"
+  },
+  {
+   "id": "general_agent.answer->merge.d",
+   "source": "general_agent",
+   "source_port": "answer",
+   "target": "merge",
+   "target_port": "d"
+  },
+  {
+   "id": "merge.text->answer.value",
+   "source": "merge",
+   "source_port": "text",
+   "target": "answer",
+   "target_port": "value"
+  },
+  {
+   "id": "merge.text->summary_agent.task",
+   "source": "merge",
+   "source_port": "text",
+   "target": "summary_agent",
+   "target_port": "task"
+  },
+  {
+   "id": "summary_agent.text->summary.value",
+   "source": "summary_agent",
+   "source_port": "text",
+   "target": "summary",
+   "target_port": "value"
+  }
+ ]
+}

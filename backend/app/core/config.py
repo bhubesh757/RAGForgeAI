@@ -106,6 +106,8 @@ class Settings(BaseSettings):
     # Gemini 3.x "thinking" tokens count against maxOutputTokens: request a low thinking level
     # (None = model default) and add headroom so max_tokens is the visible answer budget.
     gemini_thinking_level: str | None = "low"
+    # Wait out Gemini 429s whose suggested retry delay is at most this long (free-tier RPM limits).
+    gemini_rate_limit_max_wait_seconds: float = Field(default=30.0, ge=0, le=300)
     gemini_thinking_headroom_tokens: int = Field(default=2048, ge=0, le=32000)
     gemini_embedding_model: str = "gemini-embedding-001"
     gemini_embedding_dimension: int = Field(default=768, ge=128, le=3072)
@@ -153,7 +155,7 @@ class Settings(BaseSettings):
     rate_limit_window_seconds: float = Field(default=60.0, gt=0)
     deployment_rate_limit_requests: int = Field(default=60, ge=1)
     mcp_rate_limit_requests: int = Field(default=300, ge=1)
-    deployment_invoke_timeout_seconds: float = Field(default=120.0, gt=0)
+    deployment_invoke_timeout_seconds: float = Field(default=300.0, gt=0)
     deployment_cancel_grace_seconds: float = Field(default=10.0, gt=0)
     deployment_max_input_chars: int = Field(default=32_000, ge=100)
     mcp_protocol_versions: list[str] = ["2025-06-18", "2025-03-26", "2024-11-05"]

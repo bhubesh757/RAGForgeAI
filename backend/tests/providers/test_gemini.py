@@ -210,3 +210,46 @@ async def test_thinking_can_be_disabled_by_settings() -> None:
     )
     await provider.generate(_request(temperature=0.3))
     assert bodies[0]["generationConfig"] == {"maxOutputTokens": 256, "temperature": 0.3}
+
+
+def _rate_limited(delay: str) -> httpx.Response:
+    return httpx.Response(
+        429,
+        json={
+            "error": {
+                "code": 429,
+                "details": [
+                    {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": delay}
+                ],
+            }
+        },
+    )
+
+
+async def test_short_rate_limit_is_waited_out_and_retried() -> None:
+    calls: list[int] = []
+
+    def handler(_: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        return (
+            _rate_limited("0.01s")
+            if len(calls) == 1
+            else httpx.Response(200, json=_ok_generation())
+        )
+
+    provider = GeminiLLMProvider(_settings(), transport=httpx.MockTransport(handler))
+    assert (await provider.generate(_request())).text == "25 days [1]."
+    assert len(calls) == 2
+
+
+async def test_long_rate_limit_fails_fast() -> None:
+    calls: list[int] = []
+
+    def handler(_: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        return _rate_limited("3600s")
+
+    provider = GeminiLLMProvider(_settings(), transport=httpx.MockTransport(handler))
+    with pytest.raises(ProviderRateLimitedError):
+        await provider.generate(_request())
+    assert len(calls) == 1
