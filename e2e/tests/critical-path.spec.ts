@@ -93,8 +93,9 @@ test.describe.serial("critical path", () => {
       await page
         .getByRole("article", { name: "Assistant answer" })
         .last()
-        .getByRole("link", { name: "Inspect run" })
+        .getByRole("button", { name: "Inspect" })
         .click();
+      await page.getByRole("link", { name: "Open full run page" }).click();
       await expect(page.getByRole("heading", { name: "Run", level: 1 })).toBeVisible();
       await expect(page.getByText("succeeded", { exact: true }).first()).toBeVisible();
       await expect(page.getByRole("listitem").filter({ hasText: "rag.retriever" })).toBeVisible();
