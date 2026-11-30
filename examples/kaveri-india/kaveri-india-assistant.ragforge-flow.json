@@ -10,7 +10,7 @@
    },
    "position": {
     "x": 0,
-    "y": 255.0
+    "y": 170
    }
   },
   {
@@ -23,21 +23,17 @@
     "routes": [
      {
       "label": "customers_payments",
-      "description": "Orders, delivery fees, cash on delivery, UPI payments and refunds, returns, Kaveri Plus, EMI, support languages and helpline; questions may be in Hindi or Tamil"
-     },
-     {
-      "label": "catalog_pricing",
-      "description": "Products, prices in rupees, MRP and discounts, GST rate, ratings, mobiles, laptops, sarees, kurtas, groceries, ayurveda, books"
+      "description": "Orders, delivery fees, cash on delivery (COD), UPI payments and refunds, returns, Kaveri Plus membership, EMI, support languages and helpline; questions may be in Hindi or Tamil"
      },
      {
       "label": "operations_finance_people",
-      "description": "Annual report, GMV, revenue in crore, profit, state-wise sales, warehouses, PIN codes, monsoon and festive logistics, delivery partners, employee leave and holidays"
+      "description": "Annual report, GMV, revenue and profit in crore, state-wise sales, warehouses, PIN codes, monsoon and festive logistics, delivery partners, employee leave, holidays and benefits"
      }
     ]
    },
    "position": {
     "x": 300,
-    "y": 255.0
+    "y": 170
    }
   },
   {
@@ -47,7 +43,7 @@
    "config": {
     "provider": "gemini",
     "model": "gemini-3.1-flash-lite",
-    "system_prompt": "You are Kaveri's customer care specialist for orders, UPI, refunds and returns. Always search the knowledge base first and cite sources as [n]. Use Indian formats: rupees as ₹ with Indian digit grouping, large amounts in lakh/crore. Use the calculator for any arithmetic. If the user writes in Hindi or Tamil, reply in that language. If the documents do not contain the answer, say so.",
+    "system_prompt": "You are Kaveri's customer care specialist for orders, UPI, COD, refunds and returns. Always search the knowledge base first and cite sources as [n]. Use Indian formats: rupees as ₹ with Indian digit grouping and large amounts in lakh/crore. Use the calculator for any arithmetic. If the user writes in Hindi or Tamil, reply in that language. If the documents do not contain the answer, say so.",
     "knowledge_base_ids": [
      "f073cdbc-0601-4564-9c0c-a42adac535d1"
     ],
@@ -56,34 +52,11 @@
      "calculator",
      "current_time"
     ],
-    "max_steps": 6
+    "max_steps": 5
    },
    "position": {
     "x": 600,
     "y": 0
-   }
-  },
-  {
-   "id": "catalog_agent",
-   "type": "orchestration.agent",
-   "label": "Catalog & pricing agent",
-   "config": {
-    "provider": "gemini",
-    "model": "gemini-3.1-flash-lite",
-    "system_prompt": "You are Kaveri's catalog expert. Compare products precisely using the catalog CSV and buying guide. Always search the knowledge base first and cite sources as [n]. Use Indian formats: rupees as ₹ with Indian digit grouping, large amounts in lakh/crore. Use the calculator for any arithmetic. If the user writes in Hindi or Tamil, reply in that language. If the documents do not contain the answer, say so.",
-    "knowledge_base_ids": [
-     "9dd1ac80-712e-410b-bd0c-717866a22ec3"
-    ],
-    "builtin_tools": [
-     "knowledge_base_search",
-     "calculator",
-     "current_time"
-    ],
-    "max_steps": 6
-   },
-   "position": {
-    "x": 600,
-    "y": 170
    }
   },
   {
@@ -93,7 +66,7 @@
    "config": {
     "provider": "gemini",
     "model": "gemini-3.1-flash-lite",
-    "system_prompt": "You are Kaveri's operations and finance analyst covering the annual report, state-wise sales, warehouses, logistics SOPs and people policy. Always search the knowledge base first and cite sources as [n]. Use Indian formats: rupees as ₹ with Indian digit grouping, large amounts in lakh/crore. Use the calculator for any arithmetic. If the user writes in Hindi or Tamil, reply in that language. If the documents do not contain the answer, say so.",
+    "system_prompt": "You are Kaveri's operations and finance analyst covering the annual report, state-wise sales, warehouses, logistics SOPs and people policy. Always search the knowledge base first and cite sources as [n]. Use Indian formats: rupees as ₹ with Indian digit grouping and large amounts in lakh/crore. Use the calculator for any arithmetic. If the user writes in Hindi or Tamil, reply in that language. If the documents do not contain the answer, say so.",
     "knowledge_base_ids": [
      "88c60f65-1eb2-468e-b34b-c87aba47745a"
     ],
@@ -102,24 +75,23 @@
      "calculator",
      "current_time"
     ],
-    "max_steps": 6
+    "max_steps": 5
    },
    "position": {
     "x": 600,
-    "y": 340
+    "y": 170
    }
   },
   {
    "id": "general_agent",
    "type": "orchestration.agent",
-   "label": "Generalist agent (all Kaveri KBs)",
+   "label": "Generalist agent (both Kaveri KBs)",
    "config": {
     "provider": "gemini",
     "model": "gemini-3.1-flash-lite",
-    "system_prompt": "You are Kaveri's generalist assistant with access to every Kaveri knowledge base. Always search the knowledge base first and cite sources as [n]. Use Indian formats: rupees as ₹ with Indian digit grouping, large amounts in lakh/crore. Use the calculator for any arithmetic. If the user writes in Hindi or Tamil, reply in that language. If the documents do not contain the answer, say so.",
+    "system_prompt": "You are Kaveri's generalist assistant with access to every Kaveri knowledge base. Always search the knowledge base first and cite sources as [n]. Use Indian formats: rupees as ₹ with Indian digit grouping and large amounts in lakh/crore. Use the calculator for any arithmetic. If the user writes in Hindi or Tamil, reply in that language. If the documents do not contain the answer, say so.",
     "knowledge_base_ids": [
      "f073cdbc-0601-4564-9c0c-a42adac535d1",
-     "9dd1ac80-712e-410b-bd0c-717866a22ec3",
      "88c60f65-1eb2-468e-b34b-c87aba47745a"
     ],
     "builtin_tools": [
@@ -127,11 +99,11 @@
      "calculator",
      "current_time"
     ],
-    "max_steps": 6
+    "max_steps": 5
    },
    "position": {
     "x": 600,
-    "y": 510
+    "y": 340
    }
   },
   {
@@ -141,7 +113,7 @@
    "config": {},
    "position": {
     "x": 900,
-    "y": 255.0
+    "y": 170
    }
   },
   {
@@ -153,7 +125,7 @@
    },
    "position": {
     "x": 1200,
-    "y": 85.0
+    "y": 0
    }
   },
   {
@@ -169,7 +141,7 @@
    },
    "position": {
     "x": 1200,
-    "y": 289.0
+    "y": 204.0
    }
   },
   {
@@ -181,7 +153,7 @@
    },
    "position": {
     "x": 1500,
-    "y": 289.0
+    "y": 204.0
    }
   },
   {
@@ -197,7 +169,7 @@
    },
    "position": {
     "x": 1200,
-    "y": 493.0
+    "y": 408.0
    }
   },
   {
@@ -209,7 +181,7 @@
    },
    "position": {
     "x": 1500,
-    "y": 493.0
+    "y": 408.0
    }
   }
  ],
@@ -229,16 +201,9 @@
    "target_port": "task"
   },
   {
-   "id": "router.route_b->catalog_agent.task",
+   "id": "router.route_b->ops_agent.task",
    "source": "router",
    "source_port": "route_b",
-   "target": "catalog_agent",
-   "target_port": "task"
-  },
-  {
-   "id": "router.route_c->ops_agent.task",
-   "source": "router",
-   "source_port": "route_c",
    "target": "ops_agent",
    "target_port": "task"
   },
@@ -257,25 +222,18 @@
    "target_port": "a"
   },
   {
-   "id": "catalog_agent.answer->merge.b",
-   "source": "catalog_agent",
+   "id": "ops_agent.answer->merge.b",
+   "source": "ops_agent",
    "source_port": "answer",
    "target": "merge",
    "target_port": "b"
   },
   {
-   "id": "ops_agent.answer->merge.c",
-   "source": "ops_agent",
-   "source_port": "answer",
-   "target": "merge",
-   "target_port": "c"
-  },
-  {
-   "id": "general_agent.answer->merge.d",
+   "id": "general_agent.answer->merge.c",
    "source": "general_agent",
    "source_port": "answer",
    "target": "merge",
-   "target_port": "d"
+   "target_port": "c"
   },
   {
    "id": "merge.text->answer.value",
