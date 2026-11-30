@@ -176,6 +176,10 @@ def heuristic_spec(prompt: str) -> tuple[PipelineSpec, list[str]]:
     elif _has(text, "rerank", "re-rank"):
         values["rerank"] = RerankMode.LLM
         techniques.append("LLM rerank")
+    elif values.get("retrieval") == RetrievalMode.HYBRID:
+        # Like the hybrid presets: re-score the fused list so exact-term matches reach the top-k.
+        values["rerank"] = RerankMode.BM25
+        techniques.append("BM25 rerank")
     if _has(
         text, "grade", "grading", "correct", "crag", "rewrite", "search again", "retry", "weak"
     ):
