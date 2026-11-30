@@ -1,6 +1,6 @@
 [project]
 name = "ragforge-backend"
-version = "0.1.0"
+version = "0.3.0"
 description = "RAGForge backend: API, workflow runtime, ingestion and RAG services."
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -23,6 +23,7 @@ dependencies = [
   "anthropic>=0.40",
   "email-validator>=2.2",
   "cryptography>=43",
+  "langgraph>=0.2",
 ]
 
 [dependency-groups]

@@ -126,6 +126,10 @@ means updating `e2e/tests/critical-path.spec.ts` in the same change.
 | | actions | buttons `Save`, `Validate`, `Run`; feedback in a `status` live region containing `Saved` / `Flow is valid` |
 | | run dialog | dialog `Run flow` with one textbox per Input node labelled by the Input node's `name` config (`question`), button `Start run` |
 | | trace | `region` named `Run trace` with status text `succeeded`, output text, and a `listitem` per node containing its type id |
+| Playground inspector | run link | after `Inspect`, tab `Trace` → link `Open full run page` |
+| Pipelines | page | `h1` `Pipeline Studio`; preset buttons named by preset (e.g. `Corrective RAG (CRAG)`); `group` `Pipeline stages` with a button per LangGraph stage |
+| | run | textbox labelled `Question` (exact), button `Run`; text `Pipeline finished.` when done |
+| | save / deploy | button `Save` → dialog `Save new pipeline` (`Save`); `region` `Saved pipelines`; button `Deploy` → dialog `Deploy pipeline` (`Deploy`) → text `Deployed` |
 
 The selectors are a proposal written before the UI existed; they are finalized at integration
 (Agent 1/2/5). Until then the E2E job is expected to fail at the first missing element.

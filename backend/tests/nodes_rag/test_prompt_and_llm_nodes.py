@@ -33,7 +33,19 @@ async def _prompt(settings: Settings, retrieval: Any, **config: Any) -> dict[str
 
 def test_rag_node_definitions_match_contract() -> None:
     types = {handler.definition.type: handler for handler in RAG_NODE_HANDLERS}
-    assert set(types) == {"rag.knowledge_base", "rag.retriever", "rag.prompt_template", "rag.llm"}
+    assert set(types) == {
+        "rag.knowledge_base",
+        "rag.retriever",
+        "rag.prompt_template",
+        "rag.llm",
+        "rag.code_pipeline",
+    }
+    pipeline = types["rag.code_pipeline"].definition
+    assert [(p.name, p.required) for p in pipeline.inputs] == [
+        ("query", True),
+        ("knowledge_base", False),
+    ]
+    assert [p.name for p in pipeline.outputs] == ["answer", "text", "retrieval"]
     retriever = types["rag.retriever"].definition
     assert [(p.name, p.type) for p in retriever.inputs] == [
         ("query", "text"),

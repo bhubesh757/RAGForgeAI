@@ -1,5 +1,41 @@
 # Changelog
 
+## [0.3.0] - 2026-11-30
+
+### Added
+- **Code pipelines (LangGraph):** RAG pipelines written as LangGraph graphs from a `PipelineSpec`. Techniques:
+  similarity search (pgvector), PostgreSQL full-text keyword search, hybrid retrieval with reciprocal rank fusion,
+  MMR diversification, multi-query, HyDE, query decomposition, BM25 and LLM reranking, corrective RAG (document
+  grading with a query-rewrite loop), contextual compression and a groundedness self-check. Six presets, from
+  "Naive similarity RAG" to "Advanced: everything on".
+- **Pipeline Studio:** the compiled LangGraph topology is drawn as a flow and animates live while a run streams
+  (`node_started`, `node_finished`, `node_failed`); per-stage trace; compare mode; export of a pipeline as a
+  standalone Python script; save and deploy a pipeline as an API through a flow that uses `rag.code_pipeline`,
+  deployable with the existing Deployments API.
+- **`rag.code_pipeline` flow node:** runs a saved code pipeline inside any flow, with one trace line per LangGraph
+  stage.
+- **Code pipeline endpoints:** `GET /pipeline-presets`, `POST /pipelines/compile`, CRUD under
+  `/projects/{id}/pipelines`, `POST /projects/{id}/pipeline-runs` and its SSE `/stream` variant.
+- **AI builder (Gemini):** generate a flow, a code pipeline or Python code from a prompt. Generated flows pass the
+  same graph validator as hand-built flows; generated code is checked for syntax but never executed on the server.
+- **AI Copilot:** a project-level assistant that proposes actions: create a flow, pipeline, knowledge base or
+  deployment; create a secret (name and description only); or navigate. Every proposal needs an explicit Apply
+  before anything changes. Secret values never pass through the AI.
+- **Automatic LLM selection:** a personal key first, then a project secret, then the built-in Gemini key, then the
+  local demo model. The AI features report `local_demo: true` when only the demo model is available.
+
+### Changed
+- Gemini helper calls (query rewriting, grading, reranking) default to `gemini-3.1-flash-lite`; answers keep the
+  configured model.
+- Version 0.3.0 in the backend package, the FastAPI metadata and the frontend package.
+
+### Fixed
+- Flow builder: a successful Save now shows a `Saved.` notice (replacing a stale import notice), as the E2E
+  selector contract documents.
+- E2E: Pipeline Studio test (`e2e/tests/pipelines.spec.ts`: run the Corrective RAG preset, save, deploy); the
+  critical path opens the inspector's Trace tab before following `Open full run page`, and tolerates the duplicate
+  empty-state `New …` buttons. This makes the E2E job green again on `main`.
+
 ## v0.2.0 — 2026-11-29 — Orchestration, secrets, MCP and deployments
 
 Status: backend gate green (ruff, mypy, 672 tests), frontend gate green (lint, typecheck, 106 tests, build).
