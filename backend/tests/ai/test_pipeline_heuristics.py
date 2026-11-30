@@ -7,7 +7,7 @@ import pytest
 from app.ai.code_generator import compiles, generate_pipeline_code
 from app.ai.llm import AiModel
 from app.ai.pipeline_generator import heuristic_spec
-from app.pipelines.spec import PipelineSpec, RetrievalMode
+from app.pipelines.spec import PipelineSpec, RerankMode, RetrievalMode
 
 
 @pytest.mark.parametrize(
@@ -43,8 +43,14 @@ def test_live_demo_prompt_maps_to_hybrid_grading_and_self_check() -> None:
         "retrieved chunks are weak, rewrite the query and search again."
     )
     assert spec.retrieval == RetrievalMode.HYBRID
+    assert spec.rerank == RerankMode.BM25
     assert spec.grade_documents is True
     assert spec.self_check is True
+
+
+def test_explicit_llm_rerank_wins_over_hybrid_default() -> None:
+    spec, _ = heuristic_spec("hybrid search with LLM rerank")
+    assert spec.rerank == RerankMode.LLM
 
 
 def test_plain_prompt_keeps_defaults() -> None:
