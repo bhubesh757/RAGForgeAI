@@ -153,8 +153,14 @@ def heuristic_spec(prompt: str) -> tuple[PipelineSpec, list[str]]:
     elif _has(text, "multi"):
         values["query_strategy"] = QueryStrategy.MULTI_QUERY
         techniques.append("multi-query")
-    if _has(text, "hybrid") or (
-        _has(text, "keyword", "full-text", "full text") and _has(text, "vector", "semantic")
+    # Exact identifiers (SKUs, codes, names) are what full-text search adds on top of vectors.
+    exact_terms = _has(
+        text, "exact", "sku", "part number", "product code", "codes", "identifier", "error code"
+    )
+    if (
+        _has(text, "hybrid")
+        or exact_terms
+        or (_has(text, "keyword", "full-text", "full text") and _has(text, "vector", "semantic"))
     ):
         values["retrieval"] = RetrievalMode.HYBRID
         techniques.append("hybrid search + RRF")
@@ -170,7 +176,9 @@ def heuristic_spec(prompt: str) -> tuple[PipelineSpec, list[str]]:
     elif _has(text, "rerank", "re-rank"):
         values["rerank"] = RerankMode.LLM
         techniques.append("LLM rerank")
-    if _has(text, "grade", "grading", "correct", "crag"):
+    if _has(
+        text, "grade", "grading", "correct", "crag", "rewrite", "search again", "retry", "weak"
+    ):
         values["grade_documents"] = True
         techniques.append("document grading + rewrite loop")
     if _has(text, "compress"):
