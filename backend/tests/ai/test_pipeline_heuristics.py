@@ -1,9 +1,13 @@
 """Demo-mode keyword heuristics for pipeline generation (no model, no database)."""
 
+from types import SimpleNamespace
+
 import pytest
 
+from app.ai.code_generator import compiles, generate_pipeline_code
+from app.ai.llm import AiModel
 from app.ai.pipeline_generator import heuristic_spec
-from app.pipelines.spec import RetrievalMode
+from app.pipelines.spec import PipelineSpec, RetrievalMode
 
 
 @pytest.mark.parametrize(
@@ -47,3 +51,16 @@ def test_plain_prompt_keeps_defaults() -> None:
     spec, techniques = heuristic_spec("Answer questions about our handbook")
     assert techniques == []
     assert spec.retrieval == RetrievalMode.VECTOR
+
+
+async def test_demo_code_generation_applies_requested_techniques() -> None:
+    ai = AiModel(provider=SimpleNamespace(local_demo=True), model="demo")  # type: ignore[arg-type]
+    base = PipelineSpec(retrieval=RetrievalMode.HYBRID)
+    draft = await generate_pipeline_code(
+        ai, "Hybrid search with BM25 reranking and a groundedness check", base
+    )
+    assert compiles(draft.code)
+    assert '"bm25_rerank"' in draft.code or "bm25_rerank(" in draft.code
+    assert "self_check" in draft.code
+    assert "BM25 rerank" in draft.explanation
+    assert "groundedness self-check" in draft.explanation
