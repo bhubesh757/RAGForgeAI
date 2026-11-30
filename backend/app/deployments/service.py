@@ -271,11 +271,12 @@ async def invoke_deployment(
         project_id=deployment.project_id,
         graph=graph,
         inputs=normalize_inputs(graph, raw_inputs, settings),
-        source=RunSource.FLOW,
+        source=RunSource.DEPLOYMENT,
         flow_id=deployment.flow_id,
         flow_version=version.version,
         settings=settings,
     )
+    run.deployment_id = deployment.id
     deployment.invocation_count += 1
     deployment.last_invoked_at = utcnow()
     await session.commit()

@@ -97,15 +97,14 @@ beforeEach(() => {
 });
 
 describe("project navigation", () => {
-  it("shows the new v0.2 sections, keeps Evaluation/Monitoring planned and has a theme toggle", async () => {
+  it("shows the project sections, including Evaluation and Monitoring, and a theme toggle", async () => {
     mockApi({ ...base, "GET /projects/p1/secrets": () => json({ items: [] }) });
     renderRoutes(routes, "/projects/p1/secrets");
     const nav = await screen.findByRole("navigation", { name: "Project" });
-    for (const label of ["Secrets", "API keys", "Deployments", "MCP"]) {
+    for (const label of ["Secrets", "API keys", "Deployments", "MCP", "Evaluation", "Monitoring"]) {
       expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
     }
-    expect(within(nav).getByText("Evaluation")).toBeInTheDocument();
-    expect(within(nav).getAllByText("Planned")).toHaveLength(2);
+    expect(within(nav).queryByText("Planned")).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Color theme" })).toBeInTheDocument();
   });
 });

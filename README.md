@@ -6,6 +6,20 @@ citations, a drag-and-drop workflow builder running on a real graph runtime, and
 Specification: [`build.md`](build.md) · Architecture: [`docs/architecture.md`](docs/architecture.md) ·
 Contracts: [`docs/contracts.md`](docs/contracts.md) · Status: [`docs/agent-status.md`](docs/agent-status.md)
 
+## What's new in v0.4
+
+- **Evaluation studio:** datasets of test questions (expected answer and expected source documents; import
+  JSON/JSONL/CSV, export JSON), evaluate a flow version or a code pipeline in the background worker, and read a
+  report: retrieval metrics (hit rate@k, precision@k, recall@k, MRR), answer metrics (exact match, contains
+  answer, token F1), groundedness and an optional LLM judge (Gemini). A metric only appears when the case has the
+  data for it, and evaluator failures are shown as errors, never as 0. Per-case details, re-run errored cases,
+  cancel, and compare two runs. See [`docs/v0.4-plan.md`](docs/v0.4-plan.md) for the API.
+- **Monitoring dashboard:** runs, error rate, p50/p95 latency, tokens, cost (shown as "—" when no provider
+  reports it), runs and latency over time, breakdowns by source (flow, playground, deployment, evaluation),
+  flow, deployment and node type, top errors, recent failures and playground feedback; 24h/7d/30d windows,
+  auto-refresh every 30 s. Deployment invocations are now recorded as `deployment` runs linked to their
+  deployment.
+
 ## What's new in v0.3
 
 - **Code pipelines (LangGraph):** write a RAG pipeline as a LangGraph graph chosen from real retrieval techniques

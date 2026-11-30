@@ -17,7 +17,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     configure_logging(settings)
     get_node_registry()  # fail fast on duplicate/invalid node registrations
-    app = FastAPI(title=f"{settings.app_name} API", version="0.3.0")
+    app = FastAPI(title=f"{settings.app_name} API", version="0.4.0")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,

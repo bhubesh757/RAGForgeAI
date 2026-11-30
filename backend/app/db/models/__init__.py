@@ -2,6 +2,14 @@
 
 from app.db.models.api_keys import ApiKey
 from app.db.models.deployments import Deployment, DeploymentStatus
+from app.db.models.evaluations import (
+    EvalCase,
+    EvalDataset,
+    EvalResult,
+    EvalResultStatus,
+    EvalRun,
+    EvalRunStatus,
+)
 from app.db.models.flows import Flow, FlowVersion
 from app.db.models.identity import Organization, User
 from app.db.models.jobs import Job, JobStatus
@@ -22,6 +30,12 @@ __all__ = [
     "DeploymentStatus",
     "Document",
     "DocumentStatus",
+    "EvalCase",
+    "EvalDataset",
+    "EvalResult",
+    "EvalResultStatus",
+    "EvalRun",
+    "EvalRunStatus",
     "Flow",
     "FlowVersion",
     "Job",

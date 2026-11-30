@@ -19,6 +19,7 @@ class JobKind(StrEnum):
 
     INGEST_DOCUMENT = "ingest_document"
     EXECUTE_RUN = "execute_run"
+    RUN_EVALUATION = "run_evaluation"
 
 
 class PermanentJobError(Exception):

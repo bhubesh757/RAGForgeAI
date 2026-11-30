@@ -11,6 +11,7 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     UniqueConstraint,
@@ -47,12 +48,15 @@ class RunSource(StrEnum):
 
     FLOW = "flow"
     PLAYGROUND = "playground"
+    DEPLOYMENT = "deployment"  # public invoke of a deployment (v0.4)
+    EVALUATION = "evaluation"  # one case of an evaluation run (v0.4)
 
 
 class Run(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """One execution of a flow graph snapshot."""
 
     __tablename__ = "runs"
+    __table_args__ = (Index("ix_runs_project_id_created_at", "project_id", "created_at"),)
 
     project_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("projects.id", ondelete="CASCADE"), index=True
@@ -61,6 +65,9 @@ class Run(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         ForeignKey("flows.id", ondelete="SET NULL"), nullable=True, index=True
     )
     flow_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    deployment_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("deployments.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     source: Mapped[RunSource] = mapped_column(String(20))
     status: Mapped[RunStatus] = mapped_column(String(20), default=RunStatus.QUEUED)
     graph_snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB)
