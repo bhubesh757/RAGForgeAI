@@ -1,5 +1,5 @@
-import { Background, Controls, ReactFlow } from "@xyflow/react";
-import { useMemo } from "react";
+import { Background, Controls, ReactFlow, useNodesInitialized, useReactFlow } from "@xyflow/react";
+import { useEffect, useMemo } from "react";
 
 import { StageNode, TerminalNode } from "@/features/pipelines/PipelineNodes";
 import type { RunState } from "@/features/pipelines/runState";
@@ -8,6 +8,17 @@ import { useThemeStore } from "@/stores/themeStore";
 import type { PipelineTopology } from "@/types/pipelines";
 
 const NODE_TYPES = { [STAGE_NODE]: StageNode, [TERMINAL_NODE]: TerminalNode };
+const FIT_VIEW_OPTIONS = { padding: 0.15 };
+
+/** Re-frame once the custom nodes are measured; the initial fitView runs before that. */
+function FitWhenMeasured() {
+  const initialized = useNodesInitialized();
+  const { fitView } = useReactFlow();
+  useEffect(() => {
+    if (initialized) void fitView(FIT_VIEW_OPTIONS);
+  }, [initialized, fitView]);
+  return null;
+}
 
 interface PipelineCanvasProps {
   topology: PipelineTopology;
@@ -35,18 +46,19 @@ export function PipelineCanvas({ topology, run, selectedId, onSelect }: Pipeline
         nodeTypes={NODE_TYPES}
         colorMode={colorMode}
         fitView
-        fitViewOptions={{ padding: 0.15 }}
+        fitViewOptions={FIT_VIEW_OPTIONS}
         nodesDraggable={false}
         nodesConnectable={false}
         edgesFocusable={false}
         deleteKeyCode={null}
-        minZoom={0.3}
+        minZoom={0.15}
         onNodeClick={(_, node) => {
           if (node.type === STAGE_NODE) onSelect(node.id === selectedId ? null : node.id);
         }}
         onPaneClick={() => onSelect(null)}
         aria-label="Pipeline graph"
       >
+        <FitWhenMeasured />
         <Background gap={16} />
         <Controls showInteractive={false} />
       </ReactFlow>

@@ -30,6 +30,8 @@
 - Version 0.3.0 in the backend package, the FastAPI metadata and the frontend package.
 
 ### Fixed
+- Pipeline Studio: the graph is re-framed once its nodes are measured, and can zoom out far enough that every
+  preset (up to the 14-stage "Advanced" graph) fits; switching presets no longer leaves the graph cut off.
 - Flow builder: a successful Save now shows a `Saved.` notice (replacing a stale import notice), as the E2E
   selector contract documents.
 - E2E: Pipeline Studio test (`e2e/tests/pipelines.spec.ts`: run the Corrective RAG preset, save, deploy); the
