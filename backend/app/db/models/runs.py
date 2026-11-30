@@ -47,6 +47,8 @@ class RunSource(StrEnum):
 
     FLOW = "flow"
     PLAYGROUND = "playground"
+    DEPLOYMENT = "deployment"  # public invoke of a deployment (v0.4)
+    EVALUATION = "evaluation"  # one case of an evaluation run (v0.4)
 
 
 class Run(UUIDPrimaryKeyMixin, TimestampMixin, Base):

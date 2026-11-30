@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { NavLink, Outlet, useParams } from "react-router-dom";
 
-import { Badge } from "@/components/ui/badge";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { Copilot } from "@/features/ai/Copilot";
 import { useProject } from "@/hooks/useProjects";
@@ -30,17 +29,13 @@ const NAV = [
   { to: "knowledge-bases", label: "Knowledge bases", icon: BookOpen },
   { to: "playground", label: "Playground", icon: MessagesSquare },
   { to: "runs", label: "Runs", icon: History },
+  { to: "evaluation", label: "Evaluation", icon: FlaskConical },
+  { to: "monitoring", label: "Monitoring", icon: LineChart },
   { to: "deployments", label: "Deployments", icon: Rocket },
   { to: "api-keys", label: "API keys", icon: KeySquare },
   { to: "secrets", label: "Secrets", icon: KeyRound },
   { to: "mcp", label: "MCP", icon: Plug },
   { to: "settings", label: "Settings", icon: Settings },
-] as const;
-
-/** Workspace areas from the product spec that have no backend yet; shown honestly as planned. */
-const PLANNED = [
-  { label: "Evaluation", icon: FlaskConical },
-  { label: "Monitoring", icon: LineChart },
 ] as const;
 
 /** Project workspace: section navigation plus routed content. */
@@ -95,19 +90,6 @@ export function ProjectLayout() {
                 <Icon className="size-4" aria-hidden />
                 {label}
               </NavLink>
-            </li>
-          ))}
-          {PLANNED.map(({ label, icon: Icon }) => (
-            <li key={label} className="hidden md:block">
-              <span
-                aria-disabled="true"
-                title="Not available yet in this release"
-                className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground/60"
-              >
-                <Icon className="size-4" aria-hidden />
-                {label}
-                <Badge className="ml-auto">Planned</Badge>
-              </span>
             </li>
           ))}
         </ul>

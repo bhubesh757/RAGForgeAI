@@ -45,6 +45,18 @@ export const routes: RouteObject[] = [
                   Component: (await import("@/routes/PipelinesPage")).PipelinesPage,
                 }),
               },
+              {
+                path: "evaluation",
+                lazy: async () => ({
+                  Component: (await import("@/routes/EvaluationPage")).EvaluationPage,
+                }),
+              },
+              {
+                path: "monitoring",
+                lazy: async () => ({
+                  Component: (await import("@/routes/MonitoringPage")).MonitoringPage,
+                }),
+              },
               { path: "knowledge-bases", element: <KnowledgeBasesPage /> },
               { path: "knowledge-bases/:kbId", element: <KnowledgeBaseDetailPage /> },
               { path: "playground", element: <PlaygroundPage /> },
