@@ -57,7 +57,7 @@ test.describe.serial("critical path", () => {
 
     await test.step("create a knowledge base", async () => {
       await openProjectSection(page, "Knowledge bases");
-      await page.getByRole("button", { name: "New knowledge base" }).click();
+      await page.getByRole("button", { name: "New knowledge base" }).first().click();
       const dialog = page.getByRole("dialog", { name: "New knowledge base" });
       await dialog.getByLabel("Name").fill(kbName);
       await dialog.getByRole("button", { name: "Create" }).click();
@@ -84,7 +84,9 @@ test.describe.serial("critical path", () => {
       await page.getByRole("button", { name: "Ask" }).click();
 
       const answer = page.getByRole("article", { name: "Assistant answer" }).last();
-      await expect(answer).toContainText(EXPECTED_ANSWER_FACT, { timeout: RUN_TIMEOUT_MS });
+      await expect(answer).toContainText(EXPECTED_ANSWER_FACT, {
+        timeout: RUN_TIMEOUT_MS,
+      });
       const sources = answer.getByRole("region", { name: "Sources" });
       await expect(sources).toContainText(KB_FIXTURE_NAME);
     });
@@ -95,6 +97,7 @@ test.describe.serial("critical path", () => {
         .last()
         .getByRole("button", { name: "Inspect" })
         .click();
+      await page.getByRole("tab", { name: "Trace" }).click();
       await page.getByRole("link", { name: "Open full run page" }).click();
       await expect(page.getByRole("heading", { name: "Run", level: 1 })).toBeVisible();
       await expect(page.getByText("succeeded", { exact: true }).first()).toBeVisible();
@@ -103,7 +106,7 @@ test.describe.serial("critical path", () => {
 
     await test.step("create a visual flow from an exported graph and validate it", async () => {
       await openProjectSection(page, "Flows");
-      await page.getByRole("button", { name: "New flow" }).click();
+      await page.getByRole("button", { name: "New flow" }).first().click();
       const dialog = page.getByRole("dialog", { name: "New flow" });
       await dialog.getByLabel("Name").fill(flowName);
       await dialog.getByRole("button", { name: "Create" }).click();
@@ -147,7 +150,8 @@ test.describe.serial("critical path", () => {
         }),
       ).toBeVisible();
 
-      await openProjectSection(page, "Playground");
+      // The playground heading shows the restored session's title here, not "Playground".
+      await page.getByRole("navigation").getByRole("link", { name: "Playground" }).click();
       await expect(page.getByRole("article", { name: "Assistant answer" }).last()).toContainText(
         EXPECTED_ANSWER_FACT,
       );

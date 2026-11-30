@@ -8,6 +8,7 @@ import {
   FlaskConical,
   LayoutDashboard,
   MessagesSquare,
+  Network,
   Rocket,
   Settings,
   Workflow,
@@ -18,12 +19,14 @@ import { NavLink, Outlet, useParams } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import { ErrorState, LoadingState } from "@/components/ui/states";
+import { Copilot } from "@/features/ai/Copilot";
 import { useProject } from "@/hooks/useProjects";
 import { cn } from "@/lib/cn";
 
 const NAV = [
   { to: "", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "flows", label: "Flows", icon: Workflow },
+  { to: "pipelines", label: "Pipelines", icon: Network },
   { to: "knowledge-bases", label: "Knowledge bases", icon: BookOpen },
   { to: "playground", label: "Playground", icon: MessagesSquare },
   { to: "runs", label: "Runs", icon: History },
@@ -112,6 +115,7 @@ export function ProjectLayout() {
       <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">
         <Outlet />
       </div>
+      <Copilot projectId={projectId} />
     </div>
   );
 }

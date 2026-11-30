@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter
 
+from app.ai.router import router as ai_router
 from app.api.health import router as health_router
 from app.api.node_types import router as node_types_router
 from app.api_keys.router import router as api_keys_router
@@ -13,6 +14,7 @@ from app.flows.templates.router import router as flow_templates_router
 from app.knowledge_bases.router import router as knowledge_bases_router
 from app.mcp.router import router as mcp_servers_router
 from app.mcp.server_router import router as mcp_server_router
+from app.pipelines.router import router as pipelines_router
 from app.playground.router import router as playground_router
 from app.projects.router import router as projects_router
 from app.providers.router import router as providers_router
@@ -40,3 +42,6 @@ api_router.include_router(mcp_server_router)
 # Agent 1 (v0.2): flow templates
 api_router.include_router(flow_templates_router)
 api_router.include_router(llm_keys_router)
+# v0.3: code pipelines (LangGraph) and AI builder
+api_router.include_router(pipelines_router)
+api_router.include_router(ai_router)

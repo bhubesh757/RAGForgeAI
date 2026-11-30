@@ -100,6 +100,9 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
     gemini_model: str = "gemini-3.5-flash"
+    # Fast, cheap model for AI helper calls (pipeline query expansion, builder, copilot).
+    gemini_fast_model: str = "gemini-3.1-flash-lite"
+    pipeline_run_timeout_seconds: float = Field(default=240.0, gt=0)
     gemini_models: list[str] = [
         "gemini-3.5-flash",
         "gemini-3.8-flash",

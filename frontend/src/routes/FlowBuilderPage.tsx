@@ -123,6 +123,7 @@ export function FlowBuilderPage() {
     try {
       await update.mutateAsync({ graph: currentGraph() });
       store.markSaved();
+      setNotice({ tone: "success", text: "Saved." });
       return true;
     } catch (error) {
       setNotice({ tone: "error", text: `Save failed: ${errorMessage(error)}` });

@@ -8,6 +8,7 @@ from app.db.models.jobs import Job, JobStatus
 from app.db.models.knowledge import Chunk, Document, DocumentStatus, KnowledgeBase
 from app.db.models.llm_keys import UserLlmKey
 from app.db.models.mcp import McpServer
+from app.db.models.pipelines import CodePipeline
 from app.db.models.playground import PlaygroundMessage, PlaygroundSession
 from app.db.models.projects import Project
 from app.db.models.runs import NodeRun, NodeRunStatus, Run, RunEventRecord, RunSource, RunStatus
@@ -16,6 +17,7 @@ from app.db.models.secrets import ProjectSecret
 __all__ = [
     "ApiKey",
     "Chunk",
+    "CodePipeline",
     "Deployment",
     "DeploymentStatus",
     "Document",

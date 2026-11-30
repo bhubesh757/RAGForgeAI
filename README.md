@@ -6,6 +6,19 @@ citations, a drag-and-drop workflow builder running on a real graph runtime, and
 Specification: [`build.md`](build.md) · Architecture: [`docs/architecture.md`](docs/architecture.md) ·
 Contracts: [`docs/contracts.md`](docs/contracts.md) · Status: [`docs/agent-status.md`](docs/agent-status.md)
 
+## What's new in v0.3
+
+- **Code pipelines (LangGraph):** write a RAG pipeline as a LangGraph graph chosen from real retrieval techniques
+  (hybrid search, RRF, MMR, multi-query, HyDE, reranking, corrective grading, compression, self-check). The Pipeline
+  Studio draws the compiled graph as a flow and animates each stage live. See [`docs/pipelines.md`](docs/pipelines.md).
+- **AI builder (Gemini):** generate a flow, a code pipeline or Python code from a prompt.
+- **AI Copilot:** a project assistant that proposes flows, pipelines, knowledge bases, deployments, secrets and
+  navigation. Nothing changes until you click *Apply*, and secret values never pass through the AI.
+- **Automatic LLM selection:** your personal key, then a project secret, then the built-in Gemini key, then the
+  local demo model.
+
+Full list in [`CHANGELOG.md`](CHANGELOG.md).
+
 ## What works today (verified end to end)
 
 - Register / sign in (Argon2id + JWT), projects scoped to your organization.
@@ -37,6 +50,62 @@ Contracts: [`docs/contracts.md`](docs/contracts.md) · Status: [`docs/agent-stat
 - **MCP server and client:** RAGForge exposes its knowledge bases, deployments and an `ask` tool over MCP
   (streamable HTTP, API-key auth). It can also call external MCP servers from flows.
 - **Demo seed script:** `infra/scripts/seed_demo.py` creates a demo project end to end (see below).
+
+### Code pipelines (LangGraph)
+
+A code pipeline is a `PipelineSpec` (which techniques to use) compiled into a LangGraph `StateGraph`. The graph
+the server runs is the same graph the Pipeline Studio draws, so the picture is never out of date.
+
+- **Techniques:** similarity search (pgvector), PostgreSQL full-text keyword search, hybrid retrieval with
+  reciprocal rank fusion, MMR, multi-query, HyDE, query decomposition, BM25 and LLM reranking, corrective RAG
+  (grading with a query-rewrite loop), contextual compression and a groundedness self-check.
+- **Presets:** Naive similarity RAG, Hybrid search + RRF, Multi-query + MMR, HyDE, Corrective RAG (CRAG) and
+  "Advanced: everything on".
+- **Pipeline Studio:** live flow view, per-stage trace, compare mode, Python code export, deploy as an API.
+- **Flow node:** `rag.code_pipeline` runs a saved pipeline inside any flow.
+- **Endpoints** (JWT auth; project access checked):
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/v1/pipeline-presets` | List the presets |
+| `POST /api/v1/pipelines/compile` | Compile a spec into the topology (nodes, edges, layout) and Python code |
+| `GET`, `POST /api/v1/projects/{project_id}/pipelines` | List or create code pipelines |
+| `GET`, `PATCH`, `DELETE /api/v1/projects/{project_id}/pipelines/{pipeline_id}` | Read, update or delete a pipeline |
+| `POST /api/v1/projects/{project_id}/pipeline-runs` | Run a pipeline and return the answer and per-stage trace |
+| `POST /api/v1/projects/{project_id}/pipeline-runs/stream` | Same request; streams Server-Sent Events |
+| `POST /api/v1/projects/{project_id}/pipelines/{pipeline_id}/flow` | Create a flow that wraps the pipeline, ready to deploy |
+
+Example (replace the placeholders; never paste real tokens into scripts or commits):
+
+```bash
+export API=http://localhost:8000
+export TOKEN=...                 # access token from sign-in
+export PROJECT_ID=...            # project UUID
+export PIPELINE_ID=...           # saved code pipeline UUID
+
+curl -sS -X POST "$API/api/v1/projects/$PROJECT_ID/pipeline-runs" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d "{\"question\": \"What is the refund policy?\", \"pipeline_id\": \"$PIPELINE_ID\"}"
+```
+
+Without `pipeline_id`, send a `spec` (and optionally `knowledge_base_id`) instead.
+
+### AI builder and Copilot
+
+Gemini helps in three places. All AI endpoints live under `/api/v1/projects/{project_id}/ai` and use the same
+automatic LLM choice as the rest of the app (personal key, project secret, built-in Gemini, then local demo).
+
+- **Generate flows:** `POST .../ai/flows/generate` turns a prompt into a validated flow. Graphs that fail
+  validation get one repair round; with `create: true` a valid flow is saved as version 1.
+- **Generate pipelines:** `POST .../ai/pipelines/generate` proposes a `PipelineSpec` from a prompt.
+- **Generate code:** `POST .../ai/code/generate` adapts the Python for a spec. The code is checked for syntax and
+  is never executed by the server.
+- **Copilot:** `POST .../ai/copilot` chats with the project. It reads project resources and returns *proposals*
+  (create flow, pipeline, knowledge base, deployment, secret, or navigate). Proposals run only when you click
+  *Apply*. Secrets are created by name and description only; values are entered in the Secrets page.
+- **Status:** `GET .../ai/status` reports the provider and model, and `local_demo: true` when only the demo model
+  is available (the features still work with deterministic fallbacks).
 
 Not built yet (shown as "Planned" in the UI): evaluation, experiment comparison, monitoring, Docker Compose
 (deferred, see ADR 0005).

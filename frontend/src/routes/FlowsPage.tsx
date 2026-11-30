@@ -1,4 +1,4 @@
-import { LayoutTemplate, Plus, Trash2, Workflow } from "lucide-react";
+import { LayoutTemplate, Plus, Sparkles, Trash2, Workflow } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
+import { GenerateFlowDialog } from "@/features/ai/GenerateFlowDialog";
 import { TemplateGalleryDialog } from "@/features/flows/TemplateGalleryDialog";
 import { useCreateFlow, useDeleteFlow, useFlows } from "@/hooks/useFlows";
 import { formatDateTime } from "@/lib/format";
@@ -22,6 +23,7 @@ export function FlowsPage() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const [generateOpen, setGenerateOpen] = useState(false);
 
   const createButton = (
     <Button onClick={() => setOpen(true)}>
@@ -35,6 +37,12 @@ export function FlowsPage() {
     </Button>
   );
 
+  const generateButton = (
+    <Button variant="secondary" onClick={() => setGenerateOpen(true)}>
+      <Sparkles /> Generate with AI
+    </Button>
+  );
+
   return (
     <div className="mx-auto max-w-6xl p-4 sm:p-6">
       <PageHeader
@@ -42,6 +50,7 @@ export function FlowsPage() {
         description="Design workflows visually and run them on the shared runtime."
         actions={
           <>
+            {generateButton}
             {templateButton}
             {createButton}
           </>
@@ -110,6 +119,17 @@ export function FlowsPage() {
           onCreated={(flow) => {
             setTemplatesOpen(false);
             navigate(flow.id);
+          }}
+        />
+      ) : null}
+      {generateOpen ? (
+        <GenerateFlowDialog
+          open
+          onOpenChange={setGenerateOpen}
+          projectId={projectId}
+          onOpenFlow={(id) => {
+            setGenerateOpen(false);
+            navigate(id);
           }}
         />
       ) : null}
