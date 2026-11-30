@@ -130,6 +130,9 @@ means updating `e2e/tests/critical-path.spec.ts` in the same change.
 | Pipelines | page | `h1` `Pipeline Studio`; preset buttons named by preset (e.g. `Corrective RAG (CRAG)`); `group` `Pipeline stages` with a button per LangGraph stage |
 | | run | textbox labelled `Question` (exact), button `Run`; text `Pipeline finished.` when done |
 | | save / deploy | button `Save` → dialog `Save new pipeline` (`Save`); `region` `Saved pipelines`; button `Deploy` → dialog `Deploy pipeline` (`Deploy`) → text `Deployed` |
+| Evaluation | datasets / cases | `h1` `Evaluation`; button `New dataset` → dialog `New dataset` (`Name`, `Create`); button `Add case` → dialog `Add case` (`Question`, `Expected answer`, `Expected sources`, `Add case`); `table` `Cases` |
+| | run / report | button `Run evaluation` → dialog `Run evaluation` (radio text `Code pipeline`, `combobox` `Pipeline`, button `Start evaluation`); `region` `Run report` with status text `succeeded` and `list` `Metrics` |
+| Monitoring | page | `h1` `Monitoring`; `combobox` `Time window` (`24h`/`7d`/`30d`), `combobox` `Filter by source`; empty text `No runs in this window` |
 
 The selectors are a proposal written before the UI existed; they are finalized at integration
 (Agent 1/2/5). Until then the E2E job is expected to fail at the first missing element.

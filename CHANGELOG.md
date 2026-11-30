@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.4.0] - 2026-12-01
+
+### Added
+- **Evaluation studio** (`/projects/{id}/eval-datasets`, `/projects/{id}/eval-runs`): datasets and cases with
+  import/export; evaluation runs executed by the worker (`run_evaluation` job) against a flow version (real runs
+  with `source=evaluation`) or a code pipeline; metrics `hit_rate@k`, `precision@k`, `recall@k`, `mrr`,
+  `exact_match`, `contains_answer`, `token_f1`, `groundedness`, optional `judge_faithfulness` /
+  `judge_relevance`; per-case results, summary with latency p50/p95, re-run failed cases, cancel, run snapshot
+  for reproducibility. Evaluation page with dataset editor, run dialog, live progress, report and run comparison.
+- **Monitoring** (`/projects/{id}/monitoring/summary`, `/monitoring/failures`): SQL aggregation of runs and node
+  runs with zero-filled UTC buckets, percentiles, tokens, cost, breakdowns, top errors and feedback. Monitoring
+  page with KPI tiles, SVG charts (accessible, table fallback), breakdown tables and auto-refresh.
+- `runs.deployment_id` and run sources `deployment` / `evaluation`; index on `runs (project_id, created_at)`.
+- E2E: evaluation + monitoring test.
+
+### Changed
+- Evaluation and Monitoring are real sections in the project navigation (no longer "Planned").
+- Version 0.4.0.
+
+
 ## [0.3.0] - 2026-11-30
 
 ### Added

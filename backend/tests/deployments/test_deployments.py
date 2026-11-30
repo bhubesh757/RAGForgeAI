@@ -160,7 +160,7 @@ async def test_invoke_end_to_end_records_run(
     detail = await client.get(f"{API}/projects/{pid}/runs/{body['run_id']}", headers=auth_headers)
     assert detail.status_code == 200
     run = detail.json()
-    assert run["source"] == RunSource.FLOW.value
+    assert run["source"] == RunSource.DEPLOYMENT.value
     assert run["flow_id"] == flow_id
     assert run["flow_version"] == 1
     assert {n["node_id"]: n["status"] for n in run["node_runs"]} == {

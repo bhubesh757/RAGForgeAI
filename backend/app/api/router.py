@@ -9,11 +9,13 @@ from app.api_keys.router import router as api_keys_router
 from app.auth.router import router as auth_router
 from app.deployments.router import public_router as public_deployments_router
 from app.deployments.router import router as deployments_router
+from app.evaluations.router import router as evaluations_router
 from app.flows.router import router as flows_router
 from app.flows.templates.router import router as flow_templates_router
 from app.knowledge_bases.router import router as knowledge_bases_router
 from app.mcp.router import router as mcp_servers_router
 from app.mcp.server_router import router as mcp_server_router
+from app.monitoring.router import router as monitoring_router
 from app.pipelines.router import router as pipelines_router
 from app.playground.router import router as playground_router
 from app.projects.router import router as projects_router
@@ -45,3 +47,7 @@ api_router.include_router(llm_keys_router)
 # v0.3: code pipelines (LangGraph) and AI builder
 api_router.include_router(pipelines_router)
 api_router.include_router(ai_router)
+# v0.4: monitoring
+api_router.include_router(monitoring_router)
+# v0.4: evaluation studio
+api_router.include_router(evaluations_router)
