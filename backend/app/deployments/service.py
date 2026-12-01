@@ -36,11 +36,13 @@ from app.deployments.schemas import (
 from app.deployments.urls import invoke_url
 from app.flows.schema import FlowGraph
 from app.projects.access import get_accessible_project
+from app.usage.service import record_usage
 
 _SLUG_MIN = 3
 _SLUG_MAX = 48
 _SLUG_SUFFIX_BYTES = 3
 _NON_SLUG = re.compile(r"[^a-z0-9]+")
+API_CHANNEL = "api"
 
 
 class DeploymentPausedError(AppError):
@@ -248,10 +250,13 @@ async def invoke_deployment(
     slug: str,
     raw_inputs: dict[str, Any],
     settings: Settings,
+    *,
+    api_key_id: uuid.UUID | None = None,
 ) -> InvokeResponse:
     """Run the deployment's pinned version synchronously for an API key of ``project_id``.
 
-    A key from another project gets 404 (existence is not revealed).
+    A key from another project gets 404 (existence is not revealed). The run is tagged
+    channel ``api`` and counted in ``usage_daily`` (v0.5).
     """
     deployment = await session.scalar(
         select(Deployment).where(Deployment.slug == slug).with_for_update()
@@ -277,6 +282,7 @@ async def invoke_deployment(
         settings=settings,
     )
     run.deployment_id = deployment.id
+    run.channel = API_CHANNEL
     deployment.invocation_count += 1
     deployment.last_invoked_at = utcnow()
     await session.commit()
@@ -297,6 +303,17 @@ async def invoke_deployment(
             code=str(finished.error.get("code", "run_failed")),
             message=str(finished.error.get("message", "The run failed")),
         )
+    tokens = (finished.metrics or {}).get("total_tokens")
+    await record_usage(
+        session,
+        project_id=deployment.project_id,
+        deployment_id=deployment.id,
+        api_key_id=api_key_id,
+        channel=API_CHANNEL,
+        ok=error is None,
+        tokens=int(tokens) if isinstance(tokens, int | float) else None,
+    )
+    await session.commit()
     return InvokeResponse(
         run_id=finished.id, status=str(finished.status), outputs=finished.outputs, error=error
     )

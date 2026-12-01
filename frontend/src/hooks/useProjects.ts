@@ -54,3 +54,12 @@ export function useDeleteProject() {
     onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.projects }),
   });
 }
+
+/** v0.5: one-click sample project (idempotent per organization). */
+export function useCreateSampleProject() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => projectsApi.createSample(),
+    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.projects }),
+  });
+}

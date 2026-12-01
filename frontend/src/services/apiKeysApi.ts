@@ -10,6 +10,11 @@ export const apiKeysApi = {
   list: (projectId: string) => requestList<ApiKey>(keysPath(projectId)),
   create: (projectId: string, body: ApiKeyCreateInput) =>
     request<ApiKeyCreated>(keysPath(projectId), { method: "POST", body }),
+  updateRateLimit: (projectId: string, keyId: string, rateLimitPerMinute: number | null) =>
+    request<ApiKey>(`${keysPath(projectId)}/${keyId}`, {
+      method: "PATCH",
+      body: { rate_limit_per_minute: rateLimitPerMinute },
+    }),
   revoke: (projectId: string, keyId: string) =>
     request<void>(`${keysPath(projectId)}/${keyId}`, { method: "DELETE" }),
 };

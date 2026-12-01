@@ -6,7 +6,7 @@ from fastapi import APIRouter, Response, status
 
 from app.api.deps import AppSettings, DbSession
 from app.api_keys import service
-from app.api_keys.schemas import ApiKeyCreate, ApiKeyCreated, ApiKeyList, ApiKeyOut
+from app.api_keys.schemas import ApiKeyCreate, ApiKeyCreated, ApiKeyList, ApiKeyOut, ApiKeyUpdate
 from app.auth.dependencies import CurrentUser
 
 router = APIRouter(prefix="/projects/{project_id}/api-keys", tags=["api-keys"])
@@ -31,6 +31,21 @@ async def create_api_key(
     api_key, token = await service.create_api_key(session, user, project_id, body, settings)
     await session.commit()
     return ApiKeyCreated(api_key=ApiKeyOut.model_validate(api_key), token=token)
+
+
+@router.patch("/{key_id}", response_model=ApiKeyOut)
+async def update_api_key(
+    project_id: uuid.UUID,
+    key_id: uuid.UUID,
+    body: ApiKeyUpdate,
+    session: DbSession,
+    user: CurrentUser,
+    settings: AppSettings,
+) -> ApiKeyOut:
+    """Set or clear the key's per-minute rate limit."""
+    api_key = await service.update_api_key(session, user, project_id, key_id, body, settings)
+    await session.commit()
+    return ApiKeyOut.model_validate(api_key)
 
 
 @router.delete("/{key_id}", status_code=status.HTTP_204_NO_CONTENT)

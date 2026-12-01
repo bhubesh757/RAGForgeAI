@@ -28,3 +28,12 @@ export function useRevokeApiKey(projectId: string) {
     onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.apiKeys(projectId) }),
   });
 }
+
+export function useUpdateApiKeyRateLimit(projectId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, rateLimit }: { id: string; rateLimit: number | null }) =>
+      apiKeysApi.updateRateLimit(projectId, id, rateLimit),
+    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.apiKeys(projectId) }),
+  });
+}

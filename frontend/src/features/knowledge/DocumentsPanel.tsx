@@ -2,6 +2,7 @@ import { Eye, FileUp, RefreshCw, Trash2 } from "lucide-react";
 import { useRef, useState, type ChangeEvent, type DragEvent } from "react";
 
 import { StatusBadge } from "@/components/StatusBadge";
+import { SourceUrlLink } from "@/features/sources/SourceUrlLink";
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { ALLOWED_UPLOAD_EXTENSIONS, MAX_UPLOAD_BYTES } from "@/config/constants";
@@ -155,6 +156,7 @@ export function DocumentsPanel({ projectId, kbId }: { projectId: string; kbId: s
                   <td className="px-3 py-2">
                     <div className="font-medium break-all">{doc.filename}</div>
                     <div className="text-xs text-muted-foreground">{doc.content_type}</div>
+                    <SourceUrlLink url={doc.source_url} />
                     {doc.status === "failed" && doc.error_message ? (
                       <div className="mt-1 text-xs text-danger">{doc.error_message}</div>
                     ) : null}

@@ -26,6 +26,12 @@ class ApiKeyCreate(RequestModel):
     scopes: list[ApiKeyScope] = Field(default_factory=lambda: list(DEFAULT_SCOPES), min_length=1)
 
 
+class ApiKeyUpdate(RequestModel):
+    """Edit a key; ``rate_limit_per_minute: null`` restores the global default."""
+
+    rate_limit_per_minute: int | None = Field(default=None, ge=1)
+
+
 class ApiKeyOut(ApiModel):
     """A key without its secret token."""
 
@@ -36,6 +42,7 @@ class ApiKeyOut(ApiModel):
     created_at: datetime
     last_used_at: datetime | None
     revoked_at: datetime | None
+    rate_limit_per_minute: int | None = None
 
 
 class ApiKeyCreated(BaseModel):

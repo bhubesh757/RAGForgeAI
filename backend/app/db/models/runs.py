@@ -69,6 +69,7 @@ class Run(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         ForeignKey("deployments.id", ondelete="SET NULL"), nullable=True, index=True
     )
     source: Mapped[RunSource] = mapped_column(String(20))
+    channel: Mapped[str | None] = mapped_column(String(16), nullable=True)  # share|api (v0.5)
     status: Mapped[RunStatus] = mapped_column(String(20), default=RunStatus.QUEUED)
     graph_snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB)
     inputs: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)

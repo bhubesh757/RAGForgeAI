@@ -57,7 +57,9 @@ def error_response(
 
 async def _handle_app_error(request: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, AppError)  # noqa: S101  (registered for AppError only)
-    return error_response(request, exc.status_code, exc.code, exc.message, exc.details)
+    # Some errors (e.g. RateLimitedError) carry response headers such as Retry-After.
+    headers = getattr(exc, "headers", None)
+    return error_response(request, exc.status_code, exc.code, exc.message, exc.details, headers)
 
 
 async def _handle_request_validation(request: Request, exc: Exception) -> JSONResponse:

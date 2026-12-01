@@ -123,3 +123,47 @@ export const LLM_KEY_PROVIDERS = [
 ] as const;
 /** Route of the personal LLM keys page. */
 export const ACCOUNT_API_KEYS_PATH = "/account/api-keys";
+
+/* ---------- v0.5: public chat, share, website sources, onboarding ---------- */
+
+/** Public chat message length (matches backend `public_chat_max_message_chars`). */
+export const PUBLIC_CHAT_MAX_MESSAGE_CHARS = 2000;
+/** Client timeout for one public chat answer (covers a Render cold start). */
+export const PUBLIC_CHAT_TIMEOUT_MS = 90_000;
+/** After this long without an answer the public chat says the server is waking up. */
+export const PUBLIC_CHAT_WAKING_UP_MS = 3000;
+/** localStorage key prefix for the public chat conversation id (one per public id). */
+export const PUBLIC_CHAT_STORAGE_PREFIX = "ragforge.chat.";
+/** Share settings bounds (match backend Contract P and `public_chat_*` settings). */
+export const SHARE_TITLE_MAX = 80;
+export const SHARE_WELCOME_MAX = 500;
+export const SHARE_MAX_STARTERS = 4;
+export const SHARE_STARTER_MAX = 120;
+export const SHARE_MIN_RATE_PER_MIN = 1;
+export const SHARE_MAX_RATE_PER_MIN = 60;
+export const SHARE_DEFAULT_RATE_PER_MIN = 30;
+export const SHARE_MIN_DAILY_CAP = 1;
+export const SHARE_MAX_DAILY_CAP = 2000;
+export const SHARE_DEFAULT_DAILY_CAP = 200;
+export const SHARE_DEFAULT_ACCENT = "#4f46e5";
+/** Accent colors must be `#rrggbb` (validated before they reach inline styles). */
+export const HEX_COLOR_PATTERN = /^#[0-9a-fA-F]{6}$/;
+/** Conversations listed per page in the owner transcript viewer. */
+export const CONVERSATIONS_PAGE_SIZE = 50;
+
+/** Website sources (match backend `web_source_*` settings). */
+export const WEB_SOURCE_MAX_PAGES = 20;
+export const WEB_SOURCE_DEFAULT_PAGES = 10;
+export const SOURCE_POLL_INTERVAL_MS = 2000;
+
+/** localStorage key prefix for a dismissed Getting started checklist (per project). */
+export const ONBOARDING_DISMISSED_PREFIX = "ragforge.onboarding.dismissed.";
+/** Playground suggestions shown in an empty session. */
+export const PLAYGROUND_STARTER_QUESTIONS = [
+  "What topics do these documents cover?",
+  "Summarize the key points in three bullets.",
+] as const;
+/** API key rate-limit override bounds (match backend `api_key_max_rate_per_min`). */
+export const API_KEY_MAX_RATE_PER_MIN = 600;
+/** Audit events loaded on the Settings page. */
+export const AUDIT_EVENTS_LIMIT = 100;

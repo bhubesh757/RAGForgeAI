@@ -6,6 +6,24 @@ citations, a drag-and-drop workflow builder running on a real graph runtime, and
 Specification: [`build.md`](build.md) · Architecture: [`docs/architecture.md`](docs/architecture.md) ·
 Contracts: [`docs/contracts.md`](docs/contracts.md) · Status: [`docs/agent-status.md`](docs/agent-status.md)
 
+## What's new in v0.5
+
+Point RAGForge at your docs and get a cited assistant on your website.
+
+- **Public chat & website widget:** turn on sharing for a deployment to get a hosted chat page
+  (`/c/<public_id>`) and a one-line `widget.js` snippet for any site. Conversations are stored server-side
+  with memory (follow-up questions work), owners can read transcripts, and every answer shows its sources and a
+  grounded badge. Protection: per-IP / per-share / global rate limits, a daily message cap counted in Postgres,
+  an on/off switch and link rotation. The link is not domain-locked (stated plainly in the UI).
+- **Website sources:** import a page, a sitemap or pages under a path (≤ 20) into a knowledge base through an
+  SSRF-hardened fetcher (public addresses only, every redirect re-checked, robots.txt respected, size and rate
+  caps). Re-sync skips unchanged pages, re-indexes changed ones and removes vanished ones; citations link back.
+- **First run & trust:** one-click sample project (documents, flow, deployment, evaluation — no API key needed),
+  a getting-started checklist, an active-LLM banner and grounded badges on playground answers.
+- **Platform:** daily usage counters, per-API-key rate limits, an append-only audit log (Settings → Audit log).
+- Built by three agents who proposed, cross-reviewed and agreed the scope: see [`docs/v0.5/`](docs/v0.5/) and
+  [`docs/v0.5-plan.md`](docs/v0.5-plan.md).
+
 ## What's new in v0.4
 
 - **Evaluation studio:** datasets of test questions (expected answer and expected source documents; import

@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
+import { GettingStarted } from "@/features/onboarding/GettingStarted";
 import { RunsTable } from "@/features/runs/RunsTable";
 import { useProjectOverview } from "@/hooks/useProjects";
 
@@ -48,6 +49,7 @@ export function ProjectOverviewPage() {
           </Button>
         }
       />
+      {data.onboarding ? <GettingStarted projectId={projectId} state={data.onboarding} /> : null}
       <ul className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map(({ label, value, icon: Icon, to }) => (
           <li key={label}>

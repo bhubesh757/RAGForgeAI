@@ -1,16 +1,30 @@
 """Project CRUD and overview, always scoped to the caller's organization."""
 
 import uuid
+from typing import Any
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, exists, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
-from app.db.models import Document, DocumentStatus, Flow, KnowledgeBase, Project, Run, User
+from app.db.models import (
+    Deployment,
+    DeploymentShare,
+    Document,
+    DocumentStatus,
+    EvalRun,
+    Flow,
+    KnowledgeBase,
+    Project,
+    Run,
+    RunSource,
+    User,
+)
 from app.ingestion.storage import get_storage, project_prefix
 from app.observability.logging import get_logger
 from app.projects.access import get_accessible_project
 from app.projects.schemas import (
+    Onboarding,
     ProjectCounts,
     ProjectCreate,
     ProjectOut,
@@ -113,4 +127,39 @@ async def get_overview(
         project=ProjectOut.model_validate(project),
         counts=counts,
         recent_runs=[RunSummary.model_validate(run) for run in recent],
+        onboarding=await get_onboarding(session, project.id),
+    )
+
+
+async def _exists(session: AsyncSession, statement: Select[Any]) -> bool:
+    return bool(await session.scalar(select(exists(statement))))
+
+
+async def get_onboarding(session: AsyncSession, project_id: uuid.UUID) -> Onboarding:
+    """Getting-started checklist derived from the project's rows."""
+
+    def run_from(*sources: RunSource) -> Select[Any]:
+        return select(Run.id).where(Run.project_id == project_id, Run.source.in_(sources))
+
+    return Onboarding(
+        documents_indexed=await _exists(
+            session,
+            select(Document.id).where(
+                Document.project_id == project_id, Document.status == DocumentStatus.INDEXED
+            ),
+        ),
+        playground_asked=await _exists(session, run_from(RunSource.PLAYGROUND)),
+        flow_run=await _exists(session, run_from(RunSource.FLOW)),
+        evaluation_run=await _exists(
+            session, select(EvalRun.id).where(EvalRun.project_id == project_id)
+        ),
+        deployment_created=await _exists(
+            session, select(Deployment.id).where(Deployment.project_id == project_id)
+        ),
+        share_enabled=await _exists(
+            session,
+            select(DeploymentShare.id).where(
+                DeploymentShare.project_id == project_id, DeploymentShare.enabled.is_(True)
+            ),
+        ),
     )

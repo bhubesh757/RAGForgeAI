@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.5.0] - 2026-12-02
+
+### Added
+- **Public chat & embed:** deployment shares (`/projects/{id}/deployments/{id}/share`, rotate), public API
+  `/public/chat/{public_id}` (config, messages, feedback, conversation), owner conversations API, hosted page
+  `/c/:publicId`, `widget.js` + `embed-demo.html`; server-side conversation memory passed to flows as a reserved
+  input (`{history}` in prompt templates; conversation-aware retrieval query); grounded badge; uniform 404 for
+  unknown/disabled/paused shares; no traces in public responses.
+- **Website sources:** `/knowledge-bases/{id}/sources` (page / sitemap / crawl ≤ 20 pages), `SYNC_SOURCE` worker
+  job with hash-based re-sync, `documents.source_url`; SSRF-hardened fetcher `core/net_guard.py` +
+  `ingestion/web_fetch.py` (ports 80/443, IP pinning, per-hop re-check, robots.txt, size/time/rate caps,
+  descriptive User-Agent).
+- **Onboarding:** `POST /projects/sample`, project overview `onboarding` checklist, active-LLM banner,
+  playground starter questions and grounding.
+- **Platform:** `usage_daily`, rate limiting with `Retry-After` / `X-RateLimit-*`, daily caps (fail closed),
+  `api_keys.rate_limit_per_minute`, `audit_events` + `/audit-events` + Settings → Audit log, trusted-proxy aware
+  client IP (`RAGFORGE_TRUSTED_PROXY_COUNT`).
+- Migrations `c5e0b1000007`, `5a4ec0000008`, `05a9e0000009`, `a0d1e0000010`.
+- E2E: `v05-onboarding-share`, `v05-embed` (cross-origin customer page).
+
+### Changed
+- Deployment invokes and MCP invokes record `channel="api"` and usage.
+- Version 0.5.0.
+
+
 ## [0.4.0] - 2026-12-01
 
 ### Added

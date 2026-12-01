@@ -6,6 +6,7 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.audit.service import record_audit
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError, ConflictError, NotFoundError, ValidationFailedError
 from app.db.base import utcnow
@@ -105,6 +106,15 @@ async def create_secret(
             f"A secret named '{body.name}' already exists in this project"
         ) from None
     await session.refresh(secret)
+    await record_audit(
+        session,
+        actor_user_id=user.id,
+        project_id=project.id,
+        action="secret.created",
+        target_type="secret",
+        target_id=secret.id,
+        metadata={"name": secret.name},
+    )
     return secret
 
 
@@ -137,6 +147,15 @@ async def delete_secret(
 ) -> None:
     """Delete a secret."""
     secret = await _get(session, user, project_id, secret_id)
+    await record_audit(
+        session,
+        actor_user_id=user.id,
+        project_id=secret.project_id,
+        action="secret.deleted",
+        target_type="secret",
+        target_id=secret.id,
+        metadata={"name": secret.name},
+    )
     await session.delete(secret)
     await session.flush()
 

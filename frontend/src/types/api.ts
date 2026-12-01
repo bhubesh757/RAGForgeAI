@@ -70,6 +70,18 @@ export interface ProjectOverview {
   project: Project;
   counts: { knowledge_bases: number; documents: number; flows: number; runs: number };
   recent_runs: RunSummary[];
+  /** v0.5 Getting started checklist (computed from rows; absent on older servers). */
+  onboarding?: OnboardingState;
+}
+
+/** Getting started checklist flags (Contract O). */
+export interface OnboardingState {
+  documents_indexed: boolean;
+  playground_asked: boolean;
+  flow_run: boolean;
+  evaluation_run: boolean;
+  deployment_created: boolean;
+  share_enabled: boolean;
 }
 
 /* ---------- Knowledge bases ---------- */
@@ -131,6 +143,9 @@ export interface KbDocument {
   created_at: ISODateTime;
   updated_at: ISODateTime;
   indexed_at: ISODateTime | null;
+  /** v0.5: set when the document was imported from a website source. */
+  source_id?: UUID | null;
+  source_url?: string | null;
 }
 
 export interface Chunk {
@@ -184,6 +199,8 @@ export interface CitationSource {
   chunk_index: number;
   score: number;
   excerpt: string;
+  /** v0.5: page URL when the document came from a website source. */
+  source_url?: string | null;
 }
 
 /* ---------- Node types ---------- */
@@ -484,6 +501,15 @@ export interface PlaygroundMessage {
   config: PlaygroundConfig;
   feedback: FeedbackRating;
   created_at: ISODateTime;
+  /** v0.5 lexical groundedness of the answer (null when there is no answer or context). */
+  grounding?: Grounding | null;
+}
+
+/** Lexical groundedness heuristic (Contract P). */
+export interface Grounding {
+  score: number;
+  label: "grounded" | "partial" | "not_grounded";
+  method: "lexical";
 }
 
 export interface AskInput {
@@ -593,6 +619,8 @@ export interface ApiKey {
   created_at: ISODateTime;
   last_used_at: ISODateTime | null;
   revoked_at: ISODateTime | null;
+  /** v0.5 per-key override in requests/minute (null = server default). */
+  rate_limit_per_minute?: number | null;
 }
 
 export interface ApiKeyCreateInput {

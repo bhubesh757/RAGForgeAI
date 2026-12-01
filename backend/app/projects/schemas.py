@@ -64,9 +64,21 @@ class ProjectCounts(BaseModel):
     runs: int
 
 
+class Onboarding(BaseModel):
+    """Getting-started checklist, computed from existing rows (nothing is stored)."""
+
+    documents_indexed: bool
+    playground_asked: bool
+    flow_run: bool
+    evaluation_run: bool
+    deployment_created: bool
+    share_enabled: bool
+
+
 class ProjectOverview(BaseModel):
     """Project dashboard payload."""
 
     project: ProjectOut
     counts: ProjectCounts
     recent_runs: list[RunSummary]
+    onboarding: Onboarding

@@ -7,9 +7,10 @@ import { ErrorState, LoadingState } from "@/components/ui/states";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DocumentsPanel } from "@/features/knowledge/DocumentsPanel";
 import { SearchPanel } from "@/features/knowledge/SearchPanel";
+import { SourcesPanel } from "@/features/sources/SourcesPanel";
 import { useKnowledgeBase } from "@/hooks/useKnowledgeBases";
 
-/** Knowledge base detail: documents (upload/status/chunks) and search. */
+/** Knowledge base detail: documents (upload/status/chunks), website sources and search. */
 export function KnowledgeBaseDetailPage() {
   const { projectId = "", kbId = "" } = useParams();
   const kb = useKnowledgeBase(projectId, kbId);
@@ -47,10 +48,14 @@ export function KnowledgeBaseDetailPage() {
       <Tabs defaultValue="documents" className="flex flex-col">
         <TabsList>
           <TabsTrigger value="documents">Documents</TabsTrigger>
+          <TabsTrigger value="sources">Website sources</TabsTrigger>
           <TabsTrigger value="search">Search</TabsTrigger>
         </TabsList>
         <TabsContent value="documents" className="pt-4">
           <DocumentsPanel projectId={projectId} kbId={kbId} />
+        </TabsContent>
+        <TabsContent value="sources" className="pt-4">
+          <SourcesPanel projectId={projectId} kbId={kbId} />
         </TabsContent>
         <TabsContent value="search" className="pt-4">
           <SearchPanel projectId={projectId} kbId={kbId} />
