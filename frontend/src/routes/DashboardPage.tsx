@@ -6,6 +6,7 @@ import { NameDescriptionDialog } from "@/components/NameDescriptionDialog";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { SampleProjectButton } from "@/features/onboarding/SampleProjectButton";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { useCreateProject, useProjects } from "@/hooks/useProjects";
 import { formatDateTime } from "@/lib/format";
@@ -22,13 +23,19 @@ export function DashboardPage() {
       <Plus /> New project
     </Button>
   );
+  const headerActions = (
+    <div className="flex flex-wrap gap-2">
+      <SampleProjectButton />
+      {createButton}
+    </div>
+  );
 
   return (
     <div className="mx-auto h-full max-w-6xl overflow-y-auto p-4 sm:p-6">
       <PageHeader
         title="Projects"
         description="Each project holds its knowledge bases, flows, playground sessions and runs."
-        actions={createButton}
+        actions={headerActions}
       />
       {projects.isLoading ? <LoadingState label="Loading projects" /> : null}
       {projects.error ? (
@@ -38,8 +45,13 @@ export function DashboardPage() {
         <EmptyState
           icon={<FolderKanban />}
           title="Create your first project"
-          description="Start with a project, add a knowledge base and upload a document, then ask questions in the playground or build a flow."
-          action={createButton}
+          description="Start with a project, add a knowledge base and upload a document, then ask questions in the playground or build a flow. Or explore a ready-made sample: documents, a flow, a deployment and an evaluation, no API key needed."
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              {createButton}
+              <SampleProjectButton variant="primary" />
+            </div>
+          }
         />
       ) : null}
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

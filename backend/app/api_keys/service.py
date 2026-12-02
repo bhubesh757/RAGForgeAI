@@ -7,9 +7,15 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api_keys.schemas import ApiKeyCreate, ApiKeyScope
+from app.api_keys.schemas import ApiKeyCreate, ApiKeyScope, ApiKeyUpdate
+from app.audit.service import record_audit
 from app.core.config import Settings
-from app.core.errors import AuthenticationError, NotFoundError, PermissionDeniedError
+from app.core.errors import (
+    AuthenticationError,
+    NotFoundError,
+    PermissionDeniedError,
+    ValidationFailedError,
+)
 from app.db.base import utcnow
 from app.db.models import ApiKey, User
 from app.projects.access import get_accessible_project
@@ -60,6 +66,15 @@ async def create_api_key(
     session.add(api_key)
     await session.flush()
     await session.refresh(api_key)
+    await record_audit(
+        session,
+        actor_user_id=user.id,
+        project_id=project.id,
+        action="api_key.created",
+        target_type="api_key",
+        target_id=api_key.id,
+        metadata={"name": api_key.name, "scopes": scopes, "prefix": api_key.prefix},
+    )
     return api_key, token
 
 
@@ -75,7 +90,43 @@ async def revoke_api_key(
         raise NotFoundError("API key not found")
     if api_key.revoked_at is None:
         api_key.revoked_at = utcnow()
+        await record_audit(
+            session,
+            actor_user_id=user.id,
+            project_id=project.id,
+            action="api_key.revoked",
+            target_type="api_key",
+            target_id=api_key.id,
+            metadata={"name": api_key.name, "prefix": api_key.prefix},
+        )
     await session.flush()
+
+
+async def update_api_key(
+    session: AsyncSession,
+    user: User,
+    project_id: uuid.UUID,
+    key_id: uuid.UUID,
+    data: ApiKeyUpdate,
+    settings: Settings,
+) -> ApiKey:
+    """Set or clear the per-key rate limit (clamped by ``api_key_max_rate_per_min``)."""
+    project = await get_accessible_project(session, project_id, user)
+    api_key = await session.scalar(
+        select(ApiKey).where(ApiKey.id == key_id, ApiKey.project_id == project.id)
+    )
+    if api_key is None:
+        raise NotFoundError("API key not found")
+    if "rate_limit_per_minute" in data.model_fields_set:
+        value = data.rate_limit_per_minute
+        if value is not None and value > settings.api_key_max_rate_per_min:
+            raise ValidationFailedError(
+                f"rate_limit_per_minute may not exceed {settings.api_key_max_rate_per_min}"
+            )
+        api_key.rate_limit_per_minute = value
+    await session.flush()
+    await session.refresh(api_key)
+    return api_key
 
 
 async def authenticate_token(session: AsyncSession, token: str, scope: ApiKeyScope) -> ApiKey:

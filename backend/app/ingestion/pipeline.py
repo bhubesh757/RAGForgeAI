@@ -122,12 +122,22 @@ async def _embed(
     return vectors
 
 
+def _format_suffix(document: Document) -> str:
+    """The extension that decides the parser.
+
+    Uploads use their filename; imported web pages are named after the page title, so their
+    format comes from the server-generated storage key (``.md`` text or ``.pdf``).
+    """
+    name = document.storage_key if document.source_id is not None else document.filename
+    return PurePosixPath(name).suffix.lower()
+
+
 async def _build_index(
     target: _Target, settings: Settings, session_factory: async_sessionmaker[AsyncSession]
 ) -> _IndexResult:
     """Run every processing step for ``target`` without touching the database."""
     document, knowledge_base = target.document, target.knowledge_base
-    document_format = EXTENSION_FORMATS.get(PurePosixPath(document.filename).suffix.lower())
+    document_format = EXTENSION_FORMATS.get(_format_suffix(document))
     if document_format is None:
         raise _PermanentIngestionError(UNSUPPORTED_FORMAT_MESSAGE)
     try:

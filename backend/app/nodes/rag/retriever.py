@@ -17,6 +17,7 @@ from app.nodes.contract import (
     PortType,
 )
 from app.nodes.rag.log_levels import LOG_INFO, LOG_WARNING
+from app.nodes.rag.prompt_template import chat_context
 from app.nodes.values import KnowledgeBaseRef
 from app.rag.retriever import RetrievalParams, embed_query, resolve_top_k, retrieve
 from app.rag.vector_store.base import MetadataFilter
@@ -27,6 +28,8 @@ RETRIEVER_NODE_TYPE = "rag.retriever"
 QUERY_INPUT = "query"
 KNOWLEDGE_BASE_INPUT = "knowledge_base"
 RETRIEVAL_OUTPUT = "retrieval"
+RETRIEVAL_QUERY_KEY = "retrieval_query"
+CHAT_MESSAGE_KEY = "message"
 MIN_SCORE = -1.0
 MAX_SCORE = 1.0
 
@@ -72,6 +75,12 @@ class RetrieverNode(NodeHandler):
         """Embed the query (no DB session held), then search within the run's project."""
         assert isinstance(config, RetrieverConfig)  # noqa: S101
         query = str(inputs[QUERY_INPUT])
+        chat = chat_context(ctx.variables)
+        rewritten = chat.get(RETRIEVAL_QUERY_KEY, "").strip()
+        if rewritten and query.strip() == chat.get(CHAT_MESSAGE_KEY, "").strip():
+            # Deployment chat: search with the conversation-aware query (v0.5).
+            query = rewritten
+            await ctx.emit_log(LOG_INFO, "Using the conversation-aware search query")
         reference = KnowledgeBaseRef.model_validate(inputs[KNOWLEDGE_BASE_INPUT])
         async with ctx.session_factory() as session:
             knowledge_base = await get_knowledge_base(

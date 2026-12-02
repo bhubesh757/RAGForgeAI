@@ -24,6 +24,15 @@ export const queryKeys = {
   secrets: (projectId: string) => ["projects", projectId, "secrets"] as const,
   apiKeys: (projectId: string) => ["projects", projectId, "api-keys"] as const,
   deployments: (projectId: string) => ["projects", projectId, "deployments"] as const,
+  share: (projectId: string, deploymentId: string) =>
+    ["projects", projectId, "deployments", deploymentId, "share"] as const,
+  conversations: (projectId: string, deploymentId: string) =>
+    ["projects", projectId, "deployments", deploymentId, "conversations"] as const,
+  conversation: (projectId: string, deploymentId: string, conversationId: string) =>
+    ["projects", projectId, "deployments", deploymentId, "conversations", conversationId] as const,
+  sources: (projectId: string, kbId: string) =>
+    ["projects", projectId, "knowledge-bases", kbId, "sources"] as const,
+  auditEvents: (projectId: string) => ["projects", projectId, "audit-events"] as const,
   mcpConnection: (projectId: string) => ["projects", projectId, "mcp", "connection"] as const,
   mcpServers: (projectId: string) => ["projects", projectId, "mcp-servers"] as const,
   projectProviders: (projectId: string) => ["projects", projectId, "providers"] as const,

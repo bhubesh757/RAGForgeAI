@@ -9,6 +9,7 @@ import { Field } from "@/components/ui/field";
 import { Input, Textarea } from "@/components/ui/input";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { useEmbeddingProviders, useLlmProviders } from "@/hooks/useCatalog";
+import { AuditLogSection } from "@/features/audit/AuditLogSection";
 import { useDeleteProject, useProject, useUpdateProject } from "@/hooks/useProjects";
 import { errorMessage } from "@/services/http";
 import type { Project } from "@/types/api";
@@ -157,6 +158,7 @@ export function SettingsPage() {
           Delete project
         </Button>
       </Card>
+      <AuditLogSection projectId={projectId} />
     </div>
   );
 }

@@ -1,36 +1,25 @@
 """SSRF guard for outbound MCP client requests.
 
-Only ``http``/``https`` URLs are allowed. Cloud metadata endpoints are always refused.
-Unless ``settings.mcp_allow_private_networks`` is set (default only outside production),
-the host is resolved and every resulting address must be public: private, loopback,
-link-local, multicast, reserved and unspecified ranges are refused.
-
-Redirects are never followed by the client, so a public server cannot bounce a request
-to an internal address. (DNS rebinding between this check and the connection remains a
-residual risk; production deployments should also restrict egress at the network layer.)
+Delegates to :mod:`app.core.net_guard`. Differences kept for MCP: failures raise
+``McpUrlNotAllowedError`` (422, ``mcp_url_not_allowed``) and private networks are allowed
+when ``settings.mcp_allow_private_networks`` is set (default only outside production).
+Redirects are never followed by the MCP client. (DNS rebinding between this check and the
+connection remains a residual risk; restrict egress at the network layer as well.)
 """
 
-import asyncio
-import ipaddress
-import socket
-from urllib.parse import urlsplit
-
+from app.core import net_guard
 from app.core.config import Settings
 from app.core.errors import ValidationFailedError
+from app.core.net_guard import ALLOWED_SCHEMES, IPAddress, is_public_address
 
-ALLOWED_SCHEMES = frozenset({"http", "https"})
-_DEFAULT_PORTS = {"http": 80, "https": 443}
-_METADATA_HOSTS = frozenset({"metadata.google.internal", "metadata", "instance-data"})
-_METADATA_ADDRESSES = frozenset(
-    {
-        ipaddress.ip_address("169.254.169.254"),
-        ipaddress.ip_address("169.254.170.2"),
-        ipaddress.ip_address("100.100.100.200"),
-        ipaddress.ip_address("fd00:ec2::254"),
-    }
-)
-
-IPAddress = ipaddress.IPv4Address | ipaddress.IPv6Address
+__all__ = [
+    "ALLOWED_SCHEMES",
+    "IPAddress",
+    "McpUrlNotAllowedError",
+    "check_url_allowed",
+    "is_public_address",
+    "resolve_host",
+]
 
 
 class McpUrlNotAllowedError(ValidationFailedError):
@@ -41,77 +30,15 @@ class McpUrlNotAllowedError(ValidationFailedError):
 
 async def resolve_host(host: str, port: int) -> list[str]:
     """Resolve ``host`` to IP address strings (monkeypatched in tests)."""
-    loop = asyncio.get_running_loop()
-    infos = await loop.getaddrinfo(host, port, type=socket.SOCK_STREAM)
-    return [str(info[4][0]) for info in infos]
-
-
-def _normalize(address: IPAddress) -> IPAddress:
-    if isinstance(address, ipaddress.IPv6Address) and address.ipv4_mapped is not None:
-        return address.ipv4_mapped
-    return address
-
-
-def is_public_address(address: IPAddress) -> bool:
-    """True for globally routable unicast addresses."""
-    address = _normalize(address)
-    return not (
-        address.is_private
-        or address.is_loopback
-        or address.is_link_local
-        or address.is_multicast
-        or address.is_reserved
-        or address.is_unspecified
-        or not address.is_global
-    )
-
-
-def _is_metadata(address: IPAddress) -> bool:
-    return _normalize(address) in _METADATA_ADDRESSES
-
-
-def _literal_ip(host: str) -> IPAddress | None:
-    try:
-        return ipaddress.ip_address(host.strip("[]"))
-    except ValueError:
-        return None
+    return await net_guard.resolve_host(host, port)
 
 
 async def check_url_allowed(url: str, settings: Settings) -> None:
     """Raise McpUrlNotAllowedError (422) when ``url`` is not a permitted MCP target."""
-    try:
-        parts = urlsplit(url)
-        port = parts.port
-    except ValueError:
-        raise McpUrlNotAllowedError("The MCP server URL is malformed") from None
-    scheme = parts.scheme.lower()
-    if scheme not in ALLOWED_SCHEMES:
-        raise McpUrlNotAllowedError("The MCP server URL must use http or https")
-    host = (parts.hostname or "").lower().rstrip(".")
-    if not host:
-        raise McpUrlNotAllowedError("The MCP server URL must include a host")
-    if parts.username or parts.password:
-        raise McpUrlNotAllowedError("Credentials in the MCP server URL are not allowed")
-    if host in _METADATA_HOSTS:
-        raise McpUrlNotAllowedError("Cloud metadata endpoints are not allowed")
-    literal = _literal_ip(host)
-    if literal is not None and _is_metadata(literal):
-        raise McpUrlNotAllowedError("Cloud metadata endpoints are not allowed")
-    if settings.mcp_allow_private_networks:
-        return
-    if literal is not None:
-        addresses: list[IPAddress] = [literal]
-    else:
-        try:
-            resolved = await resolve_host(host, port or _DEFAULT_PORTS[scheme])
-        except OSError:
-            raise McpUrlNotAllowedError("The MCP server host could not be resolved") from None
-        # Unparseable results (e.g. scoped IPv6) map to the unspecified address: fail closed.
-        addresses = [_literal_ip(item) or ipaddress.IPv4Address(0) for item in resolved]
-        if not addresses:
-            raise McpUrlNotAllowedError("The MCP server host could not be resolved")
-    for address in addresses:
-        if _is_metadata(address) or not is_public_address(address):
-            raise McpUrlNotAllowedError(
-                "The MCP server URL resolves to a private or internal network address"
-            )
+    await net_guard.validate_url(
+        url,
+        subject="The MCP server URL",
+        allow_private=settings.mcp_allow_private_networks,
+        resolver=resolve_host,  # looked up at call time so tests can monkeypatch it
+        error_cls=McpUrlNotAllowedError,
+    )

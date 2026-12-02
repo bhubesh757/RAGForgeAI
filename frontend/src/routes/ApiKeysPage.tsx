@@ -13,6 +13,7 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { API_KEY_SCOPES } from "@/config/constants";
+import { RateLimitDialog } from "@/features/apiKeys/RateLimitDialog";
 import { useApiKeys, useCreateApiKey, useRevokeApiKey } from "@/hooks/useApiKeys";
 import { formatDateTime } from "@/lib/format";
 import { errorMessage } from "@/services/http";
@@ -129,6 +130,7 @@ export function ApiKeysPage() {
   const revoke = useRevokeApiKey(projectId);
   const [createOpen, setCreateOpen] = useState(false);
   const [revoking, setRevoking] = useState<ApiKey | null>(null);
+  const [limiting, setLimiting] = useState<ApiKey | null>(null);
 
   const createButton = (
     <Button onClick={() => setCreateOpen(true)}>
@@ -163,6 +165,7 @@ export function ApiKeysPage() {
                 <th className="px-4 py-2 font-medium">Scopes</th>
                 <th className="px-4 py-2 font-medium">Created</th>
                 <th className="px-4 py-2 font-medium">Last used</th>
+                <th className="px-4 py-2 font-medium">Rate limit</th>
                 <th className="px-4 py-2">
                   <span className="sr-only">Actions</span>
                 </th>
@@ -188,6 +191,20 @@ export function ApiKeysPage() {
                   <td className="px-4 py-2 text-xs text-muted-foreground">
                     {key.last_used_at ? formatDateTime(key.last_used_at) : "Never"}
                   </td>
+                  <td className="px-4 py-2 text-xs">
+                    {key.revoked_at ? (
+                      <span className="text-muted-foreground">—</span>
+                    ) : (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        aria-label={`Edit rate limit for ${key.name}`}
+                        onClick={() => setLimiting(key)}
+                      >
+                        {key.rate_limit_per_minute ? `${key.rate_limit_per_minute}/min` : "Default"}
+                      </Button>
+                    )}
+                  </td>
                   <td className="px-4 py-2 text-right">
                     {key.revoked_at ? (
                       <Badge tone="danger">Revoked</Badge>
@@ -212,6 +229,13 @@ export function ApiKeysPage() {
         </Card>
       ) : null}
 
+      {limiting ? (
+        <RateLimitDialog
+          projectId={projectId}
+          apiKey={limiting}
+          onOpenChange={(open) => !open && setLimiting(null)}
+        />
+      ) : null}
       {createOpen ? (
         <CreateKeyDialog open onOpenChange={setCreateOpen} projectId={projectId} />
       ) : null}

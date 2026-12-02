@@ -31,6 +31,10 @@ services:
       # secret then makes existing secrets unreadable. Set this key explicitly before storing secrets.
       - key: RAGFORGE_SECRETS_ENCRYPTION_KEY
         sync: false
+      # Render's load balancer appends the client IP to X-Forwarded-For; trust exactly one hop so
+      # public-chat per-IP limits cannot be evaded by forging the header (see docs/security.md).
+      - key: RAGFORGE_TRUSTED_PROXY_COUNT
+        value: "1"
       - key: RAGFORGE_STORAGE_ROOT
         value: /tmp/ragforge-storage
       - key: RAGFORGE_DB_POOL_SIZE

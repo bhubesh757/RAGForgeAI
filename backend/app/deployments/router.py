@@ -6,6 +6,7 @@ from fastapi import APIRouter, Request, Response, status
 
 from app.api.deps import AppSettings, DbSession
 from app.api_keys.auth import InvokeApiKey
+from app.audit.service import record_audit
 from app.auth.dependencies import CurrentUser
 from app.db.session import get_session_factory
 from app.deployments import service
@@ -48,6 +49,15 @@ async def create_deployment(
 ) -> DeploymentOut:
     """Publish a flow version."""
     row = await service.create_deployment(session, user, project_id, body)
+    await record_audit(
+        session,
+        actor_user_id=user.id,
+        project_id=row.deployment.project_id,
+        action="deployment.created",
+        target_type="deployment",
+        target_id=row.deployment.id,
+        request=request,
+    )
     await session.commit()
     return service.to_out(row, public_base_url(request, settings), settings)
 
@@ -70,10 +80,23 @@ async def update_deployment(
 
 @router.delete("/{deployment_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_deployment(
-    project_id: uuid.UUID, deployment_id: uuid.UUID, session: DbSession, user: CurrentUser
+    project_id: uuid.UUID,
+    deployment_id: uuid.UUID,
+    request: Request,
+    session: DbSession,
+    user: CurrentUser,
 ) -> Response:
     """Delete a deployment."""
     await service.delete_deployment(session, user, project_id, deployment_id)
+    await record_audit(
+        session,
+        actor_user_id=user.id,
+        project_id=project_id,
+        action="deployment.deleted",
+        target_type="deployment",
+        target_id=deployment_id,
+        request=request,
+    )
     await session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
@@ -88,5 +111,11 @@ async def invoke_deployment(
 ) -> InvokeResponse:
     """Run the deployment synchronously (``Authorization: Bearer rfk_...``, scope ``invoke``)."""
     return await service.invoke_deployment(
-        session, get_session_factory(), api_key.project_id, slug, body.inputs, settings
+        session,
+        get_session_factory(),
+        api_key.project_id,
+        slug,
+        body.inputs,
+        settings,
+        api_key_id=api_key.id,
     )

@@ -99,6 +99,8 @@ class DocumentOut(ApiModel):
     created_at: datetime
     updated_at: datetime
     indexed_at: datetime | None
+    source_id: uuid.UUID | None = None
+    source_url: str | None = None
 
 
 class DocumentList(ApiModel):

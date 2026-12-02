@@ -3,6 +3,8 @@ import { Search, ThumbsDown, ThumbsUp } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SourceUrlLink } from "@/features/sources/SourceUrlLink";
+import { GroundingBadge } from "@/features/trust/GroundingBadge";
 import { cn } from "@/lib/cn";
 import { formatScore } from "@/lib/format";
 import type { FeedbackRating, PlaygroundMessage } from "@/types/api";
@@ -60,6 +62,7 @@ export function MessageItem({
                     </span>
                   </div>
                   <p className="mt-0.5 line-clamp-3 text-muted-foreground">{c.excerpt}</p>
+                  <SourceUrlLink url={c.source_url} />
                 </li>
               ))}
             </ol>
@@ -67,7 +70,10 @@ export function MessageItem({
         ) : null}
 
         {!isUser && message.status !== "pending" ? (
-          <div className="mt-2 flex items-center gap-1">
+          <div className="mt-2 flex flex-wrap items-center gap-1">
+            {message.status === "complete" ? (
+              <GroundingBadge grounding={message.grounding} />
+            ) : null}
             <Button
               variant="ghost"
               size="icon"

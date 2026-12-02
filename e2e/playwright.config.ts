@@ -3,6 +3,8 @@
  *
  * The suite runs against an already-running stack (API :8000, worker, Vite :5173), started
  * with `make dev` locally or by the CI e2e job. Override the target with E2E_BASE_URL.
+ * v05-embed.spec.ts also talks to the API directly (E2E_API_URL, default http://127.0.0.1:8000) and
+ * serves its "customer site" from a fake cross-origin host via page.route, so no second server is needed.
  */
 import { defineConfig, devices } from "@playwright/test";
 

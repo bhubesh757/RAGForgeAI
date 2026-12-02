@@ -80,7 +80,7 @@ test.describe.serial("critical path", () => {
       const kbValue = await kbSelect.locator("option", { hasText: kbName }).getAttribute("value");
       expect(kbValue).toBeTruthy();
       await kbSelect.selectOption(kbValue as string);
-      await page.getByLabel("Question").fill(PLAYGROUND_QUESTION);
+      await page.getByLabel("Question", { exact: true }).fill(PLAYGROUND_QUESTION);
       await page.getByRole("button", { name: "Ask" }).click();
 
       const answer = page.getByRole("article", { name: "Assistant answer" }).last();

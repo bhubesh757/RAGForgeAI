@@ -6,6 +6,7 @@ import { useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
+import { PLAYGROUND_STARTER_QUESTIONS } from "@/config/constants";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   INITIAL_PLAYGROUND_FORM,
@@ -15,6 +16,7 @@ import {
 import { MessageItem } from "@/features/playground/MessageItem";
 import { PlaygroundConfigPanel } from "@/features/playground/PlaygroundConfigPanel";
 import { RunInspector } from "@/features/playground/RunInspector";
+import { LlmModeBanner } from "@/features/trust/LlmModeBanner";
 import { isTerminalRunStatus } from "@/features/runs/runTrace";
 import { queryKeys } from "@/hooks/queryKeys";
 import { useLlmProviders, useProjectProviders } from "@/hooks/useCatalog";
@@ -205,6 +207,7 @@ export function PlaygroundPage() {
             <Eraser /> Clear
           </Button>
         </div>
+        <LlmModeBanner projectId={projectId} />
         <div className="min-h-0 flex-1 overflow-y-auto p-4">
           {knowledgeBases.data?.length === 0 ? (
             <EmptyState
@@ -216,10 +219,26 @@ export function PlaygroundPage() {
           {messages.error ? (
             <ErrorState error={messages.error} onRetry={() => void messages.refetch()} />
           ) : null}
-          {sessionId && messages.data?.length === 0 ? (
-            <p className="py-10 text-center text-sm text-muted-foreground">
-              Ask a question about your documents.
-            </p>
+          {(sessionId && messages.data?.length === 0) ||
+          (!sessionId && !sessions.isLoading && (knowledgeBases.data?.length ?? 0) > 0) ? (
+            <div className="flex flex-col items-center gap-3 py-10">
+              <p className="text-center text-sm text-muted-foreground">
+                Ask a question about your documents.
+              </p>
+              <ul aria-label="Suggested questions" className="flex flex-wrap justify-center gap-2">
+                {PLAYGROUND_STARTER_QUESTIONS.map((q) => (
+                  <li key={q}>
+                    <button
+                      type="button"
+                      onClick={() => setQuestion(q)}
+                      className="rounded-full border border-border px-3 py-1 text-xs hover:bg-muted"
+                    >
+                      {q}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
           <ol className="space-y-4" aria-live="polite">
             {messages.data?.map((m) => (

@@ -20,6 +20,7 @@ class JobKind(StrEnum):
     INGEST_DOCUMENT = "ingest_document"
     EXECUTE_RUN = "execute_run"
     RUN_EVALUATION = "run_evaluation"
+    SYNC_SOURCE = "sync_source"  # v0.5: website source import / re-sync
 
 
 class PermanentJobError(Exception):

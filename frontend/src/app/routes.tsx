@@ -20,6 +20,13 @@ export const routes: RouteObject[] = [
   { path: "/login", element: <AuthPage mode="login" /> },
   { path: "/register", element: <AuthPage mode="register" /> },
   {
+    // v0.5 public chat: logged-out, outside the app shell (also the widget's iframe).
+    path: "/c/:publicId",
+    lazy: async () => ({
+      Component: (await import("@/routes/PublicChatPage")).PublicChatPage,
+    }),
+  },
+  {
     element: <RequireAuth />,
     children: [
       {

@@ -6,13 +6,16 @@ from app.ai.router import router as ai_router
 from app.api.health import router as health_router
 from app.api.node_types import router as node_types_router
 from app.api_keys.router import router as api_keys_router
+from app.audit.router import router as audit_router
 from app.auth.router import router as auth_router
 from app.deployments.router import public_router as public_deployments_router
 from app.deployments.router import router as deployments_router
+from app.deployments.share_router import router as share_router
 from app.evaluations.router import router as evaluations_router
 from app.flows.router import router as flows_router
 from app.flows.templates.router import router as flow_templates_router
 from app.knowledge_bases.router import router as knowledge_bases_router
+from app.knowledge_bases.sources_router import router as sources_router
 from app.mcp.router import router as mcp_servers_router
 from app.mcp.server_router import router as mcp_server_router
 from app.monitoring.router import router as monitoring_router
@@ -20,6 +23,8 @@ from app.pipelines.router import router as pipelines_router
 from app.playground.router import router as playground_router
 from app.projects.router import router as projects_router
 from app.providers.router import router as providers_router
+from app.public_chat.owner_router import router as conversations_router
+from app.public_chat.public_router import router as public_chat_router
 from app.runs.router import router as runs_router
 from app.secrets.llm_keys_router import router as llm_keys_router
 from app.secrets.router import router as secrets_router
@@ -51,3 +56,10 @@ api_router.include_router(ai_router)
 api_router.include_router(monitoring_router)
 # v0.4: evaluation studio
 api_router.include_router(evaluations_router)
+# v0.5: audit log
+api_router.include_router(audit_router)
+# v0.5: website sources, share settings, public chat, conversations
+api_router.include_router(sources_router)
+api_router.include_router(share_router)
+api_router.include_router(public_chat_router)
+api_router.include_router(conversations_router)

@@ -193,6 +193,51 @@ release (see docs/testing.md).
 | F14 | Medium | In-memory rate limits (deployments, MCP) are per process; no shared store across replicas |
 | F15 | Low | MCP SSRF guard: confirm DNS-rebinding and redirect coverage before exposing to untrusted users |
 
+## v0.5 additions: public chat, website sources, usage limits, audit
+
+**Public chat / embed.** `POST /api/v1/public/chat/{public_id}/messages` is unauthenticated by design.
+Controls: unguessable rotatable `public_id` (>=128-bit, old id 404s at once); unknown, disabled and rotated
+ids return the same 404; kill switch (`enabled`); per-IP, per-share and global sliding windows
+(`public_chat_ip_rate_per_min`, share `rate_limit_per_min` clamped to `public_chat_max_rate_per_min`,
+`public_chat_global_rate_per_min`); a daily cap counted in Postgres (`usage_daily`) so it survives restarts and
+cold starts; message length cap; fail-closed (503) when the cap cannot be read. Responses never include traces,
+prompts, storage paths or secrets. The widget is an iframe of the Pages-hosted `/c/<id>` page: its API calls come
+from the already-allowed Pages origin, so CORS is not widened and there is no `*` origin.
+Residual risk (documented, not hidden): there is no domain allow-list. Pages cannot send `frame-ancestors`, and
+`Origin`/referrer are attacker-controlled outside browsers, so anyone with the link can embed or call the chat.
+The real protections are the limits above, the owner's daily cap, rotation and the kill switch.
+
+**Client IP.** `X-Forwarded-For` is only believed from the right, `trusted_proxy_count` entries deep
+(`RAGFORGE_TRUSTED_PROXY_COUNT=1` on Render). With 0 it is ignored. A forged left-hand entry cannot change the
+identity used for limiting. Limiters are per process (single Render instance); scale-out needs a shared store (F14).
+
+**Website sources (SSRF).** One guard (`app/core/net_guard.py`, shared with MCP): http/https only, ports 80/443 for
+web sources, no credentials in URLs, metadata hosts/addresses refused, every resolved address must be public
+(loopback, RFC1918, link-local, ULA, multicast, reserved, IPv4-mapped IPv6 refused), numeric host spellings
+(decimal/hex/octal/short) refused. The fetcher re-validates every redirect hop (max 3, manual), pins the
+connection to the validated IP (Host header and TLS SNI keep the hostname) to narrow DNS rebinding, honours
+robots.txt (5xx or unreachable robots means disallowed), caps decoded bytes (gzip bombs), allow-lists content
+types, applies timeouts and 1 req/s pacing, rejects XML with DTD/entity declarations in sitemaps, limits sitemap
+index depth to 1, crawl depth to 2 and pages to 20, and never forwards cookies or authorization. Fetched HTML is
+untrusted text: only extracted text is stored, never raw HTML; it can still contain prompt-injection text, which
+is an inherent RAG risk. Residual risk: DNS rebinding with a very short TTL between validation and connect is
+narrowed, not eliminated; restrict egress at the network layer where available.
+
+**Usage and quotas.** `usage_daily` is written with an atomic upsert (no read-modify-write race). Per-key
+`rate_limit_per_minute` is capped by `api_key_max_rate_per_min`; invoke/chat responses carry
+`X-RateLimit-Limit/Remaining`, 429s carry `Retry-After`. Monthly quotas and billing are out of scope.
+
+**Audit log.** Append-only `audit_events` (no update/delete route, 405 on writes). Metadata is allow-listed
+(`app/audit/service.py`), so secret values, tokens and free text cannot be stored. Recorded: `api_key.created|revoked`,
+`secret.created|deleted`, share/deployment events (written by the deployments module). Audit rows are not yet
+written for login failures or member changes (no teams in v0.5).
+
+| # | Severity | Item |
+|---|---|---|
+| F16 | Medium | No domain allow-list for embeds (documented above); abuse is bounded by limits and caps only |
+| F17 | Low | Public-chat limiters are in-memory per process; the daily cap is the only persistent control |
+| F18 | Low | Web fetch DNS pinning cannot be unit-tested offline; verified by design review and the pinning helper test |
+
 ## Findings log (open)
 
 | # | Severity | Finding | Location | Suggested fix | Owner |

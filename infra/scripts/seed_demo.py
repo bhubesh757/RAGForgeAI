@@ -9,7 +9,10 @@ Creates, idempotently where cheap:
   4. a knowledge base (embedding provider "gemini" when Gemini is available) with the fixture,
   5. flows from every available flow template (skipped with a warning if unsupported),
   6. an API key (scopes invoke + mcp) and a deployment of the Agentic RAG flow,
-  7. one playground question with its answer and citation count.
+  7. one playground question with its answer and citation count,
+  8. the one-click sample project ("RAGForge Handbook (sample)") via ``POST /projects/sample``;
+     its seeding logic lives in the backend service ``app.projects.sample`` (this script only
+     calls the API). ``--sample-only`` runs just this step.
 
 Environment (required unless --dry-run):
   RAGFORGE_DEMO_EMAIL, RAGFORGE_DEMO_PASSWORD   account used for the demo
@@ -18,6 +21,7 @@ Environment (required unless --dry-run):
 Usage:
   python3 infra/scripts/seed_demo.py --api https://ragforge-api-62iu.onrender.com
   python3 infra/scripts/seed_demo.py --dry-run          # only checks GET /health
+  python3 infra/scripts/seed_demo.py --sample-only      # account + sample project only
 
 Exit status: 0 on success, 1 on failure, 130 on Ctrl-C.
 """
@@ -435,6 +439,19 @@ def ensure_api_key_and_deployment(
     return token, invoke_url
 
 
+def ensure_sample_project(api: Api) -> str:
+    """Create (or reuse) the sample project through the backend service. Returns its id."""
+    try:
+        project = api.call("POST", "/projects/sample")
+    except ApiError as exc:
+        if exc.status == 404:
+            print("WARNING: POST /projects/sample not available on this API; skipping")
+            return ""
+        raise
+    print(f"sample project: {project['id']} ({project['name']})")
+    return str(project["id"])
+
+
 def ask_playground(
     api: Api, project_id: str, kb_id: str, use_gemini: bool, timeout: float
 ) -> tuple[str, int]:
@@ -483,7 +500,7 @@ def run(args: argparse.Namespace) -> int:
     if not email or not password:
         raise SeedError("Set RAGFORGE_DEMO_EMAIL and RAGFORGE_DEMO_PASSWORD in the environment")
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not FIXTURE_PATH.is_file():
+    if not args.sample_only and not FIXTURE_PATH.is_file():
         raise SeedError(f"Fixture not found: {FIXTURE_PATH}")
 
     api_health = api.call("GET", "/health", root=True)
@@ -492,6 +509,10 @@ def run(args: argparse.Namespace) -> int:
 
     token = ensure_account(api, email, password)
     api.token = token
+    sample_id = ensure_sample_project(api)
+    if args.sample_only:
+        print(f"frontend:        {FRONTEND_URL}")
+        return 0 if sample_id else 1
     project_id = ensure_project(api)
     if gemini_key:
         ensure_personal_gemini_key(api, gemini_key)
@@ -552,6 +573,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--dry-run",
         action="store_true",
         help="only check GET /health and exit",
+    )
+    parser.add_argument(
+        "--sample-only",
+        action="store_true",
+        help="only log in and create (or reuse) the one-click sample project",
     )
     parser.add_argument(
         "--index-timeout",

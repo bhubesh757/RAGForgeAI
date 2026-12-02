@@ -4,10 +4,11 @@ import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from app.api.schemas import NAME_MAX_LENGTH, ApiModel, RequestModel
 from app.nodes.values import CitationSource
+from app.public_chat.grounding import Grounding
 from app.runs.schemas import RunOut
 
 DEFAULT_SESSION_TITLE = "New session"
@@ -65,18 +66,52 @@ class MessageCreate(RequestModel):
     config: PlaygroundConfig = PlaygroundConfig()
 
 
+class PlaygroundCitation(CitationSource):
+    """A citation plus the page URL when the document came from a website source (v0.5)."""
+
+    source_url: str | None = None
+
+
+_MESSAGE_FIELDS = (
+    "id",
+    "role",
+    "content",
+    "status",
+    "run_id",
+    "citations",
+    "feedback",
+    "created_at",
+)
+_GROUNDING_KEY = "grounding"
+
+
 class MessageOut(ApiModel):
-    """A user or assistant message."""
+    """A user or assistant message (``grounding``: lexical badge for completed answers)."""
 
     id: uuid.UUID
     role: Literal["user", "assistant"]
     content: str
     status: Literal["pending", "complete", "failed"]
     run_id: uuid.UUID | None
-    citations: list[CitationSource]
+    citations: list[PlaygroundCitation]
     config: dict[str, Any]
     feedback: int | None
     created_at: datetime
+    grounding: Grounding | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _split_grounding(cls, data: Any) -> Any:
+        """The badge is stored inside ``config``; expose it as its own field."""
+        if isinstance(data, dict):
+            return data
+        config = dict(getattr(data, "config", None) or {})
+        grounding = config.pop(_GROUNDING_KEY, None)
+        return {
+            **{name: getattr(data, name) for name in _MESSAGE_FIELDS},
+            "config": config,
+            "grounding": grounding,
+        }
 
 
 class MessageList(BaseModel):

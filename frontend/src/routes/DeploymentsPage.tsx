@@ -1,5 +1,5 @@
 import { Pause, Play, Plus, Rocket, Trash2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { CodeBlock } from "@/components/CodeBlock";
@@ -15,6 +15,8 @@ import { Input, Select } from "@/components/ui/input";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { DEPLOYMENT_SLUG_PATTERN } from "@/config/constants";
 import { curlExample, exampleInputs } from "@/features/deployments/curlExample";
+import { ConversationsPanel } from "@/features/share/ConversationsPanel";
+import { SharePanel } from "@/features/share/SharePanel";
 import {
   useCreateDeployment,
   useDeleteDeployment,
@@ -33,6 +35,17 @@ function DeploymentCurl({ projectId, deployment }: { projectId: string; deployme
       label={`curl example for ${deployment.name}`}
       code={curlExample(deployment.invoke_url, exampleInputs(flow.data?.graph))}
     />
+  );
+}
+
+/** A disclosure whose content mounts (and fetches) only once it has been opened. */
+function LazyDetails({ summary, children }: { summary: string; children: () => ReactNode }) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <details onToggle={(e) => e.currentTarget.open && setOpened(true)}>
+      <summary className="cursor-pointer text-sm font-medium">{summary}</summary>
+      {opened ? <div className="mt-3">{children()}</div> : null}
+    </details>
   );
 }
 
@@ -200,7 +213,7 @@ export function DeploymentsPage() {
     <div className="mx-auto max-w-5xl p-4 sm:p-6">
       <PageHeader
         title="Deployments"
-        description="Each deployment serves one flow version. Call it with an API key that has the invoke scope."
+        description="Each deployment serves one flow version. Call it with an API key, or share it as a public chat and website widget."
         actions={createButton}
       />
       {update.error ? (
@@ -298,6 +311,12 @@ export function DeploymentsPage() {
                     </p>
                   </div>
                 </details>
+                <LazyDetails summary="Share & embed">
+                  {() => <SharePanel projectId={projectId} deployment={d} />}
+                </LazyDetails>
+                <LazyDetails summary="Conversations">
+                  {() => <ConversationsPanel projectId={projectId} deploymentId={d.id} />}
+                </LazyDetails>
               </Card>
             </li>
           );
